@@ -19,14 +19,14 @@ All from golden filetests that `gno test` checks, or from onyx-1 receipts.
 
 | | measured |
 |---|---|
-| What one postcard locks from its sender | 2,160 bytes (1-byte text) to 2,443 bytes (280-byte text): **≈ 0.22 to 0.24 GNOT** at 100 ugnot per byte |
+| What one postcard locks from its sender | 2,171 bytes (1-byte text) to 2,454 bytes (280-byte text) on onyx-1: **≈ 0.22 to 0.25 GNOT** at 100 ugnot per byte ([simulations](evidence/onyx/12-simulations.txt)); the ten seeded posts locked 2,225 to 2,279 bytes ([seed](evidence/onyx/08-seed.txt)). The first postcard in an empty realm locks about 1,200 bytes (receipts 3 and 6) |
 | What the addressee's pickup refunds, against what posting it locked | within 10 to 21 bytes at 1, 16, 256 and 1,024 stored postcards; over 48 pickups in random order, 44 within ±16 bytes, largest error 1,011 bytes ([why](#refund-error)) |
 | A pickup on onyx-1 | **total tx cost −110,240 ugnot**: 116,900 refunded, 6,660 fee ([receipt 5](evidence/onyx/RECEIPTS.md)) |
 | A pickup on a local node, mid-sized tree | total tx cost −209,782 ugnot: 217,600 refunded for 2,176 bytes, 7,818 fee ([transcript](evidence/transcripts/stage-local.txt)) |
 | A stranger's pickup on onyx-1 | refused: `no postcard #1 is waiting for you` ([receipt 4](evidence/onyx/RECEIPTS.md)) |
 | A pickup relayed through another realm on onyx-1, even signed by the addressee | refused: `must be called directly by an account` ([receipts 9, 10](evidence/onyx/RECEIPTS.md)) |
 | What the realm keeps after every postcard is gone | 31 to 57 bytes (the id counter and four totals) |
-| Gas per call on onyx-1 | `Post` 5.4 M, `PickUp` 5.5 M, `shop.Order` 7.0 M: a fee of about 0.006 GNOT |
+| Gas per call | `Post`: 5.4 M into an empty realm on onyx-1 (receipt 3), then about 362 k more for every postcard already waiting in that inbox, up to 28.6 M for the 64th ([curve](evidence/transcripts/gas-full-inbox.txt), measured on local gnodev, whose first post came within 0.02 % of receipt 3). `PickUp`: 5.5 to 7.0 M on onyx-1, 8.6 M from a full inbox. `shop.Order`: 7.0 M. At 1 ugnot per 1,000 gas the fee is 0.005 to 0.029 GNOT |
 
 ## How it works
 
@@ -52,19 +52,20 @@ R=gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1
 NET="-chainid onyx-1 -remote https://rpc.onyx.testnets.gno.land:443"
 
 # send a postcard; prints its id. The output shows STORAGE DELTA and STORAGE FEE.
+# 35 M gas covers a post into an inbox that already holds 63 (28.6 M); add -simulate only to see the figures first.
 gnokey maketx call -pkgpath $R -func Post -args <addressee g1...> -args "See you at the tavern" -args 72 \
-  -gas-wanted 9000000 -gas-fee 9001ugnot -broadcast $NET <your key>
+  -gas-wanted 35000000 -gas-fee 35001ugnot -broadcast $NET <your key>
 
 # as the addressee: pick it up. The output shows STORAGE REFUND and a negative TOTAL TX COST.
-gnokey maketx call -pkgpath $R -func PickUp -args <id> -gas-wanted 9000000 -gas-fee 9001ugnot -broadcast $NET <addressee key>
+gnokey maketx call -pkgpath $R -func PickUp -args <id> -gas-wanted 12000000 -gas-fee 12001ugnot -broadcast $NET <addressee key>
 ```
 
-With only one account, sweep. Postcards nobody collected become sweepable by anyone 24 hours after they expire, and the sweeper gets the stamp. Postcards #6 to #13 were left for `g19g2dk0egr8rnaf82ctljlnplx7qf52spy70wkg`, an address that will never sign, and are sweepable from about 12:10 UTC on 2026-12-05 until someone sweeps them ([seed transcript](evidence/onyx/08-seed.txt)):
+With only one account, sweep. Postcards nobody collected become sweepable by anyone 24 hours after they expire, and the sweeper gets the stamp. Postcards #6 to #13 were left for `g19g2dk0egr8rnaf82ctljlnplx7qf52spy70wkg`, an address whose key was made for this and never signs, and are sweepable from about 12:10 UTC on 2026-12-05 until someone sweeps them ([seed transcript](evidence/onyx/08-seed.txt)):
 
 ```sh
 # the output shows STORAGE REFUND of about 225,000 ugnot and a negative TOTAL TX COST
 gnokey maketx call -pkgpath $R -func Sweep -args g19g2dk0egr8rnaf82ctljlnplx7qf52spy70wkg -args 6 \
-  -gas-wanted 9000000 -gas-fee 9001ugnot -broadcast $NET <your key>
+  -gas-wanted 12000000 -gas-fee 12001ugnot -broadcast $NET <your key>
 ```
 
 The [list of waiting postcards](https://onyx.testnets.gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1:all) shows which are open, each with a `Sweep` link. `scripts/seed.sh onyx` leaves more.
@@ -194,14 +195,14 @@ Every loop or tree walk in non-test code ([`evidence/transcripts/loops.txt`](evi
 | `renderAll` | `IterateByOffset` | 50 per page |
 | `quoteText` | lines of one postcard | 280 bytes of text |
 
-There are no maps, so no map iteration. Visiting one postcard costs about 70 k gas, which is why the sender check in `countInbox` is one string comparison rather than a parse. Parsing first made a post into a full inbox cost 16.3 M gas; the comparison brought it to 5.6 M.
+There are no maps, so no map iteration. `countInbox` is the walk a caller pays for per entry. On a node every postcard it visits is read from the store, so `Post` costs about 362 k more gas for each postcard already waiting in that inbox: 5.4 M into an empty inbox, 28.6 M for the 64th, and a 65th is refused after 25.4 M, paid by whoever tried ([curve](evidence/transcripts/gas-full-inbox.txt), `scripts/gas-full-inbox.sh`). On onyx-1 the eight posts into the stray inbox went from 6.8 M to 9.2 M, the same slope ([seed](evidence/onyx/08-seed.txt)). The sender test is one string comparison, not a parse, to keep each visit cheap.
 
 ## Tests
 
 `gno test ./...` runs 14 unit tests and 131 golden filetests: 32 for the realm, 97 random-order refund steps, one for the shop and one for the attacker realm. The 1,081 layout-probe filetests in `evidence/probes/` are separate workspaces and run from their own folders. The same goldens pass on v1.8.0 and v1.8.1: [`verify-v1.8.0.txt`](evidence/transcripts/verify-v1.8.0.txt), [`verify-v1.8.1.txt`](evidence/transcripts/verify-v1.8.1.txt).
 
 - **Callers** (`TestCallsThroughRealmsAndScriptsAreRejected`, `z03`–`z05`, `z12`): a stranger, a wrapper realm, a `maketx run` script signed by the addressee or the sender, and an account calling `Notify` are all refused. Built with `testing.NewUserRealm`, `testing.NewCodeRealm` and `runtime.NewRealm(addr, "gno.land/e/<addr>/run")`.
-- **Origin caller and attached coins** (`TestOriginCallerAndAttachedCoinsGrantNothing`): with `testing.SetOriginCaller` set to the addressee, a relay realm still cannot pick up, and with it set to the sender, a relay cannot post in her name. With `testing.SetOriginSend` attaching 1,000 GNOT, the ninth postcard from one sender is still refused.
+- **Origin caller and attached coins** (`TestOriginCallerAndAttachedCoinsGrantNothing`): with `testing.SetOriginCaller` set to the addressee, a relay realm still cannot pick up, and with it set to the sender, a relay cannot post in the sender's name. With `testing.SetOriginSend` attaching 1,000 GNOT, the ninth postcard from one sender is still refused.
 - **The ladder** (`TestReclaim`, `TestSweep`, `z06`–`z08`): `Reclaim` one block before expiry and `Sweep` one block before the grace ends are refused; at the boundary they succeed, with events.
 - **`Notify`** (`TestNotify`, `z11`, `example/shop`): a shop realm paid 1 GNOT by its caller (`// SEND:`) leaves a postcard; nobody can reclaim it; a stranger sweeps it after grace.
 - **Caps** (`TestInboxCaps`, `z09`, `z10`): the 9th postcard from one sender and the 65th in one inbox are refused; the addressee clears the griefer's postcards and collects each stamp.
@@ -224,6 +225,7 @@ Both realms went live on onyx-1 on 2026-12-04, each enabled by the package appro
 - **Coins sent with a call (`-send`) are not refunded.** The realm never reads them and cannot move them, so they stay at the realm's address for good. Don't attach coins.
 - **The `maketx run` refusal is tested locally only.** On onyx-1, `maketx run` is restricted to the seeded member, so the `/e/` cases are covered by unit tests and goldens.
 - **One inbox per address, public.** Everything on chain is readable by anyone, and so is every postcard. The cap of 64 per inbox and 8 per sender bounds flooding; it does not stop it. A flood costs the flooder about 0.23 GNOT a postcard, and the addressee collects it.
+- **`Post` gets dearer as an inbox fills:** about 362 k gas per postcard already waiting, 28.6 M (≈ 0.029 GNOT) when 63 are. A counter per inbox and sender would make it constant, but the counter's bytes would be charged to the first postcard and refunded to whoever deleted the last, so stamps would stop matching refunds. v1 keeps the walk, bounded by the cap of 64.
 - **There is no `proof` page.** The realm is immutable and has no owner, so it cannot list receipts of later transactions without adding an admin role. The receipts live in this repository.
 
 ## Notes on the sources

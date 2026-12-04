@@ -211,3 +211,13 @@ TOTAL TX COST:  237545ugnot
 EVENTS:     [{"type":"Posted","attrs":[{"key":"id","value":"13"},{"key":"to","value":"g19g2dk0egr8rnaf82ctljlnplx7qf52spy70wkg"},{"key":"from","value":"g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx"},{"key":"byRealm","value":"false"},{"key":"expires","value":"1796386174"}],"pkg_path":"gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1"},{"bytes_delta":2265,"fee_delta":{"denom":"ugnot","amount":226500},"pkg_path":"gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1"}]
 INFO:       
 TX HASH:    XpDZulPrPa1RPBz4jNQ1dE50o/IpHEl3e+0Z4/5pdeo=
+
+### sweepable from (expires + 24 h, from each Posted event; appended 2026-12-04 after the run: the header's 12:08 was the run's start + 25 h)
+#6  2026-12-05 12:09:08 UTC
+#7  2026-12-05 12:09:11 UTC
+#8  2026-12-05 12:09:15 UTC
+#9  2026-12-05 12:09:20 UTC
+#10  2026-12-05 12:09:24 UTC
+#11  2026-12-05 12:09:27 UTC
+#12  2026-12-05 12:09:30 UTC
+#13  2026-12-05 12:09:34 UTC

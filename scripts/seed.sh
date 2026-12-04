@@ -32,7 +32,6 @@ STRAY="${STRAY:-$(addr fresh)}"
 {
 	echo "# Seeding Stampback on $NET ($CHAINID), $(date -u '+%Y-%m-%d %H:%M UTC')"
 	echo "sender $SENDER = $(addr "$SENDER"); addressee $ADDRESSEE = $A; stray = $STRAY"
-	echo "sweepable from $(date -u -d '+25 hours' '+%Y-%m-%d %H:%M UTC')"
 } | tee -a "$OUT"
 
 keep_text=(
@@ -47,4 +46,11 @@ done
 for i in $(seq 1 "$SWEEPABLE"); do
 	call "sweepable $i: $SENDER to stray, 1 h" "$SENDER" "$SB" Post "$STRAY" "Nobody is coming for this one. A day after it expires, whoever sweeps it collects the stamp. ($i)" 1
 done
+# When each stray postcard opens to Sweep: its own expiry (from the Posted event) plus the 24 h grace.
+{
+	echo; echo "### sweepable from (expires + 24 h, from each Posted event)"
+	grep -o '"id","value":"[0-9]*"},{"key":"to","value":"'"$STRAY"'"}.*"expires","value":"[0-9]*"' "$OUT" |
+		sed 's/.*"id","value":"\([0-9]*\)".*"expires","value":"\([0-9]*\)"/\1 \2/' | sort -un |
+		while read -r id exp; do echo "#$id  $(date -u -d "@$((exp + 86400))" '+%Y-%m-%d %H:%M:%S UTC')"; done
+} | tee -a "$OUT"
 echo; echo "transcript: $OUT"

@@ -1,5 +1,5 @@
-# Deployed source against this repository, 2026-12-04 11:17 UTC
-# chain: https://rpc.onyx.testnets.gno.land:443    commit: deployed-onyx-1 = df4e937    working tree: 63654b6+changes
+# Deployed source against this repository, 2026-12-04 11:45 UTC
+# chain: https://rpc.onyx.testnets.gno.land:443    commit: deployed-onyx-1 = de5f1d1    working tree: 41f7b1a+changes
 
 ## gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1 (realm/)
 | file | = deployed-onyx-1 | = working tree |

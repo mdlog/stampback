@@ -1,0 +1,27 @@
+# Simulations on onyx-1 (2026-12-04 11:43 UTC): -simulate only, nothing broadcast
+# What a Post's stamp is for three text lengths, and what a PickUp costs, in the addressee's inbox as it stands now
+# inbox of g1fh5th59uug9exvnkt55754w8e8ushckaxgewz0 before: postcards 2 3 4 5 
+
+$ gnokey maketx call -pkgpath $R -func Post -args g1fh5th59uug9exvnkt55754w8e8ushckaxgewz0 -args <1-byte text> -args 72 -gas-wanted 40000000 -gas-fee 40001ugnot -simulate only  # signer: intruder
+GAS USED:   8208169
+STORAGE DELTA:  2171 bytes
+STORAGE FEE:    217100ugnot
+TOTAL TX COST:  257101ugnot
+
+$ gnokey maketx call -pkgpath $R -func Post -args g1fh5th59uug9exvnkt55754w8e8ushckaxgewz0 -args <45-byte text> -args 72 -gas-wanted 40000000 -gas-fee 40001ugnot -simulate only  # signer: intruder
+GAS USED:   8286568
+STORAGE DELTA:  2217 bytes
+STORAGE FEE:    221700ugnot
+TOTAL TX COST:  261701ugnot
+
+$ gnokey maketx call -pkgpath $R -func Post -args g1fh5th59uug9exvnkt55754w8e8ushckaxgewz0 -args <280-byte text> -args 72 -gas-wanted 40000000 -gas-fee 40001ugnot -simulate only  # signer: intruder
+GAS USED:   8702735
+STORAGE DELTA:  2454 bytes
+STORAGE FEE:    245400ugnot
+TOTAL TX COST:  285401ugnot
+
+$ gnokey maketx call -pkgpath $R -func PickUp -args 4 -gas-wanted 40000000 -gas-fee 40001ugnot -simulate only  # signer: reader
+GAS USED:   6984435
+STORAGE DELTA:  -2215 bytes
+STORAGE REFUND: 221500ugnot
+TOTAL TX COST:  -181499ugnot

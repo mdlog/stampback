@@ -22,7 +22,7 @@ qfile() {
 }
 
 echo "# Deployed source against this repository, $(date -u '+%Y-%m-%d %H:%M UTC')"
-echo "# chain: $REMOTE    commit: $REF = $(git rev-parse --short "$REF")    working tree: $(git rev-parse --short HEAD)$(git diff --quiet || echo '+changes')"
+echo "# chain: $REMOTE    commit: $REF = $(git rev-parse --short "$REF^{commit}")    working tree: $(git rev-parse --short HEAD)$(git diff --quiet || echo '+changes')"
 for pair in \
 	"gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1:realm" \
 	"gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/shop:example/shop" \
