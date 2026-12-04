@@ -1,0 +1,11 @@
+# An address that has never received coins cannot sign, 2026-12-04 11:07 UTC
+# key fresh = g19g2dk0egr8rnaf82ctljlnplx7qf52spy70wkg, balance ""
+$ gnokey maketx call -pkgpath gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1 -func PickUp -args 1 -gas-wanted 9000000 -gas-fee 9001ugnot -simulate only -broadcast -chainid onyx-1  # signer: fresh
+GAS WANTED: 9000000
+GAS USED:   0
+HEIGHT:     0
+EVENTS:     []
+INFO:       suggested gas-wanted (gas used + 5%): 0
+TX HASH:    
+--= Error =--
+Data: unknown address error

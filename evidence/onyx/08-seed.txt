@@ -1,0 +1,213 @@
+# Seeding Stampback on onyx (onyx-1), 2026-12-04 11:08 UTC
+sender deployer = g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx; addressee reader = g1fh5th59uug9exvnkt55754w8e8ushckaxgewz0; stray = g19g2dk0egr8rnaf82ctljlnplx7qf52spy70wkg
+sweepable from 2026-12-05 12:08 UTC
+
+### keep 1: deployer to reader, 720 h
+$ gnokey maketx call -pkgpath gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1 -func Post -args g1fh5th59uug9exvnkt55754w8e8ushckaxgewz0 -args The\ tavern\ keeps\ a\ room\ for\ travellers.\ This\ card\ will\ wait\ here\ for\ a\ month. -args 720 -simulate only  # signer: deployer
+GAS USED:   6373726
+STORAGE DELTA:  2225 bytes
+STORAGE FEE:    222500ugnot
+TOTAL TX COST:  322501ugnot
+$ (same call) -gas-wanted 7648471 -gas-fee 7649ugnot -simulate test -broadcast
+(4 uint64)
+
+
+OK!
+GAS WANTED: 7648471
+GAS USED:   6373696
+HEIGHT:     1618009
+STORAGE DELTA:  2225 bytes
+STORAGE FEE:    222500ugnot
+TOTAL TX COST:  230149ugnot
+EVENTS:     [{"type":"Posted","attrs":[{"key":"id","value":"4"},{"key":"to","value":"g1fh5th59uug9exvnkt55754w8e8ushckaxgewz0"},{"key":"from","value":"g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx"},{"key":"byRealm","value":"false"},{"key":"expires","value":"1798974537"}],"pkg_path":"gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1"},{"bytes_delta":2225,"fee_delta":{"denom":"ugnot","amount":222500},"pkg_path":"gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1"}]
+INFO:       
+TX HASH:    mPCcfRdnMvFmTwH/IP54x2EL2ye+L0NSRLkKdh+Pvdg=
+
+### keep 2: deployer to reader, 720 h
+$ gnokey maketx call -pkgpath gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1 -func Post -args g1fh5th59uug9exvnkt55754w8e8ushckaxgewz0 -args Third\ table\ from\ the\ hearth\,\ every\ Thursday.\ Pick\ this\ up\ and\ the\ stamp\ is\ yours. -args 720 -simulate only  # signer: deployer
+GAS USED:   7019888
+STORAGE DELTA:  2229 bytes
+STORAGE FEE:    222900ugnot
+TOTAL TX COST:  322901ugnot
+$ (same call) -gas-wanted 8423865 -gas-fee 8424ugnot -simulate test -broadcast
+(5 uint64)
+
+
+OK!
+GAS WANTED: 8423865
+GAS USED:   7019858
+HEIGHT:     1618010
+STORAGE DELTA:  2229 bytes
+STORAGE FEE:    222900ugnot
+TOTAL TX COST:  231324ugnot
+EVENTS:     [{"type":"Posted","attrs":[{"key":"id","value":"5"},{"key":"to","value":"g1fh5th59uug9exvnkt55754w8e8ushckaxgewz0"},{"key":"from","value":"g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx"},{"key":"byRealm","value":"false"},{"key":"expires","value":"1798974541"}],"pkg_path":"gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1"},{"bytes_delta":2229,"fee_delta":{"denom":"ugnot","amount":222900},"pkg_path":"gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1"}]
+INFO:       
+TX HASH:    wxEf+HLrDi/W3EJdTUzqzBTe300znzjHPA+kEXtiqUQ=
+
+### sweepable 1: deployer to stray, 1 h
+$ gnokey maketx call -pkgpath gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1 -func Post -args g19g2dk0egr8rnaf82ctljlnplx7qf52spy70wkg -args Nobody\ is\ coming\ for\ this\ one.\ A\ day\ after\ it\ expires\,\ whoever\ sweeps\ it\ collects\ the\ stamp.\ \(1\) -args 1 -simulate only  # signer: deployer
+GAS USED:   6819585
+STORAGE DELTA:  2244 bytes
+STORAGE FEE:    224400ugnot
+TOTAL TX COST:  324401ugnot
+$ (same call) -gas-wanted 8183502 -gas-fee 8184ugnot -simulate test -broadcast
+(6 uint64)
+
+
+OK!
+GAS WANTED: 8183502
+GAS USED:   6819555
+HEIGHT:     1618011
+STORAGE DELTA:  2244 bytes
+STORAGE FEE:    224400ugnot
+TOTAL TX COST:  232584ugnot
+EVENTS:     [{"type":"Posted","attrs":[{"key":"id","value":"6"},{"key":"to","value":"g19g2dk0egr8rnaf82ctljlnplx7qf52spy70wkg"},{"key":"from","value":"g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx"},{"key":"byRealm","value":"false"},{"key":"expires","value":"1796386148"}],"pkg_path":"gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1"},{"bytes_delta":2244,"fee_delta":{"denom":"ugnot","amount":224400},"pkg_path":"gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1"}]
+INFO:       
+TX HASH:    GTZzT1Be9hPdmx7DPvhFOyc110LM31/RHLwtnsVivsQ=
+
+### sweepable 2: deployer to stray, 1 h
+$ gnokey maketx call -pkgpath gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1 -func Post -args g19g2dk0egr8rnaf82ctljlnplx7qf52spy70wkg -args Nobody\ is\ coming\ for\ this\ one.\ A\ day\ after\ it\ expires\,\ whoever\ sweeps\ it\ collects\ the\ stamp.\ \(2\) -args 1 -simulate only  # signer: deployer
+GAS USED:   7509215
+STORAGE DELTA:  2244 bytes
+STORAGE FEE:    224400ugnot
+TOTAL TX COST:  324401ugnot
+$ (same call) -gas-wanted 9011058 -gas-fee 9012ugnot -simulate test -broadcast
+(7 uint64)
+
+
+OK!
+GAS WANTED: 9011058
+GAS USED:   7509185
+HEIGHT:     1618012
+STORAGE DELTA:  2244 bytes
+STORAGE FEE:    224400ugnot
+TOTAL TX COST:  233412ugnot
+EVENTS:     [{"type":"Posted","attrs":[{"key":"id","value":"7"},{"key":"to","value":"g19g2dk0egr8rnaf82ctljlnplx7qf52spy70wkg"},{"key":"from","value":"g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx"},{"key":"byRealm","value":"false"},{"key":"expires","value":"1796386151"}],"pkg_path":"gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1"},{"bytes_delta":2244,"fee_delta":{"denom":"ugnot","amount":224400},"pkg_path":"gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1"}]
+INFO:       
+TX HASH:    FXUX2uyCD91YgxhbHGNRj2ra7Uc1ihl1J6V+72H0Zmo=
+
+### sweepable 3: deployer to stray, 1 h
+$ gnokey maketx call -pkgpath gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1 -func Post -args g19g2dk0egr8rnaf82ctljlnplx7qf52spy70wkg -args Nobody\ is\ coming\ for\ this\ one.\ A\ day\ after\ it\ expires\,\ whoever\ sweeps\ it\ collects\ the\ stamp.\ \(3\) -args 1 -simulate only  # signer: deployer
+GAS USED:   7553755
+STORAGE DELTA:  2249 bytes
+STORAGE FEE:    224900ugnot
+TOTAL TX COST:  324901ugnot
+$ (same call) -gas-wanted 9064506 -gas-fee 9065ugnot -simulate test -broadcast
+(8 uint64)
+
+
+OK!
+GAS WANTED: 9064506
+GAS USED:   7553725
+HEIGHT:     1618013
+STORAGE DELTA:  2249 bytes
+STORAGE FEE:    224900ugnot
+TOTAL TX COST:  233965ugnot
+EVENTS:     [{"type":"Posted","attrs":[{"key":"id","value":"8"},{"key":"to","value":"g19g2dk0egr8rnaf82ctljlnplx7qf52spy70wkg"},{"key":"from","value":"g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx"},{"key":"byRealm","value":"false"},{"key":"expires","value":"1796386155"}],"pkg_path":"gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1"},{"bytes_delta":2249,"fee_delta":{"denom":"ugnot","amount":224900},"pkg_path":"gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1"}]
+INFO:       
+TX HASH:    2Et4q72GRRaRhRQG+20tTyr0ibZizVR7qotcEwgRqzY=
+
+### sweepable 4: deployer to stray, 1 h
+$ gnokey maketx call -pkgpath gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1 -func Post -args g19g2dk0egr8rnaf82ctljlnplx7qf52spy70wkg -args Nobody\ is\ coming\ for\ this\ one.\ A\ day\ after\ it\ expires\,\ whoever\ sweeps\ it\ collects\ the\ stamp.\ \(4\) -args 1 -simulate only  # signer: deployer
+GAS USED:   7596460
+STORAGE DELTA:  2279 bytes
+STORAGE FEE:    227900ugnot
+TOTAL TX COST:  327901ugnot
+$ (same call) -gas-wanted 9115752 -gas-fee 9116ugnot -simulate test -broadcast
+(9 uint64)
+
+
+OK!
+GAS WANTED: 9115752
+GAS USED:   7596430
+HEIGHT:     1618014
+STORAGE DELTA:  2279 bytes
+STORAGE FEE:    227900ugnot
+TOTAL TX COST:  237016ugnot
+EVENTS:     [{"type":"Posted","attrs":[{"key":"id","value":"9"},{"key":"to","value":"g19g2dk0egr8rnaf82ctljlnplx7qf52spy70wkg"},{"key":"from","value":"g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx"},{"key":"byRealm","value":"false"},{"key":"expires","value":"1796386160"}],"pkg_path":"gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1"},{"bytes_delta":2279,"fee_delta":{"denom":"ugnot","amount":227900},"pkg_path":"gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1"}]
+INFO:       
+TX HASH:    2H1iNpYOvxHgEdNib1/lV7K1/e7jNkonZdQ1X3WfvmY=
+
+### sweepable 5: deployer to stray, 1 h
+$ gnokey maketx call -pkgpath gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1 -func Post -args g19g2dk0egr8rnaf82ctljlnplx7qf52spy70wkg -args Nobody\ is\ coming\ for\ this\ one.\ A\ day\ after\ it\ expires\,\ whoever\ sweeps\ it\ collects\ the\ stamp.\ \(5\) -args 1 -simulate only  # signer: deployer
+GAS USED:   7866516
+STORAGE DELTA:  2267 bytes
+STORAGE FEE:    226700ugnot
+TOTAL TX COST:  326701ugnot
+$ (same call) -gas-wanted 9439819 -gas-fee 9440ugnot -simulate test -broadcast
+(10 uint64)
+
+
+OK!
+GAS WANTED: 9439819
+GAS USED:   7866486
+HEIGHT:     1618015
+STORAGE DELTA:  2267 bytes
+STORAGE FEE:    226700ugnot
+TOTAL TX COST:  236140ugnot
+EVENTS:     [{"type":"Posted","attrs":[{"key":"id","value":"10"},{"key":"to","value":"g19g2dk0egr8rnaf82ctljlnplx7qf52spy70wkg"},{"key":"from","value":"g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx"},{"key":"byRealm","value":"false"},{"key":"expires","value":"1796386164"}],"pkg_path":"gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1"},{"bytes_delta":2267,"fee_delta":{"denom":"ugnot","amount":226700},"pkg_path":"gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1"}]
+INFO:       
+TX HASH:    hl4evQJS2pwMyiA5VgaYkeYUzr3vGDTftg+F7YQKcMk=
+
+### sweepable 6: deployer to stray, 1 h
+$ gnokey maketx call -pkgpath gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1 -func Post -args g19g2dk0egr8rnaf82ctljlnplx7qf52spy70wkg -args Nobody\ is\ coming\ for\ this\ one.\ A\ day\ after\ it\ expires\,\ whoever\ sweeps\ it\ collects\ the\ stamp.\ \(6\) -args 1 -simulate only  # signer: deployer
+GAS USED:   8566241
+STORAGE DELTA:  2262 bytes
+STORAGE FEE:    226200ugnot
+TOTAL TX COST:  326201ugnot
+$ (same call) -gas-wanted 10279489 -gas-fee 10280ugnot -simulate test -broadcast
+(11 uint64)
+
+
+OK!
+GAS WANTED: 10279489
+GAS USED:   8566221
+HEIGHT:     1618016
+STORAGE DELTA:  2262 bytes
+STORAGE FEE:    226200ugnot
+TOTAL TX COST:  236480ugnot
+EVENTS:     [{"type":"Posted","attrs":[{"key":"id","value":"11"},{"key":"to","value":"g19g2dk0egr8rnaf82ctljlnplx7qf52spy70wkg"},{"key":"from","value":"g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx"},{"key":"byRealm","value":"false"},{"key":"expires","value":"1796386167"}],"pkg_path":"gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1"},{"bytes_delta":2262,"fee_delta":{"denom":"ugnot","amount":226200},"pkg_path":"gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1"}]
+INFO:       
+TX HASH:    aBHiX/9aRqb2Nl57Djrf7useJJmFWUcv1WAKuaQ83BY=
+
+### sweepable 7: deployer to stray, 1 h
+$ gnokey maketx call -pkgpath gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1 -func Post -args g19g2dk0egr8rnaf82ctljlnplx7qf52spy70wkg -args Nobody\ is\ coming\ for\ this\ one.\ A\ day\ after\ it\ expires\,\ whoever\ sweeps\ it\ collects\ the\ stamp.\ \(7\) -args 1 -simulate only  # signer: deployer
+GAS USED:   8855394
+STORAGE DELTA:  2269 bytes
+STORAGE FEE:    226900ugnot
+TOTAL TX COST:  326901ugnot
+$ (same call) -gas-wanted 10626472 -gas-fee 10627ugnot -simulate test -broadcast
+(12 uint64)
+
+
+OK!
+GAS WANTED: 10626472
+GAS USED:   8855374
+HEIGHT:     1618017
+STORAGE DELTA:  2269 bytes
+STORAGE FEE:    226900ugnot
+TOTAL TX COST:  237527ugnot
+EVENTS:     [{"type":"Posted","attrs":[{"key":"id","value":"12"},{"key":"to","value":"g19g2dk0egr8rnaf82ctljlnplx7qf52spy70wkg"},{"key":"from","value":"g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx"},{"key":"byRealm","value":"false"},{"key":"expires","value":"1796386170"}],"pkg_path":"gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1"},{"bytes_delta":2269,"fee_delta":{"denom":"ugnot","amount":226900},"pkg_path":"gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1"}]
+INFO:       
+TX HASH:    5vgAOYZ2h3zq5uasb4l8fxX4R5YIM2wo3t4zg7IprrU=
+
+### sweepable 8: deployer to stray, 1 h
+$ gnokey maketx call -pkgpath gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1 -func Post -args g19g2dk0egr8rnaf82ctljlnplx7qf52spy70wkg -args Nobody\ is\ coming\ for\ this\ one.\ A\ day\ after\ it\ expires\,\ whoever\ sweeps\ it\ collects\ the\ stamp.\ \(8\) -args 1 -simulate only  # signer: deployer
+GAS USED:   9203480
+STORAGE DELTA:  2265 bytes
+STORAGE FEE:    226500ugnot
+TOTAL TX COST:  326501ugnot
+$ (same call) -gas-wanted 11044176 -gas-fee 11045ugnot -simulate test -broadcast
+(13 uint64)
+
+
+OK!
+GAS WANTED: 11044176
+GAS USED:   9203460
+HEIGHT:     1618018
+STORAGE DELTA:  2265 bytes
+STORAGE FEE:    226500ugnot
+TOTAL TX COST:  237545ugnot
+EVENTS:     [{"type":"Posted","attrs":[{"key":"id","value":"13"},{"key":"to","value":"g19g2dk0egr8rnaf82ctljlnplx7qf52spy70wkg"},{"key":"from","value":"g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx"},{"key":"byRealm","value":"false"},{"key":"expires","value":"1796386174"}],"pkg_path":"gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1"},{"bytes_delta":2265,"fee_delta":{"denom":"ugnot","amount":226500},"pkg_path":"gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1"}]
+INFO:       
+TX HASH:    XpDZulPrPa1RPBz4jNQ1dE50o/IpHEl3e+0Z4/5pdeo=

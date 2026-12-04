@@ -1,0 +1,10 @@
+# gno.land package status (gpas) for onyx-1, read 2026-12-04 11:07 UTC
+# https://gpas.latest.testnets.gno.land redirects to https://gpas.onyx.testnets.gno.land/
+
+| package | status | verdict at |
+|---|---|---|
+| gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1 | passed | 2026-12-04T10:57:02Z |
+| gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/shop | passed | 2026-12-04T10:57:50Z |
+| gno.land/r/g12mw6eqp268ez744vvj4cx4dp7pevflsnnvlgyk/thief | passed (attacker fixture) | 2026-12-04T11:01:23Z |
+
+Mode: automatic (packages that pass the checks are enabled automatically).
