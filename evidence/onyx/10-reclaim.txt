@@ -1,0 +1,22 @@
+# Reclaim of postcard #2 by its sender after expiry (1796385516 = 2026-12-04 11:58:36 UTC), 2026-12-04 12:00 UTC
+
+### deployer takes back postcard #2 after it expired uncollected
+$ gnokey maketx call -pkgpath gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1 -func Reclaim -args g1fh5th59uug9exvnkt55754w8e8ushckaxgewz0 -args 2 -simulate only  # signer: deployer
+GAS USED:   7727550
+STORAGE DELTA:  -2183 bytes
+STORAGE REFUND: 218300ugnot
+TOTAL TX COST:  -118299ugnot
+$ (same call) -gas-wanted 9273060 -gas-fee 9274ugnot -simulate test -broadcast
+
+
+
+OK!
+GAS WANTED: 9273060
+GAS USED:   7727520
+HEIGHT:     1618841
+STORAGE DELTA:  -2183 bytes
+STORAGE REFUND: 218300ugnot
+TOTAL TX COST:  -209026ugnot
+EVENTS:     [{"type":"Reclaimed","attrs":[{"key":"id","value":"2"},{"key":"to","value":"g1fh5th59uug9exvnkt55754w8e8ushckaxgewz0"},{"key":"from","value":"g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx"}],"pkg_path":"gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1"},{"bytes_delta":-2183,"fee_refund":{"denom":"ugnot","amount":218300},"pkg_path":"gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1","refund_withheld":false}]
+INFO:       
+TX HASH:    TtSb3H5YPETvWz0qg1hEXeyt3fN4uK7fDij4/DuHO28=
