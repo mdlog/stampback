@@ -23,7 +23,6 @@ for bin in "$ROOT/.tools/bin" "$ROOT/.tools/v1.8.1/bin"; do
 		echo "(gno fmt -l lists files that are not formatted; none above means all are)"
 		run "$bin/gno" lint ./...
 		run "$bin/gno" test -v ./...
-		run "$bin/gno" test -v ./evidence/onyx/thief
 	} > "$OUT/verify-$ver.txt"
 	grep -E '^\$|^\[exit|^ok|^FAIL|^--- FAIL' "$OUT/verify-$ver.txt"
 done

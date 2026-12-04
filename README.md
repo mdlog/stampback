@@ -1,0 +1,247 @@
+# Stampback
+
+Postcards on gno.land whose stamp the addressee collects.
+
+Leaving a postcard stores it in a realm, so the chain locks a storage deposit from the sender. Picking it up deletes it, and the chain refunds the deposit for the freed bytes to whoever signs the deletion. Stampback lets only the addressee sign that deletion until the postcard expires. Senders pay per collected postcard; stamps nobody collects go home.
+
+The realm never touches coins: it imports no banker. Every payment here is the chain's own storage-deposit accounting.
+
+| | |
+|---|---|
+| Realm | [`gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1`](https://onyx.testnets.gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1) on onyx-1 |
+| Example integration | [`…/stampback/shop`](https://onyx.testnets.gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/shop), a realm that leaves each buyer a postcard through `Notify` |
+| Receipts | [`evidence/onyx/RECEIPTS.md`](evidence/onyx/RECEIPTS.md): deployment, calls, and refused attacks, each with its hash |
+| Toolchain | gno v1.8.0 (`fc79041f4`); every test also passes unchanged on v1.8.1, which onyx-1 runs |
+
+## The numbers
+
+All from golden filetests that `gno test` checks, or from onyx-1 receipts.
+
+| | measured |
+|---|---|
+| What one postcard locks from its sender | 2,160 bytes (1-byte text) to 2,443 bytes (280-byte text): **≈ 0.22 to 0.24 GNOT** at 100 ugnot per byte |
+| What the addressee's pickup refunds, against what posting it locked | within 10 to 21 bytes at 1, 16, 256 and 1,024 stored postcards; over 48 pickups in random order, 44 within ±16 bytes, largest error 1,011 bytes ([why](#refund-error)) |
+| A pickup on onyx-1 | **total tx cost −110,240 ugnot**: 116,900 refunded, 6,660 fee ([receipt 5](evidence/onyx/RECEIPTS.md)) |
+| A pickup on a local node, mid-sized tree | total tx cost −209,782 ugnot: 217,600 refunded for 2,176 bytes, 7,818 fee ([transcript](evidence/transcripts/stage-local.txt)) |
+| A stranger's pickup on onyx-1 | refused: `no postcard #1 is waiting for you` ([receipt 4](evidence/onyx/RECEIPTS.md)) |
+| A pickup relayed through another realm on onyx-1, even signed by the addressee | refused: `must be called directly by an account` ([receipts 9, 10](evidence/onyx/RECEIPTS.md)) |
+| What the realm keeps after every postcard is gone | 31 to 57 bytes (the id counter and four totals) |
+| Gas per call on onyx-1 | `Post` 5.4 M, `PickUp` 5.5 M, `shop.Order` 7.0 M: a fee of about 0.006 GNOT |
+
+## How it works
+
+```
+sender     --Post(to, text, ttlHours)-->  realm stores the postcard;  chain locks ≈ 0.23 GNOT from the sender
+addressee  --PickUp(id)--------------->  realm deletes it;           chain refunds ≈ 0.23 GNOT to the addressee
+           if nobody picks it up:
+sender     --Reclaim(to, id)---------->  after expiry               chain refunds the sender
+anyone     --Sweep(to, id)------------>  24 h after expiry          chain refunds whoever sweeps
+a realm    --Notify(to, text, ttl)---->  like Post; the sender shown is the calling realm; nobody can Reclaim it
+```
+
+The chain decides who receives a refund: the signer of the transaction that frees the bytes (`processStorageDeposit` in `gno.land/pkg/sdk/vm/keeper.go`, refund = realm deposit × bytes freed ÷ realm storage). Stampback decides only who may free which postcard, and when.
+
+Open the [realm on onyx-1](https://onyx.testnets.gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1): the home page has a form to send a postcard and one to open any inbox. Each waiting postcard links to the transaction that picks it up, takes it back, or sweeps it, whichever is open at the time.
+
+## Try it
+
+On onyx-1 with gnokey (any funded key; the [agent faucet](https://faucet-agent.onyx.testnets.gno.land/limits) grants 50 GNOT a day):
+
+```sh
+R=gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1
+NET="-chainid onyx-1 -remote https://rpc.onyx.testnets.gno.land:443"
+
+# send a postcard; prints its id. The output shows STORAGE DELTA and STORAGE FEE.
+gnokey maketx call -pkgpath $R -func Post -args <addressee g1...> -args "See you at the tavern" -args 72 \
+  -gas-wanted 9000000 -gas-fee 9001ugnot -broadcast $NET <your key>
+
+# as the addressee: pick it up. The output shows STORAGE REFUND and a negative TOTAL TX COST.
+gnokey maketx call -pkgpath $R -func PickUp -args <id> -gas-wanted 9000000 -gas-fee 9001ugnot -broadcast $NET <addressee key>
+```
+
+Postcards nobody collected become sweepable by anyone 24 hours after they expire. The [list of waiting postcards](https://onyx.testnets.gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1:all) shows which ones, with a `Sweep` link.
+
+Locally:
+
+```sh
+scripts/bootstrap.sh            # builds gno, gnokey and gnodev v1.8.0 into .tools/bin (add "v1.8.1" for a second set)
+.tools/bin/gno test ./...       # unit tests and golden filetests, about 30 s
+scripts/verify.sh               # fmt, lint and test on every installed toolchain; transcripts in evidence/transcripts/
+.tools/bin/gnodev local -no-examples -remote gno.land=https://rpc.onyx.testnets.gno.land:443   # serves the realm on 127.0.0.1:8888
+KEYHOME=<gnokey home with keys alice, bob, mallory> scripts/stage.sh local       # the main flow, with receipts
+```
+
+`gno test` downloads `avl`, `sanitize` and the test helpers from the chain into gno's module cache, and gnodev then uses those copies; they match onyx-1's byte for byte. Run the tests once before gnodev. The `sanitize` in v1.8.0's `examples/` is an older revision, which is why the gnodev command skips `examples/`.
+
+## API
+
+| function | who may call it | when | what happens to the deposit |
+|---|---|---|---|
+| `Post(cur, to, text, ttlHours) uint64` | an account, directly | any time | the signer pays for the new bytes |
+| `Notify(cur, to, text, ttlHours) uint64` | another realm's code | any time | the outer transaction's signer pays; the postcard names the calling realm |
+| `PickUp(cur, id)` | the addressee, directly | until the postcard is gone | refunded to the addressee |
+| `Reclaim(cur, to, id)` | the account that posted it, directly | from expiry on | refunded to the sender |
+| `Sweep(cur, to, id)` | any account, directly | from expiry + 24 h on | refunded to whoever sweeps |
+| `Get(to, id) (Postcard, bool)`, `Waiting(to) int`, `Totals()` | anyone | any time | read only; `Postcard` is a copy |
+
+Limits: text 1 to 280 bytes of UTF-8, not only spaces; lifetime 1 to 720 hours; at most 64 postcards waiting in one inbox and at most 8 of them from one sender. You cannot post to yourself or to the realm's own address. Every postcard emits an event (`Posted`, `PickedUp`, `Reclaimed`, `Swept`), so its history stays in the transaction indexer after its bytes are gone.
+
+### Integrating with `Notify`
+
+```go
+import stampback "gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1"
+
+func Ship(cur realm, buyer address) {
+	// ...
+	stampback.Notify(cross(cur), buyer, "Your order shipped.", 72)
+}
+```
+
+The postcard names your realm's package path as its sender. The chain charges new storage to the transaction's signer, so the account that called your realm pays the deposit; tell your users. [`example/shop`](example/shop/shop.gno) is a complete example, deployed on onyx-1.
+
+## Trust boundaries
+
+What each export trusts, and how each of the five threat classes in `docs/resources/gno-security.md` is closed.
+
+| export | identity it acts on | how that identity is obtained |
+|---|---|---|
+| `Post` | sender = signer = payer | `cur.Previous().Address()`, after `cur.IsCurrent()` and `cur.Previous().IsUserCall()` |
+| `Notify` | sender = calling realm | `cur.Previous().PkgPath()`, after `cur.IsCurrent()`; refused if `cur.Previous().IsUser()` (accounts and `maketx run` scripts) |
+| `PickUp` | the inbox is the caller's own | key = caller address + id, so a caller cannot name another inbox |
+| `Reclaim` | caller must equal the stored sender | stored sender compared with the direct caller; postcards from `Notify` have none |
+| `Sweep` | anyone | only time is checked |
+
+- **Why direct calls only.** The chain refunds the signer, not the calling realm. If a realm could call `PickUp`, a relay realm would let the signer of the relayed transaction collect a stamp meant for someone else, and a postcard addressed to a realm's address could be collected by anyone who calls that realm. `IsUserCall()` refuses every caller that is not the signing account itself, including `maketx run` scripts. Receipts 9 and 10 show the refusal on onyx-1.
+- **Class 1a/1b (cur disclosure).** No interface in the realm, and `cur` is never handed to code the realm does not own. The two helpers that read `cur.Previous()` take the realm value as a non-first argument and check `rlm.IsCurrent()` first, the pattern in `effective-gno.md`.
+- **Class 2 (designation forgery).** No function takes a caller's address or path as a parameter. `to` is the only address argument, and it names an inbox, never an identity being acted for.
+- **Class 3 and 4 (implementation substitution, closed-over authority).** No exported function takes an interface, a callback or a constructor argument. Nothing outside the realm can change its behaviour.
+- **No `chain/runtime/unsafe`, no `chain/banker`.** Caller identity comes only from `cur`. Coins attached to a call are not read; see Limitations.
+- **Render input.** The path and query are parsed strictly (`net/url`, fixed routes, bech32 validation, `strconv` for numbers). Anything else gets a "Not found" page that does not repeat the input. Postcard text goes out one line at a time through `sanitize.InlineText`, so links, images, headings, tables, raw HTML and gnoweb tags show as the characters typed. Realm paths go through `sanitize.InlineCode`. The tests post hostile text and check the page: `TestRenderEscapesPostcardText`, `TestRenderMalformedPaths`. The live checks are in [`evidence/onyx/04-gnoweb-checks.txt`](evidence/onyx/04-gnoweb-checks.txt).
+
+### Contract review checklist
+
+From `docs/resources/gno-ai-contract-review.md` (v1.8.1), line by line:
+
+| item | here |
+|---|---|
+| Authenticated mutators take `cur realm` and call `cur.IsCurrent()` | yes, in `accountCaller` and `realmCaller`, which every mutator calls first. In a crossing function `cur` is always current (AGENTS.md says so), so the check guards the helpers, which take the realm value as an ordinary argument. |
+| No `chain/runtime/unsafe` beside `cur realm` | not imported |
+| Payment-guarded functions use `IsUserCall()` | `Post`, `PickUp`, `Reclaim`, `Sweep` |
+| No pointer to internal mutable state returned | `Get` returns a `Postcard` value |
+| No `/p/` pointer with mutators returned | the `avl.Tree` is unexported and never returned |
+| No exported `/p/` struct field that is such a pointer | none |
+| No `func(...)` callback with a `/p/`-typed parameter | none (the only closures are passed to the realm's own tree) |
+| Interface parameters guarded with canonical asserts | no interface parameters |
+| No `realm` value stored | none |
+| `/p/` fields with callback iterators unexported | `cards` is unexported |
+| Sensitive types declared in `/r/` | everything lives in the realm |
+| `Render` sanitizes paths, keys and values | yes, above |
+| `GetCoin` over `GetCoins` | no balance reads |
+
+The official audit-pattern harness (`misc/audit-pattern-harness`) runs all ten of its rules against `realm/` with zero hits, and its `gno test` step passes ([report](evidence/transcripts/audit-harness.md); records in [`audit/`](audit)). Its rules match text, so a clean run is a smoke test, not a proof.
+
+## Storage layout
+
+One `avl.Tree`, one node per postcard. The key is `<to>/<id, 10 digits>`, so one inbox is one key range. The value is one string: `<kind>|<from>|<posted>|<expires>|<text>`. There is no index by sender or by expiry.
+
+The layout was chosen by measurement before the realm was written ([`evidence/probes/`](evidence/probes/README.md)):
+
+- **The idiomatic slice removal refunds nothing.** With `append(s[:i], s[i+1:]...)` the backing array keeps its length and its stale tail, so in a 16-note inbox drained one by one, the first 15 pickups freed zero bytes. Rebuilding an exact-size slice frees each note's bytes.
+- **A B+ tree turns stamps into a lottery.** `bptree` allocates nodes of about 10 KB, so the post that opens a leaf pays about 1 GNOT and the pickup that empties it receives about 1 GNOT.
+- **One AVL node per postcard keeps each stamp with its postcard.** Each pickup refunded its own postcard's charge within 50 bytes for 46 of 48 postcards.
+- **A struct costs three times a string.** A note stored as a 5-field struct took 724 bytes, the same note as one packed string 223.
+- **Every extra index multiplies the stamp.** With indexes by id and by sender, a postcard cost about 6,400 bytes instead of 2,250.
+
+### Refund error
+
+The refund for a pickup is the bytes it frees, which are not exactly the bytes its post added: tree rotations move a few nodes. [`evidence/refund-error/`](evidence/refund-error) replays 48 posts to 12 addressees and 48 pickups in random order, one filetest per prefix, so the difference between two consecutive storage goldens is one operation.
+
+| | min | median | max |
+|---|---:|---:|---:|
+| charge of a post (bytes) | 1,257 | 2,263 | 2,282 |
+| refund of a pickup (bytes) | 1,237 | 2,263 | 2,275 |
+| refund − that postcard's own charge (bytes) | −1,011 | 0 | +998 |
+
+44 of 48 within ±16 bytes, 46 within ±64. The two large errors are the tree's first and last postcard: a lone root node costs about 1,000 bytes less than a node with a parent, so the first postcard into an empty realm is cheap (onyx-1 receipt 3: 1,200 bytes) and whoever removes a postcard that later becomes the last one gets that much less back. Totals match: 107,639 bytes charged, 107,602 refunded, 37 left.
+
+At scale ([`realm/filetests/z_scale_*`](realm/filetests)):
+
+| postcards stored | bytes per stored postcard | next post: charge | its pickup: refund | difference | refund for the oldest postcard | left after draining all |
+|---:|---:|---:|---:|---:|---:|---:|
+| 1 | 1,257 | 2,248 | 2,238 | −10 | 2,238 | 31 |
+| 16 | 2,196 | 2,263 | 2,245 | −18 | 2,238 | 49 |
+| 256 | 2,271 | 2,281 | 2,263 | −18 | 2,262 | 49 |
+| 1,024 | 2,285 | 2,295 | 2,274 | −21 | 2,259 | 57 |
+
+The drain step empties the realm through all three ways out (from 16 postcards up: half picked up, a quarter reclaimed, a quarter swept). `scripts/tabulate.py` prints both tables from the goldens.
+
+### Bounded work
+
+Every loop or tree walk in non-test code ([`evidence/transcripts/loops.txt`](evidence/transcripts/loops.txt)):
+
+| where | walks | bound |
+|---|---|---|
+| `countInbox` (in `Post` and `Notify`) | one inbox's key range | stops at 64, and no inbox can hold more |
+| `renderInbox` | one inbox's key range | 64 |
+| `renderAll` | `IterateByOffset` | 50 per page |
+| `quoteText` | lines of one postcard | 280 bytes of text |
+
+There are no maps, so no map iteration. Visiting one postcard costs about 70 k gas, which is why the sender check in `countInbox` is one string comparison rather than a parse. Parsing first made a post into a full inbox cost 16.3 M gas; the comparison brought it to 5.6 M.
+
+## Tests
+
+`gno test ./...` runs 13 unit tests and 131 golden filetests: 32 for the realm, 97 random-order refund steps, one for the shop and one for the attacker realm. The 1,081 layout-probe filetests in `evidence/probes/` are separate workspaces and run from their own folders. The same goldens pass on v1.8.0 and v1.8.1: [`verify-v1.8.0.txt`](evidence/transcripts/verify-v1.8.0.txt), [`verify-v1.8.1.txt`](evidence/transcripts/verify-v1.8.1.txt).
+
+- **Callers** (`TestCallsThroughRealmsAndScriptsAreRejected`, `z03`–`z05`, `z12`): a stranger, a wrapper realm, a `maketx run` script signed by the addressee or the sender, and an account calling `Notify` are all refused. Built with `testing.NewUserRealm`, `testing.NewCodeRealm` and `runtime.NewRealm(addr, "gno.land/e/<addr>/run")`.
+- **The ladder** (`TestReclaim`, `TestSweep`, `z06`–`z08`): `Reclaim` one block before expiry and `Sweep` one block before the grace ends are refused; at the boundary they succeed, with events.
+- **`Notify`** (`TestNotify`, `z11`, `example/shop`): a shop realm paid 1 GNOT by its caller (`// SEND:`) leaves a postcard; nobody can reclaim it; a stranger sweeps it after grace.
+- **Caps** (`TestInboxCaps`, `z09`, `z10`): the 9th postcard from one sender and the 65th in one inbox are refused; the addressee clears the griefer's postcards and collects each stamp.
+- **Render** (`TestRenderPages`, `TestRenderEscapesPostcardText`, `TestRenderMalformedPaths`): 27 malformed paths, none panics or echoes input.
+- **Storage** (`z01`, `z02`, `z_scale_*`, `evidence/refund-error`): `// Storage:` and `// Gas:` goldens at four sizes and per operation.
+
+There are no sealed interfaces, so there is no interface embedding to attack (threat class 3).
+
+## Deployment
+
+Both realms went live on onyx-1 on 2026-12-04, each enabled by the package approvals oracle about 30 s after `addpkg`. Every call was run with `-simulate only` first; the real transaction used gas used + 20 % and a fee of gas wanted ÷ 1000 + 1 ugnot (the +1 covers integer rounding at 1 ugnot per 1000 gas). Refused calls were then sent with `-simulate skip` so the chain records them. `scripts/stage.sh onyx` repeats the whole flow on fresh keys.
+
+## Limitations
+
+- **The refund rule is the chain's, and it can change.** If `ugnot` is ever added to the bank's `restricted_denoms`, refunds go to the storage fee collector instead of the signer, and Stampback's stamps stop reaching addressees. It is empty on onyx-1 and on gnoland-1 as of 2026-12-04.
+- **The addressee needs gas first.** An address that has never received coins cannot sign anything (`unknown address error`, tested on onyx-1), so its postcards wait until it is funded.
+- **Realm addressees can never pick up.** A realm cannot sign a transaction, and relayed pickups are refused on purpose. Postcards to a realm's address go back to their sender after expiry, or to a sweeper.
+- **The refund is the stamp ± a measured error,** usually within 21 bytes and at most about 1,000 bytes (0.1 GNOT) for the tree's first and last postcards. Every GNOT figure on the realm's pages is marked "≈".
+- **`Notify` postcards are paid for by whoever signed the outer transaction,** not by the realm whose name they carry. Integrators must tell their users.
+- **Coins sent with a call (`-send`) are not refunded.** The realm never reads them and cannot move them, so they stay at the realm's address for good. Don't attach coins.
+- **The `maketx run` refusal is tested locally only.** On onyx-1, `maketx run` is restricted to the seeded member, so the `/e/` cases are covered by unit tests and goldens.
+- **One inbox per address, public.** Everything on chain is readable by anyone, and so is every postcard. The cap of 64 per inbox and 8 per sender bounds flooding; it does not stop it. A flood costs the flooder about 0.23 GNOT a postcard, and the addressee collects it.
+- **There is no `proof` page.** The realm is immutable and has no owner, so it cannot list receipts of later transactions without adding an admin role. The receipts live in this repository.
+
+## Notes on the sources
+
+Places where the documentation and the code disagree, and what this repository did:
+
+- `docs/resources/gno-testing.md` suggests `gno test -run "_filetest.gno" .`. At v1.8.0 the `-run` filter is split on `/` and matched per element against `./<file>`, so that pattern selects nothing and prints `ok`. Use `-run '^\./z_'` (or no `-run`).
+- `AGENTS.md` says a `cur.IsCurrent()` check is always true in a crossing function, while the review checklist and the harness ask for one. Stampback does the check in helpers that receive the realm value as an ordinary argument, where it is meaningful.
+- `OriginSend` lives in `chain/runtime/unsafe` at v1.8.x, which `AGENTS.md` says not to import beside `cur`. So Stampback does not check attached coins (see Limitations).
+- Issue #6248 (a private package re-upload releases no deposit) does not touch Stampback: the realm is public and never re-uploaded.
+- GnoScan lists no onyx-1 network; the receipt links open it in custom-network mode against the onyx-1 RPC and indexer.
+
+## Layout
+
+```
+realm/                 the realm, gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1
+  stampback.gno        state and the exported functions
+  card.gno             the record format
+  render.gno           the pages
+  *_test.gno           unit tests
+  filetests/           golden filetests: callers, ladder, Notify, caps, scale
+example/shop/          a realm that leaves postcards through Notify (deployed)
+evidence/
+  onyx/                receipts, gnokey output, live page checks, the attacker realm (deployed)
+  refund-error/        48 random-order posts and pickups, one filetest per prefix
+  probes/              the throwaway realms that chose the layout (own workspaces)
+  transcripts/         verify runs, audit harness report, local gnodev run, loop list
+audit/                 audit-pattern-harness records for this realm
+scripts/               bootstrap, verify, stage, golden generation, tables
+```
