@@ -1,0 +1,30 @@
+$ gnokey maketx addpkg -pkgpath gno.land/r/g12mw6eqp268ez744vvj4cx4dp7pevflsnnvlgyk/thief -pkgdir evidence/onyx/thief -gas-wanted 5163050 -gas-fee 5164ugnot -broadcast -chainid onyx-1  # signer: intruder g12mw6eqp268ez744vvj4cx4dp7pevflsnnvlgyk
+
+OK!
+GAS WANTED: 5163050
+GAS USED:   4302512
+HEIGHT:     1617883
+EVENTS:     []
+INFO:       
+TX HASH:    qPmZHXeaMzTZgWDflnF7AgCib0CkaSlGxEK+7u4ZPBY=
+PKGPATH:    gno.land/r/g12mw6eqp268ez744vvj4cx4dp7pevflsnnvlgyk/thief
+
+$ gnokey maketx call -pkgpath gno.land/r/g12mw6eqp268ez744vvj4cx4dp7pevflsnnvlgyk/thief -func Grab -args 2 -simulate only  # signer: intruder
+GAS USED:   1802370
+Data: stampback: PickUp: must be called directly by an account, not through a realm or a script
+$ (same call) -gas-wanted 2162844 -gas-fee 2163ugnot -simulate skip -broadcast
+GAS WANTED: 2162844
+GAS USED:   1802340
+HEIGHT:     1617894
+TX HASH:    GaFBA/WO9X+KROKliTmc5m2qI8AwX+TbI579a/TDzNM=
+Data: stampback: PickUp: must be called directly by an account, not through a realm or a script
+
+$ gnokey maketx call -pkgpath gno.land/r/g12mw6eqp268ez744vvj4cx4dp7pevflsnnvlgyk/thief -func Grab -args 2 -simulate only  # signer: reader
+GAS USED:   1802370
+Data: stampback: PickUp: must be called directly by an account, not through a realm or a script
+$ (same call) -gas-wanted 2162844 -gas-fee 2163ugnot -simulate skip -broadcast
+GAS WANTED: 2162844
+GAS USED:   1802340
+HEIGHT:     1617895
+TX HASH:    ioUsbgixxBCasRCyYAsLFku2JjkVnwoMi+sgS4mkuHo=
+Data: stampback: PickUp: must be called directly by an account, not through a realm or a script
