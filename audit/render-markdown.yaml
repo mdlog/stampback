@@ -1,0 +1,8 @@
+id: stampback-render-markdown
+title: Render path echoed into markdown
+rule: render_markdown_escape
+fixtures:
+  - name: stampback
+    path: ../realm
+    want_gno_test: pass
+    want_pattern_hits: 0

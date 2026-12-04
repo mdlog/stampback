@@ -1,0 +1,8 @@
+id: stampback-pkg-mutable-pointer
+title: Pointer to a /p/-type with mutation methods returned from a realm
+rule: pkg_mutable_pointer
+fixtures:
+  - name: stampback
+    path: ../realm
+    want_gno_test: pass
+    want_pattern_hits: 0

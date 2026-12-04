@@ -1,0 +1,8 @@
+id: stampback-exported-pointer-leak
+title: Exported pointer exposes mutable state
+rule: exported_pointer_leak
+fixtures:
+  - name: stampback
+    path: ../realm
+    want_gno_test: pass
+    want_pattern_hits: 0

@@ -1,0 +1,8 @@
+id: stampback-origin-caller-auth
+title: OriginCaller used as authorization identity
+rule: origin_caller_auth
+fixtures:
+  - name: stampback
+    path: ../realm
+    want_gno_test: pass
+    want_pattern_hits: 0

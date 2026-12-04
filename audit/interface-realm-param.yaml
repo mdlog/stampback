@@ -1,0 +1,8 @@
+id: stampback-interface-realm-param
+title: Interface method exposes cur realm
+rule: interface_realm_param
+fixtures:
+  - name: stampback
+    path: ../realm
+    want_gno_test: pass
+    want_pattern_hits: 0
