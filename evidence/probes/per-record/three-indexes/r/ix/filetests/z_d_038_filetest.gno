@@ -1,0 +1,58 @@
+// PKGPATH: gno.land/r/spike/probe
+package probe
+
+import "gno.land/r/spike/ix"
+
+const text = "Pull up a stool - this note is exactly here to measure how many bytes a short message costs on chain."
+
+func main(cur realm) {
+	ix.PostD(cross(cur), address("g1gggggggggggggggggggaaaaaaaaaaaaaaaaaaa"), text)
+	ix.PostD(cross(cur), address("g1dddddddddddddddddddaaaaaaaaaaaaaaaaaaa"), text)
+	ix.PostD(cross(cur), address("g1hhhhhhhhhhhhhhhhhhhaaaaaaaaaaaaaaaaaaa"), text)
+	ix.PostD(cross(cur), address("g1mmmmmmmmmmmmmmmmmmmaaaaaaaaaaaaaaaaaaa"), text)
+	ix.PostD(cross(cur), address("g1aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"), text)
+	ix.PostD(cross(cur), address("g1cccccccccccccccccccaaaaaaaaaaaaaaaaaaa"), text)
+	ix.PostD(cross(cur), address("g1kkkkkkkkkkkkkkkkkkkaaaaaaaaaaaaaaaaaaa"), text)
+	ix.PostD(cross(cur), address("g1cccccccccccccccccccaaaaaaaaaaaaaaaaaaa"), text)
+	ix.PostD(cross(cur), address("g1gggggggggggggggggggaaaaaaaaaaaaaaaaaaa"), text)
+	ix.PostD(cross(cur), address("g1lllllllllllllllllllaaaaaaaaaaaaaaaaaaa"), text)
+	ix.PostD(cross(cur), address("g1aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"), text)
+	ix.PostD(cross(cur), address("g1kkkkkkkkkkkkkkkkkkkaaaaaaaaaaaaaaaaaaa"), text)
+	ix.PostD(cross(cur), address("g1eeeeeeeeeeeeeeeeeeeaaaaaaaaaaaaaaaaaaa"), text)
+	ix.PostD(cross(cur), address("g1aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"), text)
+	ix.PostD(cross(cur), address("g1cccccccccccccccccccaaaaaaaaaaaaaaaaaaa"), text)
+	ix.PostD(cross(cur), address("g1hhhhhhhhhhhhhhhhhhhaaaaaaaaaaaaaaaaaaa"), text)
+	ix.PostD(cross(cur), address("g1hhhhhhhhhhhhhhhhhhhaaaaaaaaaaaaaaaaaaa"), text)
+	ix.PostD(cross(cur), address("g1cccccccccccccccccccaaaaaaaaaaaaaaaaaaa"), text)
+	ix.PostD(cross(cur), address("g1eeeeeeeeeeeeeeeeeeeaaaaaaaaaaaaaaaaaaa"), text)
+	ix.PostD(cross(cur), address("g1cccccccccccccccccccaaaaaaaaaaaaaaaaaaa"), text)
+	ix.PostD(cross(cur), address("g1kkkkkkkkkkkkkkkkkkkaaaaaaaaaaaaaaaaaaa"), text)
+	ix.PostD(cross(cur), address("g1hhhhhhhhhhhhhhhhhhhaaaaaaaaaaaaaaaaaaa"), text)
+	ix.PostD(cross(cur), address("g1aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"), text)
+	ix.PostD(cross(cur), address("g1lllllllllllllllllllaaaaaaaaaaaaaaaaaaa"), text)
+	ix.PostD(cross(cur), address("g1cccccccccccccccccccaaaaaaaaaaaaaaaaaaa"), text)
+	ix.PostD(cross(cur), address("g1eeeeeeeeeeeeeeeeeeeaaaaaaaaaaaaaaaaaaa"), text)
+	ix.PostD(cross(cur), address("g1mmmmmmmmmmmmmmmmmmmaaaaaaaaaaaaaaaaaaa"), text)
+	ix.PostD(cross(cur), address("g1mmmmmmmmmmmmmmmmmmmaaaaaaaaaaaaaaaaaaa"), text)
+	ix.PostD(cross(cur), address("g1lllllllllllllllllllaaaaaaaaaaaaaaaaaaa"), text)
+	ix.PostD(cross(cur), address("g1aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"), text)
+	ix.PostD(cross(cur), address("g1lllllllllllllllllllaaaaaaaaaaaaaaaaaaa"), text)
+	ix.PostD(cross(cur), address("g1lllllllllllllllllllaaaaaaaaaaaaaaaaaaa"), text)
+	ix.PostD(cross(cur), address("g1hhhhhhhhhhhhhhhhhhhaaaaaaaaaaaaaaaaaaa"), text)
+	ix.PostD(cross(cur), address("g1aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"), text)
+	ix.PostD(cross(cur), address("g1eeeeeeeeeeeeeeeeeeeaaaaaaaaaaaaaaaaaaa"), text)
+	ix.PostD(cross(cur), address("g1aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"), text)
+	ix.PostD(cross(cur), address("g1kkkkkkkkkkkkkkkkkkkaaaaaaaaaaaaaaaaaaa"), text)
+	ix.PostD(cross(cur), address("g1dddddddddddddddddddaaaaaaaaaaaaaaaaaaa"), text)
+	println("ok")
+}
+
+// Output:
+// ok
+
+// Gas:
+// 6903049
+
+// Storage:
+// gno.land/r/spike/ix: 37255
+// gno.land/r/spike/probe: 0

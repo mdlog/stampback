@@ -1,0 +1,52 @@
+// PKGPATH: gno.land/r/spike/probe
+package probe
+
+import "gno.land/r/spike/bp"
+
+const text = "Pull up a stool - this note is exactly here to measure how many bytes a short message costs on chain."
+
+func main(cur realm) {
+	bp.LeaveH(cross(cur), address("g1aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"), text)
+	bp.LeaveH(cross(cur), address("g1bbbbbbbbbbbbbbbbbbbaaaaaaaaaaaaaaaaaaa"), text)
+	bp.LeaveH(cross(cur), address("g1cccccccccccccccccccaaaaaaaaaaaaaaaaaaa"), text)
+	bp.LeaveH(cross(cur), address("g1dddddddddddddddddddaaaaaaaaaaaaaaaaaaa"), text)
+	bp.LeaveH(cross(cur), address("g1eeeeeeeeeeeeeeeeeeeaaaaaaaaaaaaaaaaaaa"), text)
+	bp.LeaveH(cross(cur), address("g1fffffffffffffffffffaaaaaaaaaaaaaaaaaaa"), text)
+	bp.LeaveH(cross(cur), address("g1gggggggggggggggggggaaaaaaaaaaaaaaaaaaa"), text)
+	bp.LeaveH(cross(cur), address("g1hhhhhhhhhhhhhhhhhhhaaaaaaaaaaaaaaaaaaa"), text)
+	bp.LeaveH(cross(cur), address("g1jjjjjjjjjjjjjjjjjjjaaaaaaaaaaaaaaaaaaa"), text)
+	bp.LeaveH(cross(cur), address("g1kkkkkkkkkkkkkkkkkkkaaaaaaaaaaaaaaaaaaa"), text)
+	bp.LeaveH(cross(cur), address("g1mmmmmmmmmmmmmmmmmmmaaaaaaaaaaaaaaaaaaa"), text)
+	bp.LeaveH(cross(cur), address("g1nnnnnnnnnnnnnnnnnnnaaaaaaaaaaaaaaaaaaa"), text)
+	bp.LeaveH(cross(cur), address("g1pppppppppppppppppppaaaaaaaaaaaaaaaaaaa"), text)
+	bp.LeaveH(cross(cur), address("g1qqqqqqqqqqqqqqqqqqqaaaaaaaaaaaaaaaaaaa"), text)
+	bp.LeaveH(cross(cur), address("g1rrrrrrrrrrrrrrrrrrraaaaaaaaaaaaaaaaaaa"), text)
+	bp.LeaveH(cross(cur), address("g1sssssssssssssssssssaaaaaaaaaaaaaaaaaaa"), text)
+	bp.LeaveH(cross(cur), address("g1tttttttttttttttttttaaaaaaaaaaaaaaaaaaa"), text)
+	bp.LeaveH(cross(cur), address("g1uuuuuuuuuuuuuuuuuuuaaaaaaaaaaaaaaaaaaa"), text)
+	bp.LeaveH(cross(cur), address("g1vvvvvvvvvvvvvvvvvvvaaaaaaaaaaaaaaaaaaa"), text)
+	bp.LeaveH(cross(cur), address("g1wwwwwwwwwwwwwwwwwwwaaaaaaaaaaaaaaaaaaa"), text)
+	bp.LeaveH(cross(cur), address("g1xxxxxxxxxxxxxxxxxxxaaaaaaaaaaaaaaaaaaa"), text)
+	bp.LeaveH(cross(cur), address("g1yyyyyyyyyyyyyyyyyyyaaaaaaaaaaaaaaaaaaa"), text)
+	bp.LeaveH(cross(cur), address("g1zzzzzzzzzzzzzzzzzzzaaaaaaaaaaaaaaaaaaa"), text)
+	bp.LeaveH(cross(cur), address("g10000000000000000000aaaaaaaaaaaaaaaaaaa"), text)
+	bp.LeaveH(cross(cur), address("g12222222222222222222aaaaaaaaaaaaaaaaaaa"), text)
+	bp.LeaveH(cross(cur), address("g13333333333333333333aaaaaaaaaaaaaaaaaaa"), text)
+	bp.LeaveH(cross(cur), address("g14444444444444444444aaaaaaaaaaaaaaaaaaa"), text)
+	bp.LeaveH(cross(cur), address("g15555555555555555555aaaaaaaaaaaaaaaaaaa"), text)
+	bp.LeaveH(cross(cur), address("g16666666666666666666aaaaaaaaaaaaaaaaaaa"), text)
+	bp.LeaveH(cross(cur), address("g17777777777777777777aaaaaaaaaaaaaaaaaaa"), text)
+	bp.LeaveH(cross(cur), address("g18888888888888888888aaaaaaaaaaaaaaaaaaa"), text)
+	bp.LeaveH(cross(cur), address("g19999999999999999999aaaaaaaaaaaaaaaaaaa"), text)
+	println("ok")
+}
+
+// Output:
+// ok
+
+// Gas:
+// 5134308
+
+// Storage:
+// gno.land/r/spike/bp: 52252
+// gno.land/r/spike/probe: 0

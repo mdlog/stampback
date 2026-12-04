@@ -1,0 +1,79 @@
+// PKGPATH: gno.land/r/spike/probe
+package probe
+
+import "gno.land/r/spike/ix"
+
+const text = "Pull up a stool - this note is exactly here to measure how many bytes a short message costs on chain."
+
+func main(cur realm) {
+	ix.PostD(cross(cur), address("g1gggggggggggggggggggaaaaaaaaaaaaaaaaaaa"), text)
+	ix.PostD(cross(cur), address("g1dddddddddddddddddddaaaaaaaaaaaaaaaaaaa"), text)
+	ix.PostD(cross(cur), address("g1hhhhhhhhhhhhhhhhhhhaaaaaaaaaaaaaaaaaaa"), text)
+	ix.PostD(cross(cur), address("g1mmmmmmmmmmmmmmmmmmmaaaaaaaaaaaaaaaaaaa"), text)
+	ix.PostD(cross(cur), address("g1aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"), text)
+	ix.PostD(cross(cur), address("g1cccccccccccccccccccaaaaaaaaaaaaaaaaaaa"), text)
+	ix.PostD(cross(cur), address("g1kkkkkkkkkkkkkkkkkkkaaaaaaaaaaaaaaaaaaa"), text)
+	ix.PostD(cross(cur), address("g1cccccccccccccccccccaaaaaaaaaaaaaaaaaaa"), text)
+	ix.PostD(cross(cur), address("g1gggggggggggggggggggaaaaaaaaaaaaaaaaaaa"), text)
+	ix.PostD(cross(cur), address("g1lllllllllllllllllllaaaaaaaaaaaaaaaaaaa"), text)
+	ix.PostD(cross(cur), address("g1aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"), text)
+	ix.PostD(cross(cur), address("g1kkkkkkkkkkkkkkkkkkkaaaaaaaaaaaaaaaaaaa"), text)
+	ix.PostD(cross(cur), address("g1eeeeeeeeeeeeeeeeeeeaaaaaaaaaaaaaaaaaaa"), text)
+	ix.PostD(cross(cur), address("g1aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"), text)
+	ix.PostD(cross(cur), address("g1cccccccccccccccccccaaaaaaaaaaaaaaaaaaa"), text)
+	ix.PostD(cross(cur), address("g1hhhhhhhhhhhhhhhhhhhaaaaaaaaaaaaaaaaaaa"), text)
+	ix.PostD(cross(cur), address("g1hhhhhhhhhhhhhhhhhhhaaaaaaaaaaaaaaaaaaa"), text)
+	ix.PostD(cross(cur), address("g1cccccccccccccccccccaaaaaaaaaaaaaaaaaaa"), text)
+	ix.PostD(cross(cur), address("g1eeeeeeeeeeeeeeeeeeeaaaaaaaaaaaaaaaaaaa"), text)
+	ix.PostD(cross(cur), address("g1cccccccccccccccccccaaaaaaaaaaaaaaaaaaa"), text)
+	ix.PostD(cross(cur), address("g1kkkkkkkkkkkkkkkkkkkaaaaaaaaaaaaaaaaaaa"), text)
+	ix.PostD(cross(cur), address("g1hhhhhhhhhhhhhhhhhhhaaaaaaaaaaaaaaaaaaa"), text)
+	ix.PostD(cross(cur), address("g1aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"), text)
+	ix.PostD(cross(cur), address("g1lllllllllllllllllllaaaaaaaaaaaaaaaaaaa"), text)
+	ix.PostD(cross(cur), address("g1cccccccccccccccccccaaaaaaaaaaaaaaaaaaa"), text)
+	ix.PostD(cross(cur), address("g1eeeeeeeeeeeeeeeeeeeaaaaaaaaaaaaaaaaaaa"), text)
+	ix.PostD(cross(cur), address("g1mmmmmmmmmmmmmmmmmmmaaaaaaaaaaaaaaaaaaa"), text)
+	ix.PostD(cross(cur), address("g1mmmmmmmmmmmmmmmmmmmaaaaaaaaaaaaaaaaaaa"), text)
+	ix.PostD(cross(cur), address("g1lllllllllllllllllllaaaaaaaaaaaaaaaaaaa"), text)
+	ix.PostD(cross(cur), address("g1aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"), text)
+	ix.PostD(cross(cur), address("g1lllllllllllllllllllaaaaaaaaaaaaaaaaaaa"), text)
+	ix.PostD(cross(cur), address("g1lllllllllllllllllllaaaaaaaaaaaaaaaaaaa"), text)
+	ix.PostD(cross(cur), address("g1hhhhhhhhhhhhhhhhhhhaaaaaaaaaaaaaaaaaaa"), text)
+	ix.PostD(cross(cur), address("g1aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"), text)
+	ix.PostD(cross(cur), address("g1eeeeeeeeeeeeeeeeeeeaaaaaaaaaaaaaaaaaaa"), text)
+	ix.PostD(cross(cur), address("g1aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"), text)
+	ix.PostD(cross(cur), address("g1kkkkkkkkkkkkkkkkkkkaaaaaaaaaaaaaaaaaaa"), text)
+	ix.PostD(cross(cur), address("g1dddddddddddddddddddaaaaaaaaaaaaaaaaaaa"), text)
+	ix.PostD(cross(cur), address("g1fffffffffffffffffffaaaaaaaaaaaaaaaaaaa"), text)
+	ix.PostD(cross(cur), address("g1hhhhhhhhhhhhhhhhhhhaaaaaaaaaaaaaaaaaaa"), text)
+	ix.PostD(cross(cur), address("g1dddddddddddddddddddaaaaaaaaaaaaaaaaaaa"), text)
+	ix.PostD(cross(cur), address("g1kkkkkkkkkkkkkkkkkkkaaaaaaaaaaaaaaaaaaa"), text)
+	ix.PostD(cross(cur), address("g1cccccccccccccccccccaaaaaaaaaaaaaaaaaaa"), text)
+	ix.PostD(cross(cur), address("g1lllllllllllllllllllaaaaaaaaaaaaaaaaaaa"), text)
+	ix.PostD(cross(cur), address("g1fffffffffffffffffffaaaaaaaaaaaaaaaaaaa"), text)
+	ix.PostD(cross(cur), address("g1kkkkkkkkkkkkkkkkkkkaaaaaaaaaaaaaaaaaaa"), text)
+	ix.PostD(cross(cur), address("g1mmmmmmmmmmmmmmmmmmmaaaaaaaaaaaaaaaaaaa"), text)
+	ix.PostD(cross(cur), address("g1dddddddddddddddddddaaaaaaaaaaaaaaaaaaa"), text)
+	ix.PickD(cross(cur), address("g1fffffffffffffffffffaaaaaaaaaaaaaaaaaaa"), 39)
+	ix.PickD(cross(cur), address("g1cccccccccccccccccccaaaaaaaaaaaaaaaaaaa"), 18)
+	ix.PickD(cross(cur), address("g1hhhhhhhhhhhhhhhhhhhaaaaaaaaaaaaaaaaaaa"), 33)
+	ix.PickD(cross(cur), address("g1gggggggggggggggggggaaaaaaaaaaaaaaaaaaa"), 1)
+	ix.PickD(cross(cur), address("g1cccccccccccccccccccaaaaaaaaaaaaaaaaaaa"), 43)
+	ix.PickD(cross(cur), address("g1mmmmmmmmmmmmmmmmmmmaaaaaaaaaaaaaaaaaaa"), 47)
+	ix.PickD(cross(cur), address("g1aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"), 34)
+	ix.PickD(cross(cur), address("g1cccccccccccccccccccaaaaaaaaaaaaaaaaaaa"), 25)
+	ix.PickD(cross(cur), address("g1hhhhhhhhhhhhhhhhhhhaaaaaaaaaaaaaaaaaaa"), 22)
+	ix.PickD(cross(cur), address("g1kkkkkkkkkkkkkkkkkkkaaaaaaaaaaaaaaaaaaa"), 42)
+	ix.PickD(cross(cur), address("g1gggggggggggggggggggaaaaaaaaaaaaaaaaaaa"), 9)
+	println("ok")
+}
+
+// Output:
+// ok
+
+// Gas:
+// 11212486
+
+// Storage:
+// gno.land/r/spike/ix: 36796
+// gno.land/r/spike/probe: 0

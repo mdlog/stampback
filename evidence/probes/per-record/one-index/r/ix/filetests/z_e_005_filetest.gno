@@ -1,0 +1,25 @@
+// PKGPATH: gno.land/r/spike/probe
+package probe
+
+import "gno.land/r/spike/ix"
+
+const text = "Pull up a stool - this note is exactly here to measure how many bytes a short message costs on chain."
+
+func main(cur realm) {
+	ix.PostE(cross(cur), address("g1gggggggggggggggggggaaaaaaaaaaaaaaaaaaa"), text)
+	ix.PostE(cross(cur), address("g1dddddddddddddddddddaaaaaaaaaaaaaaaaaaa"), text)
+	ix.PostE(cross(cur), address("g1hhhhhhhhhhhhhhhhhhhaaaaaaaaaaaaaaaaaaa"), text)
+	ix.PostE(cross(cur), address("g1mmmmmmmmmmmmmmmmmmmaaaaaaaaaaaaaaaaaaa"), text)
+	ix.PostE(cross(cur), address("g1aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"), text)
+	println("ok")
+}
+
+// Output:
+// ok
+
+// Gas:
+// 1118733
+
+// Storage:
+// gno.land/r/spike/ix: 11978
+// gno.land/r/spike/probe: 0
