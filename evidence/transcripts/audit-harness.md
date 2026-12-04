@@ -11,7 +11,7 @@
 - pattern hits: got `0`, want `0`
 
 ```text
-ok      . 	23.23s
+ok      . 	23.94s
 ```
 
 
@@ -28,7 +28,7 @@ ok      . 	23.23s
 - pattern hits: got `0`, want `0`
 
 ```text
-ok      . 	23.27s
+ok      . 	23.60s
 ```
 
 
@@ -45,7 +45,7 @@ ok      . 	23.27s
 - pattern hits: got `0`, want `0`
 
 ```text
-ok      . 	23.27s
+ok      . 	24.74s
 ```
 
 
@@ -62,7 +62,7 @@ ok      . 	23.27s
 - pattern hits: got `0`, want `0`
 
 ```text
-ok      . 	23.24s
+ok      . 	31.58s
 ```
 
 
@@ -79,7 +79,7 @@ ok      . 	23.24s
 - pattern hits: got `0`, want `0`
 
 ```text
-ok      . 	22.98s
+ok      . 	23.20s
 ```
 
 
@@ -96,7 +96,7 @@ ok      . 	22.98s
 - pattern hits: got `0`, want `0`
 
 ```text
-ok      . 	23.16s
+ok      . 	23.13s
 ```
 
 
@@ -113,7 +113,7 @@ ok      . 	23.16s
 - pattern hits: got `0`, want `0`
 
 ```text
-ok      . 	23.22s
+ok      . 	23.36s
 ```
 
 
@@ -130,7 +130,7 @@ ok      . 	23.22s
 - pattern hits: got `0`, want `0`
 
 ```text
-ok      . 	23.16s
+ok      . 	23.02s
 ```
 
 
@@ -147,7 +147,7 @@ ok      . 	23.16s
 - pattern hits: got `0`, want `0`
 
 ```text
-ok      . 	23.03s
+ok      . 	23.39s
 ```
 
 
@@ -164,6 +164,6 @@ ok      . 	23.03s
 - pattern hits: got `0`, want `0`
 
 ```text
-ok      . 	23.08s
+ok      . 	22.98s
 ```
 
