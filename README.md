@@ -198,9 +198,10 @@ There are no maps, so no map iteration. Visiting one postcard costs about 70 k g
 
 ## Tests
 
-`gno test ./...` runs 13 unit tests and 131 golden filetests: 32 for the realm, 97 random-order refund steps, one for the shop and one for the attacker realm. The 1,081 layout-probe filetests in `evidence/probes/` are separate workspaces and run from their own folders. The same goldens pass on v1.8.0 and v1.8.1: [`verify-v1.8.0.txt`](evidence/transcripts/verify-v1.8.0.txt), [`verify-v1.8.1.txt`](evidence/transcripts/verify-v1.8.1.txt).
+`gno test ./...` runs 14 unit tests and 131 golden filetests: 32 for the realm, 97 random-order refund steps, one for the shop and one for the attacker realm. The 1,081 layout-probe filetests in `evidence/probes/` are separate workspaces and run from their own folders. The same goldens pass on v1.8.0 and v1.8.1: [`verify-v1.8.0.txt`](evidence/transcripts/verify-v1.8.0.txt), [`verify-v1.8.1.txt`](evidence/transcripts/verify-v1.8.1.txt).
 
 - **Callers** (`TestCallsThroughRealmsAndScriptsAreRejected`, `z03`–`z05`, `z12`): a stranger, a wrapper realm, a `maketx run` script signed by the addressee or the sender, and an account calling `Notify` are all refused. Built with `testing.NewUserRealm`, `testing.NewCodeRealm` and `runtime.NewRealm(addr, "gno.land/e/<addr>/run")`.
+- **Origin caller and attached coins** (`TestOriginCallerAndAttachedCoinsGrantNothing`): with `testing.SetOriginCaller` set to the addressee, a relay realm still cannot pick up, and with it set to the sender, a relay cannot post in her name. With `testing.SetOriginSend` attaching 1,000 GNOT, the ninth postcard from one sender is still refused.
 - **The ladder** (`TestReclaim`, `TestSweep`, `z06`–`z08`): `Reclaim` one block before expiry and `Sweep` one block before the grace ends are refused; at the boundary they succeed, with events.
 - **`Notify`** (`TestNotify`, `z11`, `example/shop`): a shop realm paid 1 GNOT by its caller (`// SEND:`) leaves a postcard; nobody can reclaim it; a stranger sweeps it after grace.
 - **Caps** (`TestInboxCaps`, `z09`, `z10`): the 9th postcard from one sender and the 65th in one inbox are refused; the addressee clears the griefer's postcards and collects each stamp.
@@ -211,7 +212,7 @@ There are no sealed interfaces, so there is no interface embedding to attack (th
 
 ## Deployment
 
-Both realms went live on onyx-1 on 2026-12-04, each enabled by the package approvals oracle about 30 s after `addpkg`; gpas lists both as `passed` ([`07-gpas.txt`](evidence/onyx/07-gpas.txt)). Every deployed `.gno` file was read back with `vm/qfile` and compared byte for byte with this repository ([`09-source-match.txt`](evidence/onyx/09-source-match.txt)): the code is identical, and seven filetests differ only by a `gno fmt` pass made after deployment. Every call was run with `-simulate only` first; the real transaction used gas used + 20 % and a fee of gas wanted ÷ 1000 + 1 ugnot (the +1 covers integer rounding at 1 ugnot per 1000 gas). Refused calls were then sent with `-simulate skip` so the chain records them. `scripts/stage.sh onyx` repeats the whole flow on fresh keys.
+Both realms went live on onyx-1 on 2026-12-04, each enabled by the package approvals oracle about 30 s after `addpkg`; gpas lists both as `passed` ([`07-gpas.txt`](evidence/onyx/07-gpas.txt)). `scripts/source-match.sh` reads every deployed `.gno` file back with `vm/qfile` and compares it byte for byte with the tag `deployed-onyx-1`: all 41 match ([`09-source-match.txt`](evidence/onyx/09-source-match.txt)). Since that tag only tests changed: a `gno fmt` pass over seven filetests and one new unit test. Every call was run with `-simulate only` first; the real transaction used gas used + 20 % and a fee of gas wanted ÷ 1000 + 1 ugnot (the +1 covers integer rounding at 1 ugnot per 1000 gas). Refused calls were then sent with `-simulate skip` so the chain records them. `scripts/stage.sh onyx` repeats the whole flow on fresh keys.
 
 ## Limitations
 

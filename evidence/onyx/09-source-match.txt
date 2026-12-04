@@ -1,50 +1,55 @@
-# Deployed source against this repository, 2026-12-04 11:15 UTC
-# Each deployed .gno file (vm/qfile on onyx-1) compared byte for byte with the repository copy.
+# Deployed source against this repository, 2026-12-04 11:17 UTC
+# chain: https://rpc.onyx.testnets.gno.land:443    commit: deployed-onyx-1 = df4e937    working tree: 63654b6+changes
 
-## gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1  (realm/)
-identical          card.gno
-identical          render.gno
-identical          render_test.gno
-identical          stampback.gno
-identical          stampback_test.gno
-identical          z01_post_pickup_filetest.gno
-identical          z02_post_filetest.gno
-identical          z03_intruder_pickup_filetest.gno
-identical before 3fcdbf5 (gno fmt of a filetest after deploy)  z04_wrapper_pickup_filetest.gno
-identical before 3fcdbf5 (gno fmt of a filetest after deploy)  z05_erun_pickup_filetest.gno
-identical          z06_reclaim_early_filetest.gno
-identical          z07_sweep_early_filetest.gno
-identical          z08_reclaim_sweep_filetest.gno
-identical          z09_griefer_cap_filetest.gno
-identical          z10_griefer_cleared_filetest.gno
-identical          z11_notify_no_reclaim_filetest.gno
-identical          z12_notify_from_account_filetest.gno
-identical          z_scale_0001_a_setup_filetest.gno
-identical          z_scale_0001_b_post_filetest.gno
-identical          z_scale_0001_c_pickup_new_filetest.gno
-identical          z_scale_0001_d_pickup_old_filetest.gno
-identical before 3fcdbf5 (gno fmt of a filetest after deploy)  z_scale_0001_e_drain_filetest.gno
-identical          z_scale_0016_a_setup_filetest.gno
-identical          z_scale_0016_b_post_filetest.gno
-identical          z_scale_0016_c_pickup_new_filetest.gno
-identical          z_scale_0016_d_pickup_old_filetest.gno
-identical before 3fcdbf5 (gno fmt of a filetest after deploy)  z_scale_0016_e_drain_filetest.gno
-identical          z_scale_0256_a_setup_filetest.gno
-identical          z_scale_0256_b_post_filetest.gno
-identical          z_scale_0256_c_pickup_new_filetest.gno
-identical          z_scale_0256_d_pickup_old_filetest.gno
-identical before 3fcdbf5 (gno fmt of a filetest after deploy)  z_scale_0256_e_drain_filetest.gno
-identical          z_scale_1024_a_setup_filetest.gno
-identical          z_scale_1024_b_post_filetest.gno
-identical          z_scale_1024_c_pickup_new_filetest.gno
-identical          z_scale_1024_d_pickup_old_filetest.gno
-identical before 3fcdbf5 (gno fmt of a filetest after deploy)  z_scale_1024_e_drain_filetest.gno
+## gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1 (realm/)
+| file | = deployed-onyx-1 | = working tree |
+|---|---|---|
+| card.gno | yes | yes |
+| render.gno | yes | yes |
+| render_test.gno | yes | yes |
+| stampback.gno | yes | yes |
+| stampback_test.gno | yes | no |
+| z01_post_pickup_filetest.gno | yes | yes |
+| z02_post_filetest.gno | yes | yes |
+| z03_intruder_pickup_filetest.gno | yes | yes |
+| z04_wrapper_pickup_filetest.gno | yes | no |
+| z05_erun_pickup_filetest.gno | yes | no |
+| z06_reclaim_early_filetest.gno | yes | yes |
+| z07_sweep_early_filetest.gno | yes | yes |
+| z08_reclaim_sweep_filetest.gno | yes | yes |
+| z09_griefer_cap_filetest.gno | yes | yes |
+| z10_griefer_cleared_filetest.gno | yes | yes |
+| z11_notify_no_reclaim_filetest.gno | yes | yes |
+| z12_notify_from_account_filetest.gno | yes | yes |
+| z_scale_0001_a_setup_filetest.gno | yes | yes |
+| z_scale_0001_b_post_filetest.gno | yes | yes |
+| z_scale_0001_c_pickup_new_filetest.gno | yes | yes |
+| z_scale_0001_d_pickup_old_filetest.gno | yes | yes |
+| z_scale_0001_e_drain_filetest.gno | yes | no |
+| z_scale_0016_a_setup_filetest.gno | yes | yes |
+| z_scale_0016_b_post_filetest.gno | yes | yes |
+| z_scale_0016_c_pickup_new_filetest.gno | yes | yes |
+| z_scale_0016_d_pickup_old_filetest.gno | yes | yes |
+| z_scale_0016_e_drain_filetest.gno | yes | no |
+| z_scale_0256_a_setup_filetest.gno | yes | yes |
+| z_scale_0256_b_post_filetest.gno | yes | yes |
+| z_scale_0256_c_pickup_new_filetest.gno | yes | yes |
+| z_scale_0256_d_pickup_old_filetest.gno | yes | yes |
+| z_scale_0256_e_drain_filetest.gno | yes | no |
+| z_scale_1024_a_setup_filetest.gno | yes | yes |
+| z_scale_1024_b_post_filetest.gno | yes | yes |
+| z_scale_1024_c_pickup_new_filetest.gno | yes | yes |
+| z_scale_1024_d_pickup_old_filetest.gno | yes | yes |
+| z_scale_1024_e_drain_filetest.gno | yes | no |
 
-## gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/shop  (example/shop/)
-identical          shop.gno
-identical before 3fcdbf5 (gno fmt of a filetest after deploy)  z_order_filetest.gno
+## gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/shop (example/shop/)
+| file | = deployed-onyx-1 | = working tree |
+|---|---|---|
+| shop.gno | yes | yes |
+| z_order_filetest.gno | yes | no |
 
-## gno.land/r/g12mw6eqp268ez744vvj4cx4dp7pevflsnnvlgyk/thief  (evidence/onyx/thief/)
-identical          thief.gno
-identical          z_grab_filetest.gno
-
+## gno.land/r/g12mw6eqp268ez744vvj4cx4dp7pevflsnnvlgyk/thief (evidence/onyx/thief/)
+| file | = deployed-onyx-1 | = working tree |
+|---|---|---|
+| thief.gno | yes | yes |
+| z_grab_filetest.gno | yes | yes |

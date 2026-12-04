@@ -95,6 +95,45 @@ func TestCallsThroughRealmsAndScriptsAreRejected(cur realm, t *testing.T) {
 	uassert.Equal(t, 1, Waiting(bob))
 }
 
+// Identity comes only from cur.Previous(). The transaction's origin caller
+// is never consulted, so a relay realm gains nothing from being reached in a
+// transaction the addressee or the sender signed. Coins attached to a call
+// are never read, so they lift no limit.
+func TestOriginCallerAndAttachedCoinsGrantNothing(cur realm, t *testing.T) {
+	alice, bob := testutils.TestAddress("oc-alice"), testutils.TestAddress("oc-bob")
+	const relay = "gno.land/r/test/relay"
+	const notDirect = "must be called directly by an account"
+	testing.SetRealm(testing.NewUserRealm(alice))
+	id := Post(cross(cur), bob, "for bob", 72)
+
+	// bob signed the transaction, but the call reaches Stampback through a
+	// relay realm. The caller Stampback sees is the relay, not bob, and the
+	// signer is visible only through chain/runtime/unsafe, which it does not
+	// import. It refuses rather than guess.
+	testing.SetOriginCaller(bob)
+	testing.SetRealm(testing.NewCodeRealm(relay))
+	uassert.AbortsContains(t, cur, notDirect, func() { PickUp(cross(cur), id) })
+
+	// alice signed, and a relay tries to post in her name.
+	testing.SetOriginCaller(alice)
+	testing.SetRealm(testing.NewCodeRealm(relay))
+	uassert.AbortsContains(t, cur, notDirect, func() { Post(cross(cur), bob, "not from alice", 72) })
+
+	// Attached coins buy no ninth postcard.
+	testing.SetRealm(testing.NewUserRealm(alice))
+	for i := 1; i < SenderCap; i++ {
+		Post(cross(cur), bob, "again", 72)
+	}
+	testing.SetOriginSend(chain.Coins{chain.NewCoin("ugnot", 1_000_000_000)})
+	uassert.AbortsContains(t, cur, "you already have 8 postcards waiting", func() { Post(cross(cur), bob, "paid extra", 72) })
+	testing.SetOriginSend(nil)
+	uassert.Equal(t, SenderCap, Waiting(bob))
+
+	testing.SetRealm(testing.NewUserRealm(bob))
+	PickUp(cross(cur), id)
+	uassert.Equal(t, SenderCap-1, Waiting(bob))
+}
+
 func TestNotify(cur realm, t *testing.T) {
 	bob, sweeper := testutils.TestAddress("nt-bob"), testutils.TestAddress("nt-sweeper")
 	const shop = "gno.land/r/test/shop"

@@ -24,4 +24,4 @@ curl -s https://indexer.onyx.testnets.gno.land/graphql/query -H 'Content-Type: a
   -d '{"query":"{ getTransactions(where: {hash: {eq: \"7q/uROXYVRtEuW+9S2HbuiXmfl+1KyF+kpIIgulePc4=\"}}) { block_height success gas_used response { log } messages { value { ... on MsgCall { caller func args } } } } }"}'
 ```
 
-Full gnokey output: `01-deploy-realm.txt`, `02-deploy-shop.txt`, `03-stage.txt`. Live page checks: `04-gnoweb-checks.txt`. Attacker realm: `05-thief.txt`. An unfunded address trying to sign: `06-unfunded.txt`. Package status from gpas: `07-gpas.txt`. Seeded postcards (#4 to #13): `08-seed.txt`. Deployed source against the repository: `09-source-match.txt`.
+Full gnokey output: `01-deploy-realm.txt`, `02-deploy-shop.txt`, `03-stage.txt`. Live page checks: `04-gnoweb-checks.txt`. Attacker realm: `05-thief.txt`. An unfunded address trying to sign: `06-unfunded.txt`. Package status from gpas: `07-gpas.txt`. Seeded postcards (#4 to #13): `08-seed.txt`. Deployed source against the tag `deployed-onyx-1`: `09-source-match.txt` (from `scripts/source-match.sh`).
