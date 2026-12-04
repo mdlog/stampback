@@ -80,6 +80,8 @@ scripts/bootstrap.sh            # builds gno, gnokey and gnodev v1.8.0 into .too
 scripts/verify.sh               # fmt, lint and test on every installed toolchain; transcripts in evidence/transcripts/
 .tools/bin/gnodev local -no-examples -remote gno.land=https://rpc.onyx.testnets.gno.land:443   # serves the realm on 127.0.0.1:8888
 KEYHOME=<gnokey home with keys alice, bob, mallory> scripts/stage.sh local       # the main flow, with receipts
+KEYHOME=<gnokey home> scripts/deploy.sh onyx <your key>   # your own copy of both realms under gno.land/r/<your address>/
+scripts/gas-full-inbox.sh       # fills one inbox to 64 on a throwaway gnodev and records Post's gas at every size
 ```
 
 `gno test` downloads `avl`, `sanitize` and the test helpers from the chain into gno's module cache, and gnodev then uses those copies; they match onyx-1's byte for byte. Run the tests once before gnodev. The `sanitize` in v1.8.0's `examples/` is an older revision, which is why the gnodev command skips `examples/`.
@@ -257,5 +259,5 @@ evidence/
   probes/              the throwaway realms that chose the layout (own workspaces)
   transcripts/         verify runs, audit harness report, local gnodev run, loop list
 audit/                 audit-pattern-harness records for this realm
-scripts/               bootstrap, verify, stage, golden generation, tables
+scripts/               bootstrap, verify, deploy, stage, seed, source match, gas curve, golden generation, tables
 ```

@@ -14,7 +14,7 @@ GNOKEY="${GNOKEY:-$LIB_ROOT/.tools/bin/gnokey}"
 SB="gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1"
 SHOP="gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/shop"
 case "${NET:?}" in
-local) REMOTE="127.0.0.1:26657"; CHAINID="dev" ;;
+local) REMOTE="${REMOTE:-127.0.0.1:26657}"; CHAINID="dev" ;;
 onyx) REMOTE="https://rpc.onyx.testnets.gno.land:443"; CHAINID="onyx-1" ;;
 *) echo "unknown network $NET" >&2; exit 2 ;;
 esac
