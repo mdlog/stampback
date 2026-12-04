@@ -211,7 +211,7 @@ There are no sealed interfaces, so there is no interface embedding to attack (th
 
 ## Deployment
 
-Both realms went live on onyx-1 on 2026-12-04, each enabled by the package approvals oracle about 30 s after `addpkg`; gpas lists both as `passed` ([`07-gpas.txt`](evidence/onyx/07-gpas.txt)). Every call was run with `-simulate only` first; the real transaction used gas used + 20 % and a fee of gas wanted ÷ 1000 + 1 ugnot (the +1 covers integer rounding at 1 ugnot per 1000 gas). Refused calls were then sent with `-simulate skip` so the chain records them. `scripts/stage.sh onyx` repeats the whole flow on fresh keys.
+Both realms went live on onyx-1 on 2026-12-04, each enabled by the package approvals oracle about 30 s after `addpkg`; gpas lists both as `passed` ([`07-gpas.txt`](evidence/onyx/07-gpas.txt)). Every deployed `.gno` file was read back with `vm/qfile` and compared byte for byte with this repository ([`09-source-match.txt`](evidence/onyx/09-source-match.txt)): the code is identical, and seven filetests differ only by a `gno fmt` pass made after deployment. Every call was run with `-simulate only` first; the real transaction used gas used + 20 % and a fee of gas wanted ÷ 1000 + 1 ugnot (the +1 covers integer rounding at 1 ugnot per 1000 gas). Refused calls were then sent with `-simulate skip` so the chain records them. `scripts/stage.sh onyx` repeats the whole flow on fresh keys.
 
 ## Limitations
 
