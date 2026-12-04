@@ -1,0 +1,9 @@
+{
+  "name": "stampback-demo-video",
+  "private": true,
+  "type": "module",
+  "description": "Films the narrated Stampback demo from real gnokey calls on onyx-1 and the live gnoweb pages. See README.md.",
+  "dependencies": {
+    "playwright-core": "1.64.1"
+  }
+}

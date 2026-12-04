@@ -260,4 +260,5 @@ evidence/
   transcripts/         verify runs, audit harness report, local gnodev run, loop list
 audit/                 audit-pattern-harness records for this realm
 scripts/               bootstrap, verify, deploy, stage, seed, source match, gas curve, golden generation, tables
+video/                 the pipeline that films the demo video on onyx-1 (see video/README.md)
 ```
