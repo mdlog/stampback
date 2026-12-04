@@ -11,7 +11,7 @@ The realm never touches coins: it imports no banker. Every payment here is the c
 | Realm | [`gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1`](https://onyx.testnets.gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1) on onyx-1 |
 | Example integration | [`…/stampback/shop`](https://onyx.testnets.gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/shop), a realm that leaves each buyer a postcard through `Notify` |
 | Receipts | [`evidence/onyx/RECEIPTS.md`](evidence/onyx/RECEIPTS.md): deployment, calls, and refused attacks, each with its hash |
-| Toolchain | gno v1.8.0 (`fc79041f4`); every test also passes unchanged on v1.8.1, which onyx-1 runs |
+| Toolchain | gno v1.8.0 (`fc79041f4`); every test also passes unchanged on v1.8.1, the code onyx-1 runs (it reports `vm.version=v1.8.1-rc.1`, a tag on the same commit as `v1.8.1`) |
 
 ## The numbers
 
