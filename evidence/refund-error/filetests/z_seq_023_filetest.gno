@@ -1,0 +1,62 @@
+// PKGPATH: gno.land/r/test/seq
+package seq
+
+import (
+	"strconv"
+	"testing"
+
+	"gno.land/p/nt/testutils/v0"
+	stampback "gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1"
+)
+
+var text = "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+
+func rcpt(i int) address   { return testutils.TestAddress("rcpt-" + strconv.Itoa(i)) }
+func sender(i int) address { return testutils.TestAddress("sender-" + strconv.Itoa(i)) }
+
+func post(cur realm, from, to address) uint64 {
+	testing.SetRealm(testing.NewUserRealm(from))
+	return stampback.Post(cross(cur), to, text, 1)
+}
+
+func pickUp(cur realm, to address, id uint64) {
+	testing.SetRealm(testing.NewUserRealm(to))
+	stampback.PickUp(cross(cur), id)
+}
+
+func main(cur realm) {
+	post(cur, sender(0), rcpt(5))
+	post(cur, sender(1), rcpt(2))
+	post(cur, sender(2), rcpt(6))
+	post(cur, sender(3), rcpt(10))
+	post(cur, sender(4), rcpt(0))
+	post(cur, sender(5), rcpt(1))
+	post(cur, sender(6), rcpt(8))
+	post(cur, sender(7), rcpt(1))
+	post(cur, sender(8), rcpt(5))
+	post(cur, sender(9), rcpt(9))
+	post(cur, sender(10), rcpt(0))
+	post(cur, sender(11), rcpt(8))
+	post(cur, sender(12), rcpt(3))
+	post(cur, sender(13), rcpt(0))
+	post(cur, sender(14), rcpt(1))
+	post(cur, sender(15), rcpt(6))
+	post(cur, sender(16), rcpt(6))
+	post(cur, sender(17), rcpt(1))
+	post(cur, sender(18), rcpt(3))
+	post(cur, sender(19), rcpt(1))
+	post(cur, sender(20), rcpt(8))
+	post(cur, sender(21), rcpt(6))
+	post(cur, sender(22), rcpt(0))
+	println("ok")
+}
+
+// Output:
+// ok
+
+// Gas:
+// 105172889
+
+// Storage:
+// gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1: 51016
+// gno.land/r/test/seq: 0
