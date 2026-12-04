@@ -1,0 +1,28 @@
+# Live gnoweb checks, 2026-12-04 10:59 UTC
+# status  first heading  URL
+200  Stampback  https://onyx.testnets.gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1
+200  Inbox of g1fh5th59uug9exvnkt55754w8e8ushckaxgewz0  https://onyx.testnets.gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1:to/g1fh5th59uug9exvnkt55754w8e8ushckaxgewz0
+200  Postcard #2  https://onyx.testnets.gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1:to/g1fh5th59uug9exvnkt55754w8e8ushckaxgewz0/2
+200  Postcard #3  https://onyx.testnets.gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1:to/g1fh5th59uug9exvnkt55754w8e8ushckaxgewz0/3
+200  Every waiting postcard  https://onyx.testnets.gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1:all
+200  Leave postcards from your realm  https://onyx.testnets.gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1:hook
+200  Inbox of g1fh5th59uug9exvnkt55754w8e8ushckaxgewz0  https://onyx.testnets.gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1:inbox?addr=g1fh5th59uug9exvnkt55754w8e8ushckaxgewz0
+200  Not found  https://onyx.testnets.gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1:to/zzz
+200  Not found  https://onyx.testnets.gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1:to/g1fh5th59uug9exvnkt55754w8e8ushckaxgewz0/abc
+200  Not found  https://onyx.testnets.gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1:to/g1fh5th59uug9exvnkt55754w8e8ushckaxgewz0/0
+200  Not found  https://onyx.testnets.gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1:to/g1fh5th59uug9exvnkt55754w8e8ushckaxgewz0/99999999999999999999999
+200  Not found  https://onyx.testnets.gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1:all?page=-1
+200  Not found  https://onyx.testnets.gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1:all?page=abc
+200  Not found  https://onyx.testnets.gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1:to/g1fh5th59uug9exvnkt55754w8e8ushckaxgewz0/1/2
+400  400 Bad Request  https://onyx.testnets.gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1:%zz
+200  Not found  https://onyx.testnets.gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1:to/[x](javascript:alert(1))   (sent with curl -g)
+200  Not found  https://onyx.testnets.gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1:a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a
+
+shop: 200
+
+Note on the last two rows: the realm's own output for every malformed path is
+its "Not found" page, which never repeats the path. The only places the
+requested text shows up in the HTML are gnoweb's own search box and
+breadcrumb, as an HTML-escaped attribute value or a percent-encoded
+same-origin link. `%zz` and the bracketed path are refused by gnoweb itself
+(400) or rendered as "Not found"; nothing panics.

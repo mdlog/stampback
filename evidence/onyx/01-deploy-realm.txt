@@ -1,0 +1,10 @@
+$ gnokey maketx addpkg -pkgpath gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1 -pkgdir realm -gas-wanted 120000000 -gas-fee 120001ugnot -broadcast -chainid onyx-1  # signer: deployer g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx
+
+OK!
+GAS WANTED: 120000000
+GAS USED:   99084533
+HEIGHT:     1617815
+EVENTS:     []
+INFO:       
+TX HASH:    8m3Ubi5RGbcjuYdD4iusTz0wG+6cQU+d9SrLSjJPd6E=
+PKGPATH:    gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1
