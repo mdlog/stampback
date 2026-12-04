@@ -26,7 +26,7 @@ All from golden filetests that `gno test` checks, or from onyx-1 receipts.
 | A stranger's pickup on onyx-1 | refused: `no postcard #1 is waiting for you` ([receipt 4](evidence/onyx/RECEIPTS.md)) |
 | A pickup relayed through another realm on onyx-1, even signed by the addressee | refused: `must be called directly by an account` ([receipts 9, 10](evidence/onyx/RECEIPTS.md)) |
 | What the realm keeps after every postcard is gone | 31 to 57 bytes (the id counter and four totals) |
-| Gas per call | `Post`: 5.4 M into an empty realm on onyx-1 (receipt 3), then about 362 k more for every postcard already waiting in that inbox, up to 28.6 M for the 64th ([curve](evidence/transcripts/gas-full-inbox.txt), measured on local gnodev, whose first post came within 0.02 % of receipt 3). `PickUp`: 5.5 to 7.0 M on onyx-1, 8.6 M from a full inbox. `shop.Order`: 7.0 M. At 1 ugnot per 1,000 gas the fee is 0.005 to 0.029 GNOT |
+| Gas per call | `Post`: 5.4 M into an empty realm on onyx-1 (receipt 3), then about 362 k more for every postcard already waiting in that inbox, up to 28.6 M for the 64th ([curve](evidence/transcripts/gas-full-inbox.txt), measured on local gnodev, whose first post came within 0.02 % of receipt 3). `PickUp`: 5.5 to 7.6 M on onyx-1, 8.6 M from a full inbox. `shop.Order`: 7.0 M. At 1 ugnot per 1,000 gas the fee is 0.005 to 0.029 GNOT |
 
 ## How it works
 
@@ -59,6 +59,8 @@ gnokey maketx call -pkgpath $R -func Post -args <addressee g1...> -args "See you
 # as the addressee: pick it up. The output shows STORAGE REFUND and a negative TOTAL TX COST.
 gnokey maketx call -pkgpath $R -func PickUp -args <id> -gas-wanted 12000000 -gas-fee 12001ugnot -broadcast $NET <addressee key>
 ```
+
+The `Pick up` and `Sweep` links on the realm's pages open gnoweb's help page, whose ready-made command sets `-gas-fee 1000000ugnot`: 1 GNOT, more than any stamp, so with it the total cost is positive. Use the fees above.
 
 With only one account, sweep. Postcards nobody collected become sweepable by anyone 24 hours after they expire, and the sweeper gets the stamp. Postcards #6 to #13 were left for `g19g2dk0egr8rnaf82ctljlnplx7qf52spy70wkg`, an address whose key was made for this and never signs, and are sweepable from about 12:10 UTC on 2026-12-05 until someone sweeps them ([seed transcript](evidence/onyx/08-seed.txt)):
 
