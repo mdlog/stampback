@@ -1,0 +1,103 @@
+# Stampback on local (dev), 2026-12-04 10:54 UTC
+sender alice = g1gwee2qs38jt7v7c0yf3crqcxltq6jawkhdah4f
+addressee bob = g1g2xp6vckgw2ql3jj79hea7r5zvmfhkd9e2pjyk
+intruder mallory = g1hhru52thu80d28sq3lzz3p6rf3j4uq5a7n70u0
+
+### 1. alice posts a postcard to bob
+$ gnokey maketx call -pkgpath gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1 -func Post -args g1g2xp6vckgw2ql3jj79hea7r5zvmfhkd9e2pjyk -args Saved\ you\ a\ seat\ by\ the\ fire.\ Bring\ the\ dice. -args 72 -simulate only  # signer: alice
+GAS USED:   6955847
+STORAGE DELTA:  2191 bytes
+STORAGE FEE:    219100ugnot
+TOTAL TX COST:  319101ugnot
+$ (same call) -gas-wanted 8347016 -gas-fee 8348ugnot -simulate test -broadcast
+(4 uint64)
+
+
+OK!
+GAS WANTED: 8347016
+GAS USED:   6955817
+HEIGHT:     13
+STORAGE DELTA:  2191 bytes
+STORAGE FEE:    219100ugnot
+TOTAL TX COST:  227448ugnot
+EVENTS:     [{"type":"Posted","attrs":[{"key":"id","value":"4"},{"key":"to","value":"g1g2xp6vckgw2ql3jj79hea7r5zvmfhkd9e2pjyk"},{"key":"from","value":"g1gwee2qs38jt7v7c0yf3crqcxltq6jawkhdah4f"},{"key":"byRealm","value":"false"},{"key":"expires","value":"1796640835"}],"pkg_path":"gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1"},{"bytes_delta":2191,"fee_delta":{"denom":"ugnot","amount":219100},"pkg_path":"gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1"}]
+INFO:       
+TX HASH:    ozXI0q3GrTbpBOxWe7hCmabIU5lAURuRP+MtqSGwEIY=
+
+### 2. mallory tries to pick it up (refused)
+$ gnokey maketx call -pkgpath gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1 -func PickUp -args 4 -simulate only  # signer: mallory
+GAS USED:   3693614
+Data: stampback: PickUp: no postcard #4 is waiting for you
+Data: errors.FmtError{format:"stampback: PickUp: no postcard #4 is waiting for you", args:[]interface {}(nil)}
+$ (same call) -gas-wanted 4432336 -gas-fee 4433ugnot -simulate skip -broadcast
+GAS WANTED: 4432336
+GAS USED:   3693584
+HEIGHT:     15
+EVENTS:     []
+INFO:       vm.version=develop
+TX HASH:    TqLpaYePXdgax1jZQ1fWkafhEfK8v0ivUO7vmqke2Ao=
+Data: stampback: PickUp: no postcard #4 is waiting for you
+Data: errors.FmtError{format:"stampback: PickUp: no postcard #4 is waiting for you", args:[]interface {}(nil)}
+
+### 3. bob picks it up (the refund goes to bob)
+$ gnokey maketx call -pkgpath gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1 -func PickUp -args 4 -simulate only  # signer: bob
+GAS USED:   6514913
+STORAGE DELTA:  -2176 bytes
+STORAGE REFUND: 217600ugnot
+TOTAL TX COST:  -117599ugnot
+$ (same call) -gas-wanted 7817895 -gas-fee 7818ugnot -simulate test -broadcast
+
+
+
+OK!
+GAS WANTED: 7817895
+GAS USED:   6514883
+HEIGHT:     17
+STORAGE DELTA:  -2176 bytes
+STORAGE REFUND: 217600ugnot
+TOTAL TX COST:  -209782ugnot
+EVENTS:     [{"type":"PickedUp","attrs":[{"key":"id","value":"4"},{"key":"to","value":"g1g2xp6vckgw2ql3jj79hea7r5zvmfhkd9e2pjyk"},{"key":"from","value":"g1gwee2qs38jt7v7c0yf3crqcxltq6jawkhdah4f"}],"pkg_path":"gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1"},{"bytes_delta":-2176,"fee_refund":{"denom":"ugnot","amount":217600},"pkg_path":"gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1","refund_withheld":false}]
+INFO:       
+TX HASH:    J4cqOMz+yUjXi0dbZUwTn9aOkxvuACrUnzGyrnAxETE=
+
+### 4. alice posts one that expires in an hour (to reclaim later)
+$ gnokey maketx call -pkgpath gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1 -func Post -args g1g2xp6vckgw2ql3jj79hea7r5zvmfhkd9e2pjyk -args If\ you\ don\'t\ come\ for\ this\ one\,\ I\'ll\ take\ it\ back. -args 1 -simulate only  # signer: alice
+GAS USED:   6790902
+STORAGE DELTA:  2191 bytes
+STORAGE FEE:    219100ugnot
+TOTAL TX COST:  319101ugnot
+$ (same call) -gas-wanted 8149082 -gas-fee 8150ugnot -simulate test -broadcast
+(5 uint64)
+
+
+OK!
+GAS WANTED: 8149082
+GAS USED:   6790872
+HEIGHT:     19
+STORAGE DELTA:  2191 bytes
+STORAGE FEE:    219100ugnot
+TOTAL TX COST:  227250ugnot
+EVENTS:     [{"type":"Posted","attrs":[{"key":"id","value":"5"},{"key":"to","value":"g1g2xp6vckgw2ql3jj79hea7r5zvmfhkd9e2pjyk"},{"key":"from","value":"g1gwee2qs38jt7v7c0yf3crqcxltq6jawkhdah4f"},{"key":"byRealm","value":"false"},{"key":"expires","value":"1796385244"}],"pkg_path":"gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1"},{"bytes_delta":2191,"fee_delta":{"denom":"ugnot","amount":219100},"pkg_path":"gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1"}]
+INFO:       
+TX HASH:    YMznuUW1pk+6hiiDAvMcIYRg/oXa6YDbshJBIOk087s=
+
+### 5. bob orders from the example shop, which leaves a postcard through Notify
+$ gnokey maketx call -pkgpath gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/shop -func Order -args a\ tavern\ mug -simulate only  # signer: bob
+GAS USED:   8231877
+STORAGE DELTA:  2229 bytes
+STORAGE FEE:    222900ugnot
+TOTAL TX COST:  322901ugnot
+$ (same call) -gas-wanted 9878252 -gas-fee 9879ugnot -simulate test -broadcast
+(6 uint64)
+
+
+OK!
+GAS WANTED: 9878252
+GAS USED:   8231847
+HEIGHT:     21
+STORAGE DELTA:  2229 bytes
+STORAGE FEE:    222900ugnot
+TOTAL TX COST:  232779ugnot
+EVENTS:     [{"type":"Posted","attrs":[{"key":"id","value":"6"},{"key":"to","value":"g1g2xp6vckgw2ql3jj79hea7r5zvmfhkd9e2pjyk"},{"key":"from","value":"gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/shop"},{"key":"byRealm","value":"true"},{"key":"expires","value":"1796640845"}],"pkg_path":"gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1"},{"bytes_delta":2229,"fee_delta":{"denom":"ugnot","amount":222900},"pkg_path":"gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1"}]
+INFO:       
+TX HASH:    gOVoKU0is+yCWP36bAV1OjQcHCZVDGfmmukxj23Dn34=
