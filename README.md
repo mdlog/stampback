@@ -2,7 +2,7 @@
 
 Postcards on gno.land whose stamp the addressee collects.
 
-Leaving a postcard stores it in a realm, so the chain locks a storage deposit from the sender. Picking it up deletes it, and the chain refunds the deposit for the freed bytes to whoever signs the deletion. Stampback lets only the addressee sign that deletion until the postcard expires. Senders pay per collected postcard; stamps nobody collects go home.
+Leaving a postcard stores it in a realm, so the chain locks a storage deposit from the sender. Picking it up deletes it, and the chain refunds the deposit for the freed bytes to whoever signs the deletion. Stampback lets only the addressee sign that deletion until the postcard expires. A sender ends up paying only for postcards that were collected: a stamp nobody collects goes back to the sender, or, a day after that window, to whoever sweeps it.
 
 The realm never touches coins: it imports no banker. Every payment here is the chain's own storage-deposit accounting.
 
@@ -59,7 +59,15 @@ gnokey maketx call -pkgpath $R -func Post -args <addressee g1...> -args "See you
 gnokey maketx call -pkgpath $R -func PickUp -args <id> -gas-wanted 9000000 -gas-fee 9001ugnot -broadcast $NET <addressee key>
 ```
 
-Postcards nobody collected become sweepable by anyone 24 hours after they expire. The [list of waiting postcards](https://onyx.testnets.gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1:all) shows which ones, with a `Sweep` link.
+With only one account, sweep. Postcards nobody collected become sweepable by anyone 24 hours after they expire, and the sweeper gets the stamp. Postcards #6 to #13 were left for `g19g2dk0egr8rnaf82ctljlnplx7qf52spy70wkg`, an address that will never sign, and are sweepable from about 12:10 UTC on 2026-12-05 until someone sweeps them ([seed transcript](evidence/onyx/08-seed.txt)):
+
+```sh
+# the output shows STORAGE REFUND of about 225,000 ugnot and a negative TOTAL TX COST
+gnokey maketx call -pkgpath $R -func Sweep -args g19g2dk0egr8rnaf82ctljlnplx7qf52spy70wkg -args 6 \
+  -gas-wanted 9000000 -gas-fee 9001ugnot -broadcast $NET <your key>
+```
+
+The [list of waiting postcards](https://onyx.testnets.gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1:all) shows which are open, each with a `Sweep` link. `scripts/seed.sh onyx` leaves more.
 
 Locally:
 
@@ -203,12 +211,12 @@ There are no sealed interfaces, so there is no interface embedding to attack (th
 
 ## Deployment
 
-Both realms went live on onyx-1 on 2026-12-04, each enabled by the package approvals oracle about 30 s after `addpkg`. Every call was run with `-simulate only` first; the real transaction used gas used + 20 % and a fee of gas wanted ÷ 1000 + 1 ugnot (the +1 covers integer rounding at 1 ugnot per 1000 gas). Refused calls were then sent with `-simulate skip` so the chain records them. `scripts/stage.sh onyx` repeats the whole flow on fresh keys.
+Both realms went live on onyx-1 on 2026-12-04, each enabled by the package approvals oracle about 30 s after `addpkg`; gpas lists both as `passed` ([`07-gpas.txt`](evidence/onyx/07-gpas.txt)). Every call was run with `-simulate only` first; the real transaction used gas used + 20 % and a fee of gas wanted ÷ 1000 + 1 ugnot (the +1 covers integer rounding at 1 ugnot per 1000 gas). Refused calls were then sent with `-simulate skip` so the chain records them. `scripts/stage.sh onyx` repeats the whole flow on fresh keys.
 
 ## Limitations
 
 - **The refund rule is the chain's, and it can change.** If `ugnot` is ever added to the bank's `restricted_denoms`, refunds go to the storage fee collector instead of the signer, and Stampback's stamps stop reaching addressees. It is empty on onyx-1 and on gnoland-1 as of 2026-12-04.
-- **The addressee needs gas first.** An address that has never received coins cannot sign anything (`unknown address error`, tested on onyx-1), so its postcards wait until it is funded.
+- **The addressee needs gas first.** An address that has never received coins cannot sign anything (`unknown address error`, [tested on onyx-1](evidence/onyx/06-unfunded.txt)), so its postcards wait until it is funded.
 - **Realm addressees can never pick up.** A realm cannot sign a transaction, and relayed pickups are refused on purpose. Postcards to a realm's address go back to their sender after expiry, or to a sweeper.
 - **The refund is the stamp ± a measured error,** usually within 21 bytes and at most about 1,000 bytes (0.1 GNOT) for the tree's first and last postcards. Every GNOT figure on the realm's pages is marked "≈".
 - **`Notify` postcards are paid for by whoever signed the outer transaction,** not by the realm whose name they carry. Integrators must tell their users.
