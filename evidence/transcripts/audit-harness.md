@@ -6,7 +6,7 @@
 
 ## stampback: PASS
 
-- path: `/home/mdlog/Project-MDlabs/Dorahacks/gno/stampback/realm`
+- path: `<repo>/realm`
 - gno test: want `pass`, ok `true`
 - pattern hits: got `0`, want `0`
 
@@ -23,7 +23,7 @@ ok      . 	23.23s
 
 ## stampback: PASS
 
-- path: `/home/mdlog/Project-MDlabs/Dorahacks/gno/stampback/realm`
+- path: `<repo>/realm`
 - gno test: want `pass`, ok `true`
 - pattern hits: got `0`, want `0`
 
@@ -40,7 +40,7 @@ ok      . 	23.27s
 
 ## stampback: PASS
 
-- path: `/home/mdlog/Project-MDlabs/Dorahacks/gno/stampback/realm`
+- path: `<repo>/realm`
 - gno test: want `pass`, ok `true`
 - pattern hits: got `0`, want `0`
 
@@ -57,7 +57,7 @@ ok      . 	23.27s
 
 ## stampback: PASS
 
-- path: `/home/mdlog/Project-MDlabs/Dorahacks/gno/stampback/realm`
+- path: `<repo>/realm`
 - gno test: want `pass`, ok `true`
 - pattern hits: got `0`, want `0`
 
@@ -74,7 +74,7 @@ ok      . 	23.24s
 
 ## stampback: PASS
 
-- path: `/home/mdlog/Project-MDlabs/Dorahacks/gno/stampback/realm`
+- path: `<repo>/realm`
 - gno test: want `pass`, ok `true`
 - pattern hits: got `0`, want `0`
 
@@ -91,7 +91,7 @@ ok      . 	22.98s
 
 ## stampback: PASS
 
-- path: `/home/mdlog/Project-MDlabs/Dorahacks/gno/stampback/realm`
+- path: `<repo>/realm`
 - gno test: want `pass`, ok `true`
 - pattern hits: got `0`, want `0`
 
@@ -108,7 +108,7 @@ ok      . 	23.16s
 
 ## stampback: PASS
 
-- path: `/home/mdlog/Project-MDlabs/Dorahacks/gno/stampback/realm`
+- path: `<repo>/realm`
 - gno test: want `pass`, ok `true`
 - pattern hits: got `0`, want `0`
 
@@ -125,7 +125,7 @@ ok      . 	23.22s
 
 ## stampback: PASS
 
-- path: `/home/mdlog/Project-MDlabs/Dorahacks/gno/stampback/realm`
+- path: `<repo>/realm`
 - gno test: want `pass`, ok `true`
 - pattern hits: got `0`, want `0`
 
@@ -142,7 +142,7 @@ ok      . 	23.16s
 
 ## stampback: PASS
 
-- path: `/home/mdlog/Project-MDlabs/Dorahacks/gno/stampback/realm`
+- path: `<repo>/realm`
 - gno test: want `pass`, ok `true`
 - pattern hits: got `0`, want `0`
 
@@ -159,7 +159,7 @@ ok      . 	23.03s
 
 ## stampback: PASS
 
-- path: `/home/mdlog/Project-MDlabs/Dorahacks/gno/stampback/realm`
+- path: `<repo>/realm`
 - gno test: want `pass`, ok `true`
 - pattern hits: got `0`, want `0`
 

@@ -14,13 +14,15 @@ mkdir -p "$OUT"
 
 run() { echo; echo "\$ $*"; "$@" 2>&1; echo "[exit $?]"; }
 
-for bin in "$ROOT/.tools/bin" "$ROOT/.tools/v1.8.1/bin"; do
+for bin in .tools/bin .tools/v1.8.1/bin; do # relative, so transcripts carry no local paths
 	[ -x "$bin/gno" ] || continue
 	ver="$("$bin/gno" version | awk '{print $3}')"
 	{
 		echo "# verify.sh with gno $ver, $(date -u '+%Y-%m-%d %H:%M UTC')"
-		run "$bin/gno" fmt -l ./realm ./example ./evidence/refund-error ./evidence/onyx/thief
-		echo "(gno fmt -l lists files that are not formatted; none above means all are)"
+		# gno fmt does not descend into filetests/, so those folders are named too.
+		run "$bin/gno" fmt -diff ./realm ./realm/filetests ./example/shop ./example/shop/filetests \
+			./evidence/refund-error ./evidence/refund-error/filetests ./evidence/onyx/thief
+		echo "(gno fmt -diff prints every change it would make and exits 1 if there is one)"
 		run "$bin/gno" lint ./...
 		run "$bin/gno" test -v ./...
 	} > "$OUT/verify-$ver.txt"

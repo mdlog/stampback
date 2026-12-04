@@ -1,39 +1,23 @@
-# verify.sh with gno v1.8.1, 2026-12-04 11:03 UTC
+# verify.sh with gno v1.8.1, 2026-12-04 11:13 UTC
 
-$ /home/mdlog/Project-MDlabs/Dorahacks/gno/stampback/.tools/v1.8.1/bin/gno fmt -l ./realm ./example ./evidence/refund-error ./evidence/onyx/thief
-flag provided but not defined: -l
-USAGE
-  gno fmt [flags] [path ...]
+$ .tools/v1.8.1/bin/gno fmt -diff ./realm ./realm/filetests ./example/shop ./example/shop/filetests ./evidence/refund-error ./evidence/refund-error/filetests ./evidence/onyx/thief
+[exit 0]
+(gno fmt -diff prints every change it would make and exits 1 if there is one)
 
-The `gno fmt` tool processes, formats, and cleans up `gno` source files.
-
-FLAGS
-  -C ...         change to directory before running command
-  -diff=false    print and make the command fail if any diff is found
-  -imports=true  attempt to format, resolve and sort file imports
-  -include ...   specify additional directories containing packages to resolve
-  -q=false       quiet mode
-  -v=false       verbose mode
-  -w=false       write result to (source) file instead of stdout
-
-error parsing commandline arguments: flag provided but not defined: -l
-[exit 1]
-(gno fmt -l lists files that are not formatted; none above means all are)
-
-$ /home/mdlog/Project-MDlabs/Dorahacks/gno/stampback/.tools/v1.8.1/bin/gno lint ./...
+$ .tools/v1.8.1/bin/gno lint ./...
 [exit 0]
 
-$ /home/mdlog/Project-MDlabs/Dorahacks/gno/stampback/.tools/v1.8.1/bin/gno test -v ./...
+$ .tools/v1.8.1/bin/gno test -v ./...
 === RUN   ./evidence/onyx/thief/z_grab_filetest.gno
---- PASS: ./evidence/onyx/thief/z_grab_filetest.gno (elapsed: 0.02s, gas: 5208634, storage: gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1:+1161b)
-ok      ./evidence/onyx/thief 	1.48s
+--- PASS: ./evidence/onyx/thief/z_grab_filetest.gno (elapsed: 0.01s, gas: 5208634, storage: gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1:+1161b)
+ok      ./evidence/onyx/thief 	1.42s
 gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/shop
 true
 Order 1 received: a mug. It ships within 3 days.
 0
 === RUN   ./example/shop/z_order_filetest.gno
 --- PASS: ./example/shop/z_order_filetest.gno (elapsed: 0.03s, gas: 6280980, storage: gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/shop:+10b gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1:+31b)
-ok      ./example/shop 	1.49s
+ok      ./example/shop 	1.54s
 ok
 ok
 ok
@@ -132,21 +116,21 @@ ok
 ok
 ok
 === RUN   ./evidence/refund-error/z_seq_000_filetest.gno
---- PASS: ./evidence/refund-error/z_seq_000_filetest.gno (elapsed: 0.01s, gas: 19740)
+--- PASS: ./evidence/refund-error/z_seq_000_filetest.gno (elapsed: 0.00s, gas: 19740)
 === RUN   ./evidence/refund-error/z_seq_001_filetest.gno
---- PASS: ./evidence/refund-error/z_seq_001_filetest.gno (elapsed: 0.02s, gas: 5258810, storage: gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1:+1257b)
+--- PASS: ./evidence/refund-error/z_seq_001_filetest.gno (elapsed: 0.01s, gas: 5258810, storage: gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1:+1257b)
 === RUN   ./evidence/refund-error/z_seq_002_filetest.gno
 --- PASS: ./evidence/refund-error/z_seq_002_filetest.gno (elapsed: 0.02s, gas: 9504011, storage: gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1:+3505b)
 === RUN   ./evidence/refund-error/z_seq_003_filetest.gno
---- PASS: ./evidence/refund-error/z_seq_003_filetest.gno (elapsed: 0.03s, gas: 13812301, storage: gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1:+5753b)
+--- PASS: ./evidence/refund-error/z_seq_003_filetest.gno (elapsed: 0.02s, gas: 13812301, storage: gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1:+5753b)
 === RUN   ./evidence/refund-error/z_seq_004_filetest.gno
---- PASS: ./evidence/refund-error/z_seq_004_filetest.gno (elapsed: 0.04s, gas: 18125259, storage: gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1:+8001b)
+--- PASS: ./evidence/refund-error/z_seq_004_filetest.gno (elapsed: 0.02s, gas: 18125259, storage: gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1:+8001b)
 === RUN   ./evidence/refund-error/z_seq_005_filetest.gno
---- PASS: ./evidence/refund-error/z_seq_005_filetest.gno (elapsed: 0.02s, gas: 22499495, storage: gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1:+10249b)
+--- PASS: ./evidence/refund-error/z_seq_005_filetest.gno (elapsed: 0.03s, gas: 22499495, storage: gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1:+10249b)
 === RUN   ./evidence/refund-error/z_seq_006_filetest.gno
 --- PASS: ./evidence/refund-error/z_seq_006_filetest.gno (elapsed: 0.03s, gas: 26879162, storage: gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1:+12497b)
 === RUN   ./evidence/refund-error/z_seq_007_filetest.gno
---- PASS: ./evidence/refund-error/z_seq_007_filetest.gno (elapsed: 0.02s, gas: 31365244, storage: gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1:+14745b)
+--- PASS: ./evidence/refund-error/z_seq_007_filetest.gno (elapsed: 0.03s, gas: 31365244, storage: gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1:+14745b)
 === RUN   ./evidence/refund-error/z_seq_008_filetest.gno
 --- PASS: ./evidence/refund-error/z_seq_008_filetest.gno (elapsed: 0.03s, gas: 35876381, storage: gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1:+17002b)
 === RUN   ./evidence/refund-error/z_seq_009_filetest.gno
@@ -156,23 +140,23 @@ ok
 === RUN   ./evidence/refund-error/z_seq_011_filetest.gno
 --- PASS: ./evidence/refund-error/z_seq_011_filetest.gno (elapsed: 0.04s, gas: 49317218, storage: gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1:+23827b)
 === RUN   ./evidence/refund-error/z_seq_012_filetest.gno
---- PASS: ./evidence/refund-error/z_seq_012_filetest.gno (elapsed: 0.04s, gas: 53885713, storage: gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1:+26097b)
+--- PASS: ./evidence/refund-error/z_seq_012_filetest.gno (elapsed: 0.06s, gas: 53885713, storage: gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1:+26097b)
 === RUN   ./evidence/refund-error/z_seq_013_filetest.gno
---- PASS: ./evidence/refund-error/z_seq_013_filetest.gno (elapsed: 0.04s, gas: 58459827, storage: gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1:+28374b)
+--- PASS: ./evidence/refund-error/z_seq_013_filetest.gno (elapsed: 0.05s, gas: 58459827, storage: gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1:+28374b)
 === RUN   ./evidence/refund-error/z_seq_014_filetest.gno
---- PASS: ./evidence/refund-error/z_seq_014_filetest.gno (elapsed: 0.06s, gas: 63043595, storage: gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1:+30643b)
+--- PASS: ./evidence/refund-error/z_seq_014_filetest.gno (elapsed: 0.04s, gas: 63043595, storage: gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1:+30643b)
 === RUN   ./evidence/refund-error/z_seq_015_filetest.gno
---- PASS: ./evidence/refund-error/z_seq_015_filetest.gno (elapsed: 0.07s, gas: 67655761, storage: gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1:+32906b)
+--- PASS: ./evidence/refund-error/z_seq_015_filetest.gno (elapsed: 0.06s, gas: 67655761, storage: gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1:+32906b)
 === RUN   ./evidence/refund-error/z_seq_016_filetest.gno
---- PASS: ./evidence/refund-error/z_seq_016_filetest.gno (elapsed: 0.05s, gas: 72174976, storage: gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1:+35169b)
+--- PASS: ./evidence/refund-error/z_seq_016_filetest.gno (elapsed: 0.06s, gas: 72174976, storage: gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1:+35169b)
 === RUN   ./evidence/refund-error/z_seq_017_filetest.gno
---- PASS: ./evidence/refund-error/z_seq_017_filetest.gno (elapsed: 0.07s, gas: 76849424, storage: gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1:+37432b)
+--- PASS: ./evidence/refund-error/z_seq_017_filetest.gno (elapsed: 0.05s, gas: 76849424, storage: gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1:+37432b)
 === RUN   ./evidence/refund-error/z_seq_018_filetest.gno
---- PASS: ./evidence/refund-error/z_seq_018_filetest.gno (elapsed: 0.07s, gas: 81617278, storage: gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1:+39695b)
+--- PASS: ./evidence/refund-error/z_seq_018_filetest.gno (elapsed: 0.05s, gas: 81617278, storage: gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1:+39695b)
 === RUN   ./evidence/refund-error/z_seq_019_filetest.gno
 --- PASS: ./evidence/refund-error/z_seq_019_filetest.gno (elapsed: 0.05s, gas: 86348457, storage: gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1:+41958b)
 === RUN   ./evidence/refund-error/z_seq_020_filetest.gno
---- PASS: ./evidence/refund-error/z_seq_020_filetest.gno (elapsed: 0.07s, gas: 91065718, storage: gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1:+44227b)
+--- PASS: ./evidence/refund-error/z_seq_020_filetest.gno (elapsed: 0.10s, gas: 91065718, storage: gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1:+44227b)
 === RUN   ./evidence/refund-error/z_seq_021_filetest.gno
 --- PASS: ./evidence/refund-error/z_seq_021_filetest.gno (elapsed: 0.07s, gas: 95741257, storage: gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1:+46490b)
 === RUN   ./evidence/refund-error/z_seq_022_filetest.gno
@@ -180,152 +164,152 @@ ok
 === RUN   ./evidence/refund-error/z_seq_023_filetest.gno
 --- PASS: ./evidence/refund-error/z_seq_023_filetest.gno (elapsed: 0.08s, gas: 105172889, storage: gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1:+51016b)
 === RUN   ./evidence/refund-error/z_seq_024_filetest.gno
---- PASS: ./evidence/refund-error/z_seq_024_filetest.gno (elapsed: 0.09s, gas: 109788073, storage: gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1:+53279b)
+--- PASS: ./evidence/refund-error/z_seq_024_filetest.gno (elapsed: 0.08s, gas: 109788073, storage: gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1:+53279b)
 === RUN   ./evidence/refund-error/z_seq_025_filetest.gno
---- PASS: ./evidence/refund-error/z_seq_025_filetest.gno (elapsed: 0.09s, gas: 114681956, storage: gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1:+55542b)
+--- PASS: ./evidence/refund-error/z_seq_025_filetest.gno (elapsed: 0.13s, gas: 114681956, storage: gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1:+55542b)
 === RUN   ./evidence/refund-error/z_seq_026_filetest.gno
---- PASS: ./evidence/refund-error/z_seq_026_filetest.gno (elapsed: 0.09s, gas: 119494919, storage: gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1:+57805b)
+--- PASS: ./evidence/refund-error/z_seq_026_filetest.gno (elapsed: 0.10s, gas: 119494919, storage: gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1:+57805b)
 === RUN   ./evidence/refund-error/z_seq_027_filetest.gno
---- PASS: ./evidence/refund-error/z_seq_027_filetest.gno (elapsed: 0.07s, gas: 124126727, storage: gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1:+60074b)
+--- PASS: ./evidence/refund-error/z_seq_027_filetest.gno (elapsed: 0.09s, gas: 124126727, storage: gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1:+60074b)
 === RUN   ./evidence/refund-error/z_seq_028_filetest.gno
---- PASS: ./evidence/refund-error/z_seq_028_filetest.gno (elapsed: 0.10s, gas: 128805914, storage: gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1:+62343b)
+--- PASS: ./evidence/refund-error/z_seq_028_filetest.gno (elapsed: 0.08s, gas: 128805914, storage: gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1:+62343b)
 === RUN   ./evidence/refund-error/z_seq_029_filetest.gno
---- PASS: ./evidence/refund-error/z_seq_029_filetest.gno (elapsed: 0.08s, gas: 133506672, storage: gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1:+64612b)
+--- PASS: ./evidence/refund-error/z_seq_029_filetest.gno (elapsed: 0.11s, gas: 133506672, storage: gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1:+64612b)
 === RUN   ./evidence/refund-error/z_seq_030_filetest.gno
---- PASS: ./evidence/refund-error/z_seq_030_filetest.gno (elapsed: 0.07s, gas: 138283698, storage: gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1:+66875b)
+--- PASS: ./evidence/refund-error/z_seq_030_filetest.gno (elapsed: 0.09s, gas: 138283698, storage: gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1:+66875b)
 === RUN   ./evidence/refund-error/z_seq_031_filetest.gno
---- PASS: ./evidence/refund-error/z_seq_031_filetest.gno (elapsed: 0.09s, gas: 142952940, storage: gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1:+69144b)
+--- PASS: ./evidence/refund-error/z_seq_031_filetest.gno (elapsed: 0.10s, gas: 142952940, storage: gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1:+69144b)
 === RUN   ./evidence/refund-error/z_seq_032_filetest.gno
---- PASS: ./evidence/refund-error/z_seq_032_filetest.gno (elapsed: 0.08s, gas: 147823103, storage: gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1:+71407b)
+--- PASS: ./evidence/refund-error/z_seq_032_filetest.gno (elapsed: 0.09s, gas: 147823103, storage: gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1:+71407b)
 === RUN   ./evidence/refund-error/z_seq_033_filetest.gno
---- PASS: ./evidence/refund-error/z_seq_033_filetest.gno (elapsed: 0.08s, gas: 152633347, storage: gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1:+73670b)
+--- PASS: ./evidence/refund-error/z_seq_033_filetest.gno (elapsed: 0.09s, gas: 152633347, storage: gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1:+73670b)
 === RUN   ./evidence/refund-error/z_seq_034_filetest.gno
---- PASS: ./evidence/refund-error/z_seq_034_filetest.gno (elapsed: 0.08s, gas: 157612393, storage: gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1:+75933b)
+--- PASS: ./evidence/refund-error/z_seq_034_filetest.gno (elapsed: 0.10s, gas: 157612393, storage: gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1:+75933b)
 === RUN   ./evidence/refund-error/z_seq_035_filetest.gno
---- PASS: ./evidence/refund-error/z_seq_035_filetest.gno (elapsed: 0.09s, gas: 162400678, storage: gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1:+78202b)
+--- PASS: ./evidence/refund-error/z_seq_035_filetest.gno (elapsed: 0.11s, gas: 162400678, storage: gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1:+78202b)
 === RUN   ./evidence/refund-error/z_seq_036_filetest.gno
---- PASS: ./evidence/refund-error/z_seq_036_filetest.gno (elapsed: 0.14s, gas: 167446749, storage: gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1:+80471b)
+--- PASS: ./evidence/refund-error/z_seq_036_filetest.gno (elapsed: 0.09s, gas: 167446749, storage: gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1:+80471b)
 === RUN   ./evidence/refund-error/z_seq_037_filetest.gno
---- PASS: ./evidence/refund-error/z_seq_037_filetest.gno (elapsed: 0.13s, gas: 172179527, storage: gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1:+82728b)
+--- PASS: ./evidence/refund-error/z_seq_037_filetest.gno (elapsed: 0.09s, gas: 172179527, storage: gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1:+82728b)
 === RUN   ./evidence/refund-error/z_seq_038_filetest.gno
---- PASS: ./evidence/refund-error/z_seq_038_filetest.gno (elapsed: 0.11s, gas: 176838665, storage: gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1:+84979b)
+--- PASS: ./evidence/refund-error/z_seq_038_filetest.gno (elapsed: 0.10s, gas: 176838665, storage: gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1:+84979b)
 === RUN   ./evidence/refund-error/z_seq_039_filetest.gno
---- PASS: ./evidence/refund-error/z_seq_039_filetest.gno (elapsed: 0.10s, gas: 181484253, storage: gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1:+87242b)
+--- PASS: ./evidence/refund-error/z_seq_039_filetest.gno (elapsed: 0.12s, gas: 181484253, storage: gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1:+87242b)
 === RUN   ./evidence/refund-error/z_seq_040_filetest.gno
 --- PASS: ./evidence/refund-error/z_seq_040_filetest.gno (elapsed: 0.11s, gas: 186326475, storage: gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1:+89511b)
 === RUN   ./evidence/refund-error/z_seq_041_filetest.gno
 --- PASS: ./evidence/refund-error/z_seq_041_filetest.gno (elapsed: 0.10s, gas: 191210411, storage: gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1:+91774b)
 === RUN   ./evidence/refund-error/z_seq_042_filetest.gno
---- PASS: ./evidence/refund-error/z_seq_042_filetest.gno (elapsed: 0.13s, gas: 196166719, storage: gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1:+94043b)
+--- PASS: ./evidence/refund-error/z_seq_042_filetest.gno (elapsed: 0.10s, gas: 196166719, storage: gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1:+94043b)
 === RUN   ./evidence/refund-error/z_seq_043_filetest.gno
---- PASS: ./evidence/refund-error/z_seq_043_filetest.gno (elapsed: 0.11s, gas: 201152889, storage: gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1:+96312b)
+--- PASS: ./evidence/refund-error/z_seq_043_filetest.gno (elapsed: 0.12s, gas: 201152889, storage: gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1:+96312b)
 === RUN   ./evidence/refund-error/z_seq_044_filetest.gno
---- PASS: ./evidence/refund-error/z_seq_044_filetest.gno (elapsed: 0.13s, gas: 206039296, storage: gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1:+98581b)
+--- PASS: ./evidence/refund-error/z_seq_044_filetest.gno (elapsed: 0.12s, gas: 206039296, storage: gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1:+98581b)
 === RUN   ./evidence/refund-error/z_seq_045_filetest.gno
 --- PASS: ./evidence/refund-error/z_seq_045_filetest.gno (elapsed: 0.11s, gas: 210670734, storage: gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1:+100844b)
 === RUN   ./evidence/refund-error/z_seq_046_filetest.gno
 --- PASS: ./evidence/refund-error/z_seq_046_filetest.gno (elapsed: 0.11s, gas: 215673793, storage: gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1:+103107b)
 === RUN   ./evidence/refund-error/z_seq_047_filetest.gno
---- PASS: ./evidence/refund-error/z_seq_047_filetest.gno (elapsed: 0.11s, gas: 220502595, storage: gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1:+105370b)
+--- PASS: ./evidence/refund-error/z_seq_047_filetest.gno (elapsed: 0.15s, gas: 220502595, storage: gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1:+105370b)
 === RUN   ./evidence/refund-error/z_seq_048_filetest.gno
---- PASS: ./evidence/refund-error/z_seq_048_filetest.gno (elapsed: 0.14s, gas: 225449847, storage: gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1:+107639b)
+--- PASS: ./evidence/refund-error/z_seq_048_filetest.gno (elapsed: 0.11s, gas: 225449847, storage: gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1:+107639b)
 === RUN   ./evidence/refund-error/z_seq_049_filetest.gno
---- PASS: ./evidence/refund-error/z_seq_049_filetest.gno (elapsed: 0.12s, gas: 228720550, storage: gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1:+105388b)
+--- PASS: ./evidence/refund-error/z_seq_049_filetest.gno (elapsed: 0.13s, gas: 228720550, storage: gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1:+105388b)
 === RUN   ./evidence/refund-error/z_seq_050_filetest.gno
---- PASS: ./evidence/refund-error/z_seq_050_filetest.gno (elapsed: 0.15s, gas: 232005196, storage: gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1:+103125b)
+--- PASS: ./evidence/refund-error/z_seq_050_filetest.gno (elapsed: 0.16s, gas: 232005196, storage: gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1:+103125b)
 === RUN   ./evidence/refund-error/z_seq_051_filetest.gno
---- PASS: ./evidence/refund-error/z_seq_051_filetest.gno (elapsed: 0.15s, gas: 235288655, storage: gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1:+100868b)
+--- PASS: ./evidence/refund-error/z_seq_051_filetest.gno (elapsed: 0.13s, gas: 235288655, storage: gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1:+100868b)
 === RUN   ./evidence/refund-error/z_seq_052_filetest.gno
---- PASS: ./evidence/refund-error/z_seq_052_filetest.gno (elapsed: 0.13s, gas: 238636636, storage: gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1:+98613b)
+--- PASS: ./evidence/refund-error/z_seq_052_filetest.gno (elapsed: 0.12s, gas: 238636636, storage: gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1:+98613b)
 === RUN   ./evidence/refund-error/z_seq_053_filetest.gno
---- PASS: ./evidence/refund-error/z_seq_053_filetest.gno (elapsed: 0.12s, gas: 241983459, storage: gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1:+96350b)
+--- PASS: ./evidence/refund-error/z_seq_053_filetest.gno (elapsed: 0.14s, gas: 241983459, storage: gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1:+96350b)
 === RUN   ./evidence/refund-error/z_seq_054_filetest.gno
---- PASS: ./evidence/refund-error/z_seq_054_filetest.gno (elapsed: 0.14s, gas: 245270451, storage: gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1:+94099b)
+--- PASS: ./evidence/refund-error/z_seq_054_filetest.gno (elapsed: 0.15s, gas: 245270451, storage: gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1:+94099b)
 === RUN   ./evidence/refund-error/z_seq_055_filetest.gno
---- PASS: ./evidence/refund-error/z_seq_055_filetest.gno (elapsed: 0.13s, gas: 248548962, storage: gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1:+91842b)
+--- PASS: ./evidence/refund-error/z_seq_055_filetest.gno (elapsed: 0.12s, gas: 248548962, storage: gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1:+91842b)
 === RUN   ./evidence/refund-error/z_seq_056_filetest.gno
---- PASS: ./evidence/refund-error/z_seq_056_filetest.gno (elapsed: 0.12s, gas: 251791052, storage: gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1:+89585b)
+--- PASS: ./evidence/refund-error/z_seq_056_filetest.gno (elapsed: 0.14s, gas: 251791052, storage: gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1:+89585b)
 === RUN   ./evidence/refund-error/z_seq_057_filetest.gno
---- PASS: ./evidence/refund-error/z_seq_057_filetest.gno (elapsed: 0.13s, gas: 255031346, storage: gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1:+87322b)
+--- PASS: ./evidence/refund-error/z_seq_057_filetest.gno (elapsed: 0.16s, gas: 255031346, storage: gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1:+87322b)
 === RUN   ./evidence/refund-error/z_seq_058_filetest.gno
---- PASS: ./evidence/refund-error/z_seq_058_filetest.gno (elapsed: 0.16s, gas: 258311088, storage: gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1:+85065b)
+--- PASS: ./evidence/refund-error/z_seq_058_filetest.gno (elapsed: 0.14s, gas: 258311088, storage: gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1:+85065b)
 === RUN   ./evidence/refund-error/z_seq_059_filetest.gno
---- PASS: ./evidence/refund-error/z_seq_059_filetest.gno (elapsed: 0.14s, gas: 261601775, storage: gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1:+82796b)
+--- PASS: ./evidence/refund-error/z_seq_059_filetest.gno (elapsed: 0.13s, gas: 261601775, storage: gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1:+82796b)
 === RUN   ./evidence/refund-error/z_seq_060_filetest.gno
---- PASS: ./evidence/refund-error/z_seq_060_filetest.gno (elapsed: 0.14s, gas: 264883280, storage: gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1:+80545b)
+--- PASS: ./evidence/refund-error/z_seq_060_filetest.gno (elapsed: 0.17s, gas: 264883280, storage: gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1:+80545b)
 === RUN   ./evidence/refund-error/z_seq_061_filetest.gno
---- PASS: ./evidence/refund-error/z_seq_061_filetest.gno (elapsed: 0.17s, gas: 268222836, storage: gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1:+78295b)
+--- PASS: ./evidence/refund-error/z_seq_061_filetest.gno (elapsed: 0.14s, gas: 268222836, storage: gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1:+78295b)
 === RUN   ./evidence/refund-error/z_seq_062_filetest.gno
---- PASS: ./evidence/refund-error/z_seq_062_filetest.gno (elapsed: 0.14s, gas: 271581841, storage: gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1:+76020b)
+--- PASS: ./evidence/refund-error/z_seq_062_filetest.gno (elapsed: 0.16s, gas: 271581841, storage: gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1:+76020b)
 === RUN   ./evidence/refund-error/z_seq_063_filetest.gno
---- PASS: ./evidence/refund-error/z_seq_063_filetest.gno (elapsed: 0.15s, gas: 274882992, storage: gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1:+73757b)
+--- PASS: ./evidence/refund-error/z_seq_063_filetest.gno (elapsed: 0.19s, gas: 274882992, storage: gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1:+73757b)
 === RUN   ./evidence/refund-error/z_seq_064_filetest.gno
---- PASS: ./evidence/refund-error/z_seq_064_filetest.gno (elapsed: 0.18s, gas: 278122700, storage: gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1:+71488b)
+--- PASS: ./evidence/refund-error/z_seq_064_filetest.gno (elapsed: 0.16s, gas: 278122700, storage: gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1:+71488b)
 === RUN   ./evidence/refund-error/z_seq_065_filetest.gno
---- PASS: ./evidence/refund-error/z_seq_065_filetest.gno (elapsed: 0.15s, gas: 281401196, storage: gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1:+69219b)
+--- PASS: ./evidence/refund-error/z_seq_065_filetest.gno (elapsed: 0.14s, gas: 281401196, storage: gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1:+69219b)
 === RUN   ./evidence/refund-error/z_seq_066_filetest.gno
---- PASS: ./evidence/refund-error/z_seq_066_filetest.gno (elapsed: 0.18s, gas: 284641487, storage: gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1:+66956b)
+--- PASS: ./evidence/refund-error/z_seq_066_filetest.gno (elapsed: 0.15s, gas: 284641487, storage: gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1:+66956b)
 === RUN   ./evidence/refund-error/z_seq_067_filetest.gno
---- PASS: ./evidence/refund-error/z_seq_067_filetest.gno (elapsed: 0.24s, gas: 287893243, storage: gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1:+64687b)
+--- PASS: ./evidence/refund-error/z_seq_067_filetest.gno (elapsed: 0.14s, gas: 287893243, storage: gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1:+64687b)
 === RUN   ./evidence/refund-error/z_seq_068_filetest.gno
---- PASS: ./evidence/refund-error/z_seq_068_filetest.gno (elapsed: 0.23s, gas: 291179611, storage: gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1:+62418b)
+--- PASS: ./evidence/refund-error/z_seq_068_filetest.gno (elapsed: 0.15s, gas: 291179611, storage: gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1:+62418b)
 === RUN   ./evidence/refund-error/z_seq_069_filetest.gno
---- PASS: ./evidence/refund-error/z_seq_069_filetest.gno (elapsed: 0.16s, gas: 294375470, storage: gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1:+60155b)
+--- PASS: ./evidence/refund-error/z_seq_069_filetest.gno (elapsed: 0.15s, gas: 294375470, storage: gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1:+60155b)
 === RUN   ./evidence/refund-error/z_seq_070_filetest.gno
---- PASS: ./evidence/refund-error/z_seq_070_filetest.gno (elapsed: 0.15s, gas: 297682047, storage: gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1:+57899b)
+--- PASS: ./evidence/refund-error/z_seq_070_filetest.gno (elapsed: 0.17s, gas: 297682047, storage: gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1:+57899b)
 === RUN   ./evidence/refund-error/z_seq_071_filetest.gno
---- PASS: ./evidence/refund-error/z_seq_071_filetest.gno (elapsed: 0.16s, gas: 300919884, storage: gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1:+55636b)
+--- PASS: ./evidence/refund-error/z_seq_071_filetest.gno (elapsed: 0.18s, gas: 300919884, storage: gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1:+55636b)
 === RUN   ./evidence/refund-error/z_seq_072_filetest.gno
 --- PASS: ./evidence/refund-error/z_seq_072_filetest.gno (elapsed: 0.16s, gas: 304259366, storage: gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1:+53367b)
 === RUN   ./evidence/refund-error/z_seq_073_filetest.gno
---- PASS: ./evidence/refund-error/z_seq_073_filetest.gno (elapsed: 0.16s, gas: 307555062, storage: gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1:+51117b)
+--- PASS: ./evidence/refund-error/z_seq_073_filetest.gno (elapsed: 0.15s, gas: 307555062, storage: gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1:+51117b)
 === RUN   ./evidence/refund-error/z_seq_074_filetest.gno
---- PASS: ./evidence/refund-error/z_seq_074_filetest.gno (elapsed: 0.18s, gas: 310852075, storage: gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1:+48848b)
+--- PASS: ./evidence/refund-error/z_seq_074_filetest.gno (elapsed: 0.21s, gas: 310852075, storage: gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1:+48848b)
 === RUN   ./evidence/refund-error/z_seq_075_filetest.gno
---- PASS: ./evidence/refund-error/z_seq_075_filetest.gno (elapsed: 0.18s, gas: 314048137, storage: gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1:+46579b)
+--- PASS: ./evidence/refund-error/z_seq_075_filetest.gno (elapsed: 0.17s, gas: 314048137, storage: gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1:+46579b)
 === RUN   ./evidence/refund-error/z_seq_076_filetest.gno
---- PASS: ./evidence/refund-error/z_seq_076_filetest.gno (elapsed: 0.15s, gas: 317284129, storage: gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1:+44316b)
+--- PASS: ./evidence/refund-error/z_seq_076_filetest.gno (elapsed: 0.18s, gas: 317284129, storage: gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1:+44316b)
 === RUN   ./evidence/refund-error/z_seq_077_filetest.gno
---- PASS: ./evidence/refund-error/z_seq_077_filetest.gno (elapsed: 0.18s, gas: 320587811, storage: gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1:+42041b)
+--- PASS: ./evidence/refund-error/z_seq_077_filetest.gno (elapsed: 0.17s, gas: 320587811, storage: gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1:+42041b)
 === RUN   ./evidence/refund-error/z_seq_078_filetest.gno
---- PASS: ./evidence/refund-error/z_seq_078_filetest.gno (elapsed: 0.17s, gas: 323778656, storage: gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1:+39784b)
+--- PASS: ./evidence/refund-error/z_seq_078_filetest.gno (elapsed: 0.16s, gas: 323778656, storage: gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1:+39784b)
 === RUN   ./evidence/refund-error/z_seq_079_filetest.gno
---- PASS: ./evidence/refund-error/z_seq_079_filetest.gno (elapsed: 0.16s, gas: 327015188, storage: gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1:+37515b)
+--- PASS: ./evidence/refund-error/z_seq_079_filetest.gno (elapsed: 0.21s, gas: 327015188, storage: gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1:+37515b)
 === RUN   ./evidence/refund-error/z_seq_080_filetest.gno
---- PASS: ./evidence/refund-error/z_seq_080_filetest.gno (elapsed: 0.18s, gas: 330250558, storage: gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1:+35252b)
+--- PASS: ./evidence/refund-error/z_seq_080_filetest.gno (elapsed: 0.17s, gas: 330250558, storage: gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1:+35252b)
 === RUN   ./evidence/refund-error/z_seq_081_filetest.gno
 --- PASS: ./evidence/refund-error/z_seq_081_filetest.gno (elapsed: 0.16s, gas: 333444006, storage: gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1:+32983b)
 === RUN   ./evidence/refund-error/z_seq_082_filetest.gno
---- PASS: ./evidence/refund-error/z_seq_082_filetest.gno (elapsed: 0.17s, gas: 336687830, storage: gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1:+30714b)
+--- PASS: ./evidence/refund-error/z_seq_082_filetest.gno (elapsed: 0.22s, gas: 336687830, storage: gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1:+30714b)
 === RUN   ./evidence/refund-error/z_seq_083_filetest.gno
 --- PASS: ./evidence/refund-error/z_seq_083_filetest.gno (elapsed: 0.18s, gas: 339937771, storage: gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1:+28445b)
 === RUN   ./evidence/refund-error/z_seq_084_filetest.gno
---- PASS: ./evidence/refund-error/z_seq_084_filetest.gno (elapsed: 0.19s, gas: 343134944, storage: gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1:+26176b)
+--- PASS: ./evidence/refund-error/z_seq_084_filetest.gno (elapsed: 0.20s, gas: 343134944, storage: gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1:+26176b)
 === RUN   ./evidence/refund-error/z_seq_085_filetest.gno
 --- PASS: ./evidence/refund-error/z_seq_085_filetest.gno (elapsed: 0.19s, gas: 346326426, storage: gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1:+23913b)
 === RUN   ./evidence/refund-error/z_seq_086_filetest.gno
---- PASS: ./evidence/refund-error/z_seq_086_filetest.gno (elapsed: 0.17s, gas: 349581288, storage: gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1:+21651b)
+--- PASS: ./evidence/refund-error/z_seq_086_filetest.gno (elapsed: 0.26s, gas: 349581288, storage: gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1:+21651b)
 === RUN   ./evidence/refund-error/z_seq_087_filetest.gno
---- PASS: ./evidence/refund-error/z_seq_087_filetest.gno (elapsed: 0.22s, gas: 352731472, storage: gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1:+19388b)
+--- PASS: ./evidence/refund-error/z_seq_087_filetest.gno (elapsed: 0.19s, gas: 352731472, storage: gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1:+19388b)
 === RUN   ./evidence/refund-error/z_seq_088_filetest.gno
---- PASS: ./evidence/refund-error/z_seq_088_filetest.gno (elapsed: 0.18s, gas: 355990662, storage: gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1:+17132b)
+--- PASS: ./evidence/refund-error/z_seq_088_filetest.gno (elapsed: 0.17s, gas: 355990662, storage: gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1:+17132b)
 === RUN   ./evidence/refund-error/z_seq_089_filetest.gno
---- PASS: ./evidence/refund-error/z_seq_089_filetest.gno (elapsed: 0.20s, gas: 359139615, storage: gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1:+14869b)
+--- PASS: ./evidence/refund-error/z_seq_089_filetest.gno (elapsed: 0.24s, gas: 359139615, storage: gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1:+14869b)
 === RUN   ./evidence/refund-error/z_seq_090_filetest.gno
 --- PASS: ./evidence/refund-error/z_seq_090_filetest.gno (elapsed: 0.19s, gas: 362296622, storage: gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1:+12608b)
 === RUN   ./evidence/refund-error/z_seq_091_filetest.gno
---- PASS: ./evidence/refund-error/z_seq_091_filetest.gno (elapsed: 0.19s, gas: 365450161, storage: gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1:+10350b)
+--- PASS: ./evidence/refund-error/z_seq_091_filetest.gno (elapsed: 0.21s, gas: 365450161, storage: gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1:+10350b)
 === RUN   ./evidence/refund-error/z_seq_092_filetest.gno
---- PASS: ./evidence/refund-error/z_seq_092_filetest.gno (elapsed: 0.24s, gas: 368602370, storage: gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1:+8085b)
+--- PASS: ./evidence/refund-error/z_seq_092_filetest.gno (elapsed: 0.18s, gas: 368602370, storage: gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1:+8085b)
 === RUN   ./evidence/refund-error/z_seq_093_filetest.gno
---- PASS: ./evidence/refund-error/z_seq_093_filetest.gno (elapsed: 0.18s, gas: 371716245, storage: gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1:+5816b)
+--- PASS: ./evidence/refund-error/z_seq_093_filetest.gno (elapsed: 0.24s, gas: 371716245, storage: gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1:+5816b)
 === RUN   ./evidence/refund-error/z_seq_094_filetest.gno
---- PASS: ./evidence/refund-error/z_seq_094_filetest.gno (elapsed: 0.21s, gas: 374823288, storage: gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1:+3541b)
+--- PASS: ./evidence/refund-error/z_seq_094_filetest.gno (elapsed: 0.19s, gas: 374823288, storage: gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1:+3541b)
 === RUN   ./evidence/refund-error/z_seq_095_filetest.gno
---- PASS: ./evidence/refund-error/z_seq_095_filetest.gno (elapsed: 0.19s, gas: 377893650, storage: gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1:+1274b)
+--- PASS: ./evidence/refund-error/z_seq_095_filetest.gno (elapsed: 0.21s, gas: 377893650, storage: gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1:+1274b)
 === RUN   ./evidence/refund-error/z_seq_096_filetest.gno
---- PASS: ./evidence/refund-error/z_seq_096_filetest.gno (elapsed: 0.23s, gas: 381001714, storage: gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1:+37b)
-ok      ./evidence/refund-error 	13.18s
+--- PASS: ./evidence/refund-error/z_seq_096_filetest.gno (elapsed: 0.19s, gas: 381001714, storage: gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1:+37b)
+ok      ./evidence/refund-error 	13.26s
 1 false
 1
 0
@@ -352,7 +336,7 @@ ok
 ok
 ok
 === RUN   TestRenderPages
---- PASS: TestRenderPages (0.01s)
+--- PASS: TestRenderPages (0.02s)
 --- GAS:  45519284
 === RUN   TestRenderEscapesPostcardText
 --- PASS: TestRenderEscapesPostcardText (0.03s)
@@ -385,80 +369,74 @@ ok
 --- PASS: TestPostLimits (0.00s)
 --- GAS:  9566338
 === RUN   TestInboxCaps
---- PASS: TestInboxCaps (0.13s)
+--- PASS: TestInboxCaps (0.17s)
 --- GAS:  208550326
 === RUN   TestRecordRoundTrip
 --- PASS: TestRecordRoundTrip (0.00s)
 --- GAS:  3468662
 === RUN   ./realm/z01_post_pickup_filetest.gno
---- PASS: ./realm/z01_post_pickup_filetest.gno (elapsed: 0.04s, gas: 8389456, storage: gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1:+31b)
+--- PASS: ./realm/z01_post_pickup_filetest.gno (elapsed: 0.05s, gas: 8389456, storage: gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1:+31b)
 === RUN   ./realm/z02_post_filetest.gno
 --- PASS: ./realm/z02_post_filetest.gno (elapsed: 0.05s, gas: 6778246, storage: gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1:+1183b)
 === RUN   ./realm/z03_intruder_pickup_filetest.gno
---- PASS: ./realm/z03_intruder_pickup_filetest.gno (elapsed: 0.04s, gas: 7071188, storage: gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1:+1161b)
+--- PASS: ./realm/z03_intruder_pickup_filetest.gno (elapsed: 0.05s, gas: 7071188, storage: gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1:+1161b)
 === RUN   ./realm/z04_wrapper_pickup_filetest.gno
 --- PASS: ./realm/z04_wrapper_pickup_filetest.gno (elapsed: 0.04s, gas: 6877553, storage: gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1:+1164b)
 === RUN   ./realm/z05_erun_pickup_filetest.gno
---- PASS: ./realm/z05_erun_pickup_filetest.gno (elapsed: 0.04s, gas: 6860405, storage: gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1:+1161b)
+--- PASS: ./realm/z05_erun_pickup_filetest.gno (elapsed: 0.03s, gas: 6860405, storage: gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1:+1161b)
 === RUN   ./realm/z06_reclaim_early_filetest.gno
---- PASS: ./realm/z06_reclaim_early_filetest.gno (elapsed: 0.04s, gas: 8377027, storage: gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1:+1162b)
+--- PASS: ./realm/z06_reclaim_early_filetest.gno (elapsed: 0.03s, gas: 8377027, storage: gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1:+1162b)
 === RUN   ./realm/z07_sweep_early_filetest.gno
---- PASS: ./realm/z07_sweep_early_filetest.gno (elapsed: 0.04s, gas: 8474523, storage: gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1:+1162b)
+--- PASS: ./realm/z07_sweep_early_filetest.gno (elapsed: 0.03s, gas: 8474523, storage: gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1:+1162b)
 === RUN   ./realm/z08_reclaim_sweep_filetest.gno
---- PASS: ./realm/z08_reclaim_sweep_filetest.gno (elapsed: 0.04s, gas: 9858177, storage: gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1:+36b)
+--- PASS: ./realm/z08_reclaim_sweep_filetest.gno (elapsed: 0.06s, gas: 9858177, storage: gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1:+36b)
 === RUN   ./realm/z09_griefer_cap_filetest.gno
---- PASS: ./realm/z09_griefer_cap_filetest.gno (elapsed: 0.04s, gas: 13315298, storage: gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1:+16303b)
+--- PASS: ./realm/z09_griefer_cap_filetest.gno (elapsed: 0.05s, gas: 13315298, storage: gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1:+16303b)
 === RUN   ./realm/z10_griefer_cleared_filetest.gno
 --- PASS: ./realm/z10_griefer_cleared_filetest.gno (elapsed: 0.05s, gas: 23450591, storage: gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1:+31b)
 === RUN   ./realm/z11_notify_no_reclaim_filetest.gno
 --- PASS: ./realm/z11_notify_no_reclaim_filetest.gno (elapsed: 0.04s, gas: 9429857, storage: gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1:+1152b)
 === RUN   ./realm/z12_notify_from_account_filetest.gno
---- PASS: ./realm/z12_notify_from_account_filetest.gno (elapsed: 0.05s, gas: 5848105)
+--- PASS: ./realm/z12_notify_from_account_filetest.gno (elapsed: 0.03s, gas: 5848105)
 === RUN   ./realm/z_scale_0001_a_setup_filetest.gno
---- PASS: ./realm/z_scale_0001_a_setup_filetest.gno (elapsed: 0.05s, gas: 5258924, storage: gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1:+1257b)
+--- PASS: ./realm/z_scale_0001_a_setup_filetest.gno (elapsed: 0.04s, gas: 5258924, storage: gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1:+1257b)
 === RUN   ./realm/z_scale_0001_b_post_filetest.gno
 --- PASS: ./realm/z_scale_0001_b_post_filetest.gno (elapsed: 0.05s, gas: 9511436, storage: gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1:+3505b)
 === RUN   ./realm/z_scale_0001_c_pickup_new_filetest.gno
---- PASS: ./realm/z_scale_0001_c_pickup_new_filetest.gno (elapsed: 0.04s, gas: 12665397, storage: gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1:+1267b)
+--- PASS: ./realm/z_scale_0001_c_pickup_new_filetest.gno (elapsed: 0.05s, gas: 12665397, storage: gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1:+1267b)
 === RUN   ./realm/z_scale_0001_d_pickup_old_filetest.gno
 --- PASS: ./realm/z_scale_0001_d_pickup_old_filetest.gno (elapsed: 0.04s, gas: 12665596, storage: gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1:+1267b)
 === RUN   ./realm/z_scale_0001_e_drain_filetest.gno
---- PASS: ./realm/z_scale_0001_e_drain_filetest.gno (elapsed: 0.05s, gas: 17634728, storage: gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1:+31b)
+--- PASS: ./realm/z_scale_0001_e_drain_filetest.gno (elapsed: 0.08s, gas: 17634728, storage: gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1:+31b)
 === RUN   ./realm/z_scale_0016_a_setup_filetest.gno
---- PASS: ./realm/z_scale_0016_a_setup_filetest.gno (elapsed: 0.10s, gas: 72173588, storage: gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1:+35151b)
+--- PASS: ./realm/z_scale_0016_a_setup_filetest.gno (elapsed: 0.09s, gas: 72173588, storage: gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1:+35151b)
 === RUN   ./realm/z_scale_0016_b_post_filetest.gno
---- PASS: ./realm/z_scale_0016_b_post_filetest.gno (elapsed: 0.09s, gas: 76839584, storage: gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1:+37414b)
+--- PASS: ./realm/z_scale_0016_b_post_filetest.gno (elapsed: 0.08s, gas: 76839584, storage: gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1:+37414b)
 === RUN   ./realm/z_scale_0016_c_pickup_new_filetest.gno
---- PASS: ./realm/z_scale_0016_c_pickup_new_filetest.gno (elapsed: 0.07s, gas: 80111081, storage: gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1:+35169b)
+--- PASS: ./realm/z_scale_0016_c_pickup_new_filetest.gno (elapsed: 0.08s, gas: 80111081, storage: gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1:+35169b)
 === RUN   ./realm/z_scale_0016_d_pickup_old_filetest.gno
---- PASS: ./realm/z_scale_0016_d_pickup_old_filetest.gno (elapsed: 0.09s, gas: 80166003, storage: gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1:+35176b)
+--- PASS: ./realm/z_scale_0016_d_pickup_old_filetest.gno (elapsed: 0.08s, gas: 80166003, storage: gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1:+35176b)
 === RUN   ./realm/z_scale_0016_e_drain_filetest.gno
---- PASS: ./realm/z_scale_0016_e_drain_filetest.gno (elapsed: 0.09s, gas: 145617518, storage: gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1:+49b)
+--- PASS: ./realm/z_scale_0016_e_drain_filetest.gno (elapsed: 0.15s, gas: 145617518, storage: gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1:+49b)
 === RUN   ./realm/z_scale_0256_a_setup_filetest.gno
---- PASS: ./realm/z_scale_0256_a_setup_filetest.gno (elapsed: 0.74s, gas: 1264950812, storage: gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1:+581499b)
+--- PASS: ./realm/z_scale_0256_a_setup_filetest.gno (elapsed: 0.72s, gas: 1264950812, storage: gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1:+581499b)
 === RUN   ./realm/z_scale_0256_b_post_filetest.gno
---- PASS: ./realm/z_scale_0256_b_post_filetest.gno (elapsed: 0.67s, gas: 1270296253, storage: gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1:+583780b)
+--- PASS: ./realm/z_scale_0256_b_post_filetest.gno (elapsed: 0.69s, gas: 1270296253, storage: gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1:+583780b)
 === RUN   ./realm/z_scale_0256_c_pickup_new_filetest.gno
---- PASS: ./realm/z_scale_0256_c_pickup_new_filetest.gno (elapsed: 0.71s, gas: 1273788677, storage: gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1:+581517b)
+--- PASS: ./realm/z_scale_0256_c_pickup_new_filetest.gno (elapsed: 0.73s, gas: 1273788677, storage: gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1:+581517b)
 === RUN   ./realm/z_scale_0256_d_pickup_old_filetest.gno
---- PASS: ./realm/z_scale_0256_d_pickup_old_filetest.gno (elapsed: 0.68s, gas: 1273750511, storage: gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1:+581518b)
+--- PASS: ./realm/z_scale_0256_d_pickup_old_filetest.gno (elapsed: 0.73s, gas: 1273750511, storage: gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1:+581518b)
 === RUN   ./realm/z_scale_0256_e_drain_filetest.gno
---- PASS: ./realm/z_scale_0256_e_drain_filetest.gno (elapsed: 1.25s, gas: 2341325388, storage: gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1:+49b)
+--- PASS: ./realm/z_scale_0256_e_drain_filetest.gno (elapsed: 1.21s, gas: 2341325388, storage: gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1:+49b)
 === RUN   ./realm/z_scale_1024_a_setup_filetest.gno
---- PASS: ./realm/z_scale_1024_a_setup_filetest.gno (elapsed: 3.30s, gas: 6025410230, storage: gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1:+2340848b)
+--- PASS: ./realm/z_scale_1024_a_setup_filetest.gno (elapsed: 3.17s, gas: 6025410230, storage: gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1:+2340848b)
 === RUN   ./realm/z_scale_1024_b_post_filetest.gno
---- PASS: ./realm/z_scale_1024_b_post_filetest.gno (elapsed: 3.08s, gas: 6032453295, storage: gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1:+2343143b)
+--- PASS: ./realm/z_scale_1024_b_post_filetest.gno (elapsed: 3.19s, gas: 6032453295, storage: gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1:+2343143b)
 === RUN   ./realm/z_scale_1024_c_pickup_new_filetest.gno
---- PASS: ./realm/z_scale_1024_c_pickup_new_filetest.gno (elapsed: 2.91s, gas: 6036037095, storage: gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1:+2340869b)
+--- PASS: ./realm/z_scale_1024_c_pickup_new_filetest.gno (elapsed: 3.12s, gas: 6036037095, storage: gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1:+2340869b)
 === RUN   ./realm/z_scale_1024_d_pickup_old_filetest.gno
---- PASS: ./realm/z_scale_1024_d_pickup_old_filetest.gno (elapsed: 2.99s, gas: 6035994041, storage: gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1:+2340884b)
+--- PASS: ./realm/z_scale_1024_d_pickup_old_filetest.gno (elapsed: 2.94s, gas: 6035994041, storage: gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1:+2340884b)
 === RUN   ./realm/z_scale_1024_e_drain_filetest.gno
---- PASS: ./realm/z_scale_1024_e_drain_filetest.gno (elapsed: 5.08s, gas: 10397440683, storage: gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1:+57b)
-ok      ./realm 	24.40s
-[exit 0]
-
-$ /home/mdlog/Project-MDlabs/Dorahacks/gno/stampback/.tools/v1.8.1/bin/gno test -v ./evidence/onyx/thief
-=== RUN   ./evidence/onyx/thief/z_grab_filetest.gno
---- PASS: ./evidence/onyx/thief/z_grab_filetest.gno (elapsed: 0.01s, gas: 5208634, storage: gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1:+1161b)
-ok      ./evidence/onyx/thief 	1.28s
+--- PASS: ./realm/z_scale_1024_e_drain_filetest.gno (elapsed: 5.23s, gas: 10397440683, storage: gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1:+57b)
+ok      ./realm 	24.81s
 [exit 0]

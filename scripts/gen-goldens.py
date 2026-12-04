@@ -82,7 +82,7 @@ def scale(n):
 		case 0, 1:
 			pickUp(cur, rcpt(i%%32), id)
 		case 2:
-			testing.SetRealm(testing.NewUserRealm(sender((i/32)%%32)))
+			testing.SetRealm(testing.NewUserRealm(sender((i / 32) %% 32)))
 			stampback.Reclaim(cross(cur), rcpt(i%%32), id)
 		case 3:
 			if i < 4 {

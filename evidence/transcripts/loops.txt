@@ -1,5 +1,5 @@
 # Every loop and tree walk in non-test code
-realm/stampback.gno:253:	cards.Iterate(start, end, func(_ string, v any) bool {
 realm/render.gno:111:	cards.Iterate(start, end, func(k string, v any) bool {
 realm/render.gno:161:	cards.IterateByOffset((page-1)*allPageSize, allPageSize, func(k string, v any) bool {
 realm/render.gno:226:	for _, line := range strings.Split(sanitize.NormalizeBreaks(text), "\n") {
+realm/stampback.gno:253:	cards.Iterate(start, end, func(_ string, v any) bool {

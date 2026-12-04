@@ -5,8 +5,8 @@ import (
 	"testing"
 
 	"gno.land/p/nt/testutils/v0"
-	stampback "gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1"
 	"gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/shop"
+	stampback "gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1"
 )
 
 // A buyer orders from the shop; the shop leaves the buyer a postcard that

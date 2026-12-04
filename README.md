@@ -230,6 +230,7 @@ Both realms went live on onyx-1 on 2026-12-04, each enabled by the package appro
 Places where the documentation and the code disagree, and what this repository did:
 
 - `docs/resources/gno-testing.md` suggests `gno test -run "_filetest.gno" .`. At v1.8.0 the `-run` filter is split on `/` and matched per element against `./<file>`, so that pattern selects nothing and prints `ok`. Use `-run '^\./z_'` (or no `-run`).
+- `gno fmt` has no `-l` and does not descend into `filetests/`: `gno fmt -diff ./realm` passed while seven filetests were unformatted. `scripts/verify.sh` names every `filetests/` folder.
 - `AGENTS.md` says a `cur.IsCurrent()` check is always true in a crossing function, while the review checklist and the harness ask for one. Stampback does the check in helpers that receive the realm value as an ordinary argument, where it is meaningful.
 - `OriginSend` lives in `chain/runtime/unsafe` at v1.8.x, which `AGENTS.md` says not to import beside `cur`. So Stampback does not check attached coins (see Limitations).
 - Issue #6248 (a private package re-upload releases no deposit) does not touch Stampback: the realm is public and never re-uploaded.
