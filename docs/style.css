@@ -1,0 +1,235 @@
+/* Stampback post office. A navy sorting table; postcards are the only paper on it. */
+:root {
+  --table: #1B2230;
+  --table-raised: #232C3E;
+  --rule: #38425A;
+  --paper: #F5ECDD;
+  --paper-shade: #E9DFCC;
+  --ink: #1B2230;
+  --ink-soft: #545D70;
+  --red: #D2452F;
+  --muted: #AEB5C4;
+  --sans: 'Archivo', 'Helvetica Neue', Arial, sans-serif;
+  --mono: 'IBM Plex Mono', 'DejaVu Sans Mono', Menlo, monospace;
+  --measure: 68ch;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+html { background: var(--table); color: var(--paper); }
+
+body {
+  margin: 0;
+  font-family: var(--sans);
+  font-size: 17px;
+  line-height: 1.55;
+  font-variation-settings: 'wdth' 100;
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: var(--paper); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+a:hover { text-decoration-thickness: 2px; }
+
+:focus-visible { outline: 2px solid var(--paper); outline-offset: 3px; }
+
+code, pre, input, textarea, select { font-family: var(--mono); }
+code { font-size: 0.88em; }
+
+h1, h2 {
+  font-family: var(--sans);
+  font-weight: 720;
+  letter-spacing: -0.01em;
+  margin: 0;
+}
+h1 {
+  font-size: clamp(42px, 7.2vw, 78px);
+  line-height: 0.95;
+  font-variation-settings: 'wdth' 64;
+  max-width: 15ch;
+}
+h2 {
+  font-size: clamp(28px, 3.6vw, 38px);
+  line-height: 1.05;
+  font-variation-settings: 'wdth' 70;
+  margin-bottom: 14px;
+}
+
+p { margin: 0 0 14px; max-width: var(--measure); }
+
+/* ---- frame ---- */
+.masthead, main, .footer { width: min(1080px, 100% - 40px); margin-inline: auto; }
+
+.masthead {
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  padding: 22px 0 18px;
+  border-bottom: 1px solid var(--rule);
+}
+.brand { display: flex; align-items: center; gap: 12px; text-decoration: none; font-weight: 700; font-size: 20px; font-variation-settings: 'wdth' 80; }
+.brand img { border-radius: 10px; }
+.chain { margin: 0; color: var(--muted); font-size: 14px; }
+.chain strong { color: var(--paper); font-weight: 600; }
+
+main > section { padding: 56px 0; border-bottom: 1px solid var(--rule); }
+
+.intro { display: grid; gap: 22px; padding-top: 64px; }
+.lede { font-size: 20px; line-height: 1.5; color: var(--paper); max-width: 60ch; }
+.totals { color: var(--muted); }
+.totals strong { color: var(--paper); font-weight: 650; }
+
+/* ---- the counter: the one loud thing, an airmail border ---- */
+.desk {
+  position: relative;
+  margin-block: 56px;
+  padding: 40px clamp(18px, 4vw, 48px) 36px !important;
+  background: var(--table-raised);
+  border: 12px solid transparent;
+  border-image: repeating-linear-gradient(-45deg,
+      var(--red) 0 16px, transparent 16px 24px, var(--paper) 24px 40px, transparent 40px 48px) 12;
+  border-bottom-width: 12px !important;
+}
+.desk-head p { color: var(--muted); }
+.next { margin-top: 18px; font-weight: 600; }
+.fund { color: var(--muted); font-size: 15px; margin-bottom: 0; }
+
+/* ---- postcards ---- */
+.postcard {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(220px, 1fr);
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: 0 1px 0 var(--paper-shade), 0 18px 30px -18px rgba(5, 8, 15, 0.7);
+  min-height: 250px;
+}
+.postcard--hero { margin: 26px 0 22px; min-height: 300px; }
+.pc-message { padding: 26px 28px; border-right: 1.5px solid var(--paper-shade); display: flex; flex-direction: column; justify-content: space-between; gap: 18px; }
+.pc-text { font-size: 21px; line-height: 1.42; font-variation-settings: 'wdth' 90; margin: 0; white-space: pre-line; overflow-wrap: anywhere; }
+.postcard:not(.postcard--hero) .pc-text { font-size: 17px; }
+.pc-meta { font-size: 14px; color: var(--ink-soft); margin: 0; }
+.pc-side { padding: 20px 22px 22px; display: flex; flex-direction: column; justify-content: space-between; gap: 16px; }
+.is-loading .pc-message p { color: var(--ink-soft); }
+
+.pc-franking { position: relative; display: flex; justify-content: flex-end; min-height: 138px; }
+.stamp { position: relative; width: 118px; height: 138px; color: var(--paper); display: grid; place-content: center; text-align: center; }
+.stamp-paper { position: absolute; inset: 0; width: 100%; height: 100%; }
+.stamp-value { position: relative; font-size: 30px; font-weight: 760; line-height: 1; font-variation-settings: 'wdth' 66; }
+.stamp-value small { display: block; font-size: 13px; font-weight: 600; letter-spacing: 0.06em; margin-top: 4px; }
+.stamp-bytes { position: relative; font-size: 11.5px; margin-top: 10px; color: #CBD1DC; }
+
+.postmark {
+  position: absolute; right: 92px; top: 30px; width: 200px; height: 110px;
+  color: var(--red); opacity: 0.88; transform: rotate(-11deg);
+  mix-blend-mode: multiply; pointer-events: none;
+}
+.postmark text { fill: currentColor; font-family: var(--sans); font-variation-settings: 'wdth' 70; font-weight: 700; }
+.pm-arc { font-size: 10.5px; letter-spacing: 0.08em; }
+.pm-l1 { font-size: 15px; }
+.pm-l2 { font-size: 13px; }
+.postcard--hero.is-open .postmark { animation: cancel 520ms cubic-bezier(.2, .8, .25, 1.15) 250ms both; }
+@keyframes cancel {
+  from { transform: rotate(-11deg) scale(1.35); opacity: 0; }
+  to { transform: rotate(-11deg) scale(1); opacity: 0.88; }
+}
+
+.pc-address { margin: 0; display: grid; gap: 6px; font-size: 14px; }
+.pc-address div { display: grid; grid-template-columns: 52px 1fr; gap: 8px; border-bottom: 1px solid var(--paper-shade); padding-bottom: 5px; }
+.pc-address dt { color: var(--ink-soft); }
+.pc-address dd { margin: 0; overflow-wrap: anywhere; }
+
+/* ---- commands ---- */
+.command { margin-top: 6px; }
+.command-bar { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 8px; font-size: 14px; color: var(--muted); }
+.command-bar input { width: 12ch; }
+.command-bar .copy { margin-left: auto; }
+pre {
+  margin: 0; padding: 16px 18px; overflow-x: auto;
+  background: #121826; color: #E8E1D3; border-left: 3px solid var(--red);
+  font-size: 13.5px; line-height: 1.6; white-space: pre;
+}
+.hint { margin-top: 10px; font-size: 15px; color: var(--muted); }
+
+/* ---- controls ---- */
+input, textarea, select {
+  font-size: 15px; color: var(--paper); background: #121826;
+  border: 1px solid var(--rule); padding: 9px 11px; border-radius: 3px;
+}
+input:focus, textarea:focus, select:focus { border-color: var(--paper); }
+textarea { width: 100%; resize: vertical; font-family: var(--sans); font-size: 17px; line-height: 1.45; }
+label { font-size: 14px; color: var(--muted); }
+
+button {
+  font: 600 15px/1 var(--sans); font-variation-settings: 'wdth' 88;
+  min-height: 40px; padding: 0 16px; border-radius: 3px; cursor: pointer;
+}
+.primary { background: var(--red); color: #fff; border: 1px solid var(--red); }
+.primary:hover { background: #BC3A26; }
+.copy, .ghost { background: transparent; color: var(--paper); border: 1px solid var(--rule); }
+.copy:hover, .ghost:hover { border-color: var(--paper); }
+.adena { display: flex; align-items: center; gap: 14px; margin-top: 14px; color: var(--muted); }
+
+/* ---- schedule ---- */
+.timeline { margin: 26px 0 26px; display: grid; gap: 6px; max-width: 720px; }
+.board-row { display: grid; grid-template-columns: 72px repeat(12, minmax(0, 1fr)); gap: 6px; align-items: center; }
+.board-head span { font-size: 12.5px; color: var(--muted); text-align: center; }
+.board-head span:first-child { text-align: left; }
+.board-day { font-size: 14px; font-weight: 600; font-variation-settings: 'wdth' 80; }
+.board-cell { position: relative; height: 34px; border: 1px solid var(--rule); display: grid; place-items: center; }
+.board-cell.is-now { border-color: var(--paper); border-width: 2px; }
+.board-mark { width: 12px; height: 12px; border: 2px solid var(--paper); transform: rotate(45deg); }
+.board-cell.is-open .board-mark { background: var(--red); border-color: var(--red); }
+.board-cell b { position: absolute; right: 3px; bottom: 1px; font-size: 11px; font-weight: 650; color: var(--paper); }
+.inboxes { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; font-size: 15px; color: var(--muted); }
+.inboxes code { color: var(--paper); overflow-wrap: anywhere; }
+
+/* ---- inbox lookup ---- */
+.field-row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.field-row input { flex: 1 1 420px; }
+.field-error { color: #F0A493; font-size: 14px; min-height: 1em; margin-top: 8px; }
+.inbox { display: grid; gap: 28px; }
+.inbox-head { color: var(--muted); }
+.inbox-item .postcard { min-height: 220px; }
+.actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 12px 0 10px; }
+.inbox-item pre:empty { display: none; }
+.empty { color: var(--muted); }
+
+/* ---- compose ---- */
+.compose-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 24px; margin: 22px 0; max-width: 860px; }
+.compose-grid .field { display: grid; gap: 6px; align-content: start; }
+.compose-grid .field:nth-child(2) { grid-column: 1 / -1; grid-row: 2; }
+.compose-grid label { display: flex; justify-content: space-between; }
+#bytes.over { color: #F0A493; }
+.estimate { grid-column: 1 / -1; margin: 0; }
+
+/* ---- steps ---- */
+.steps ol { margin: 8px 0 22px; padding: 0; list-style: none; counter-reset: step; display: grid; gap: 18px; max-width: 760px; }
+.steps li { counter-increment: step; position: relative; padding-left: 44px; }
+.steps li::before {
+  content: counter(step); position: absolute; left: 0; top: -2px;
+  font-weight: 760; font-size: 26px; line-height: 1.1;
+  font-variation-settings: 'wdth' 64; color: var(--red);
+}
+.steps li strong { font-weight: 650; }
+
+.footer { padding: 34px 0 60px; color: var(--muted); font-size: 15px; }
+.footer ul { list-style: none; padding: 0; margin: 0 0 14px; display: flex; flex-wrap: wrap; gap: 10px 28px; }
+
+/* ---- small screens ---- */
+@media (max-width: 720px) {
+  body { font-size: 16px; }
+  .masthead { flex-direction: column; align-items: flex-start; }
+  .postcard { grid-template-columns: 1fr; }
+  .pc-message { border-right: 0; border-bottom: 1.5px solid var(--paper-shade); }
+  .postmark { right: 92px; }
+  .compose-grid { grid-template-columns: 1fr; }
+  .compose-grid .field:nth-child(2) { grid-row: auto; }
+  .board-row { grid-template-columns: 44px repeat(12, minmax(0, 1fr)); gap: 2px; }
+  .board-cell { height: 30px; }
+  .board-mark { width: 9px; height: 9px; }
+  .board-cell b { right: 1px; bottom: 0; font-size: 9.5px; }
+  .board-head span { font-size: 10px; }
+  .board-day { font-size: 12.5px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .postcard--hero.is-open .postmark { animation: none; }
+}

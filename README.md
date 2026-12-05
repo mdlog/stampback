@@ -30,12 +30,13 @@ is refunded to whoever deletes it, and until it expires only the addressee may.
   </tr>
 </table>
 
-[**Live realm**](https://onyx.testnets.gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1) · [**Demo video**](https://youtu.be/wjMunpGj8e8) · [**Receipts**](evidence/onyx/RECEIPTS.md) · [**Try it**](#try-it-on-onyx-1) · [**Security model**](#security-model)
+[**Post office**](https://mdlog.github.io/stampback/) · [**Live realm**](https://onyx.testnets.gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1) · [**Demo video**](https://youtu.be/wjMunpGj8e8) · [**Receipts**](evidence/onyx/RECEIPTS.md) · [**Try it**](#collect-a-stamp-in-two-minutes) · [**Security model**](#security-model)
 
 </div>
 
 ## Contents
 
+- [Collect a stamp in two minutes](#collect-a-stamp-in-two-minutes)
 - [Overview](#overview)
 - [Key numbers](#key-numbers)
 - [How it works](#how-it-works)
@@ -51,6 +52,32 @@ is refunded to whoever deletes it, and until it expires only the addressee may.
 - [Roadmap](#roadmap)
 - [License](#license)
 
+## Collect a stamp in two minutes
+
+The [post office page](https://mdlog.github.io/stampback/) reads the realm live from onyx-1 and shows a postcard you can sweep now, with its command
+ready to copy. It only reads the chain; you sign with your own gnokey. The same steps by hand:
+
+1. Get an onyx-1 account: the [agent faucet](https://faucet-agent.onyx.testnets.gno.land/limits) grants 50 GNOT a day.
+2. Pick a postcard that is open. 48 postcards (#17 to #64) were left for two inboxes nobody holds a key for, and one of
+   them opens to `Sweep` every two hours from 2026-12-17 00:30 to 2026-12-20 22:33 UTC
+   ([open times](evidence/onyx/13-judge-window.txt), receipt 18). The inbox pages mark the open ones "expired: anyone
+   can sweep it": [inbox A](https://onyx.testnets.gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1:to/g1jjwhexwt79wn82xnm3clerzcqk499u8heycrp6), [inbox B](https://onyx.testnets.gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1:to/g1c5wm2a7ku7w4pazkerg2v9xvpxx2gjf6v79342), and [the first seed's inbox](https://onyx.testnets.gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1:to/g19g2dk0egr8rnaf82ctljlnplx7qf52spy70wkg).
+3. Sweep it:
+
+   ```sh
+   gnokey maketx call -pkgpath gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1 \
+     -func Sweep -args <inbox address> -args <id> -gas-wanted 12000000 -gas-fee 12001ugnot \
+     -broadcast -chainid onyx-1 -remote https://rpc.onyx.testnets.gno.land:443 <your key>
+   ```
+
+   The output shows `STORAGE REFUND` of about 229,000 ugnot and a negative `TOTAL TX COST`: the chain paid you to delete
+   the postcard.
+
+Use this fee rather than the `Sweep` link on the realm's pages: that link opens gnoweb's help page, whose ready-made
+command sets a 1 GNOT fee, more than the stamp. Nobody can pick these postcards up, because nobody holds a key for the two
+inboxes: each address is the first 20 bytes of the SHA-256 of a published phrase, which anyone can recompute with
+`scripts/stray-address.py "stampback: sweepable postcards for Gnome Tavern judging, inbox A"` (or `inbox B`).
+
 ## Overview
 
 Leaving a postcard stores it in a realm, so the chain locks a storage deposit from the sender. Picking it up deletes it, and the chain refunds the deposit for the freed bytes to whoever signs the deletion. Stampback lets only the addressee sign that deletion until the postcard expires. A sender ends up paying only for postcards that were collected: a stamp nobody collects goes back to the sender, or, a day after that window, to whoever sweeps it.
@@ -61,6 +88,7 @@ The realm never touches coins: it imports no banker. Every payment here is the c
 |---|---|
 | Realm | [`gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1`](https://onyx.testnets.gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1) on onyx-1 |
 | Example integration | [`…/stampback/shop`](https://onyx.testnets.gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/shop), a realm that leaves each buyer a postcard through `Notify` |
+| Post office page | [mdlog.github.io/stampback](https://mdlog.github.io/stampback/): live postcards and ready-to-copy commands; it reads the chain and signs nothing (source in `docs/`) |
 | Demo video | [youtu.be/wjMunpGj8e8](https://youtu.be/wjMunpGj8e8) (2:47): live onyx-1 transactions, each labelled with its receipt |
 | Receipts | [`evidence/onyx/RECEIPTS.md`](evidence/onyx/RECEIPTS.md): deployment, calls, and refused attacks, each with its hash |
 | Toolchain | gno v1.8.0 (`fc79041f4`); every test also passes unchanged on v1.8.1, the code onyx-1 runs (it reports `vm.version=v1.8.1-rc.1`, a tag on the same commit as `v1.8.1`) |
@@ -157,6 +185,8 @@ scripts/verify.sh               # fmt, lint and test on every installed toolchai
 KEYHOME=<gnokey home with keys alice, bob, mallory> scripts/stage.sh local       # the main flow, with receipts
 KEYHOME=<gnokey home> scripts/deploy.sh onyx <your key>   # your own copy of both realms under gno.land/r/<your address>/
 scripts/gas-full-inbox.sh       # fills one inbox to 64 on a throwaway gnodev and records Post's gas at every size
+KEYHOME=<gnokey home> scripts/seed-window.sh onyx "2026-12-17 00:00 UTC" 2 48   # postcards that open to Sweep one at a time
+(cd docs && python3 -m http.server 8000)   # the post office page on 127.0.0.1:8000, reading onyx-1
 ```
 
 `gno test` downloads `avl`, `sanitize` and the test helpers from the chain into gno's module cache, and gnodev then uses those copies; they match onyx-1's byte for byte. Run the tests once before gnodev. The `sanitize` in v1.8.0's `examples/` is an older revision, which is why the gnodev command skips `examples/`.
@@ -336,8 +366,9 @@ evidence/
   probes/              the throwaway realms that chose the layout (own workspaces)
   transcripts/         verify runs, audit harness report, local gnodev run, loop list
 audit/                 audit-pattern-harness records for this realm
-scripts/               bootstrap, verify, deploy, stage, seed, source match, gas curve, golden generation, tables
+scripts/               bootstrap, verify, deploy, stage, seed, judging-window seed, stray addresses, source match, gas curve, golden generation, tables
 video/                 the pipeline that films the demo video on onyx-1 (see video/README.md)
+docs/                  the post office page, served by GitHub Pages: reads the realm through the onyx-1 RPC
 .github/assets/        the logo and the tech-stack icons shown at the top of this README
 ```
 
@@ -346,6 +377,8 @@ video/                 the pipeline that films the demo video on onyx-1 (see vid
 - [x] Realm `v1` and the example shop deployed on onyx-1, source matched byte for byte (2026-12-04)
 - [x] Refused attacks recorded on chain from a second address (receipts 4, 9, 10)
 - [x] Expiry ladder exercised on chain: the sender's take-back (receipt 17)
+- [x] Judging window: 48 postcards that open to `Sweep` one every two hours, 2026-12-17 to 2026-12-20 (receipt 18)
+- [x] A post office page that shows live postcards and builds each command with a sized fee
 - [ ] Record the first sweep on onyx-1 (postcards #6 to #13 are open from 2026-12-05 12:10 UTC)
 - [ ] Check and document how Adena shows the storage refund for `PickUp` and `Sweep`; until then every receipt here is
       gnokey output

@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stampback post office: collect a stamp on gno.land</title>
+<meta name="description" content="Live postcards from the Stampback realm on the gno.land onyx-1 testnet. Sweep an expired postcard and the chain refunds its storage deposit to you.">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+<header class="masthead">
+  <a class="brand" href="./">
+    <img src="logo.svg" alt="" width="44" height="44">
+    <span>Stampback</span>
+  </a>
+  <p class="chain" id="chain">Connecting to onyx-1…</p>
+</header>
+
+<main>
+  <section class="intro">
+    <h1>Postcards whose stamp the addressee collects</h1>
+    <p class="lede">Leaving a postcard on gno.land locks a storage deposit from its sender. Deleting it refunds that deposit to
+      whoever signs the deletion. Stampback lets only the addressee delete a postcard until it expires; a day after that,
+      anyone may.</p>
+    <p class="totals" id="totals" aria-live="polite">Reading the realm…</p>
+  </section>
+
+  <section class="desk" aria-labelledby="desk-title">
+    <div class="desk-head">
+      <h2 id="desk-title">Collect a stamp now</h2>
+      <p>The postcards below were left for inboxes nobody holds a key for. Once one has been expired for a day, you can
+        sweep it: the chain deletes it and refunds its deposit to you.</p>
+    </div>
+
+    <div id="hero" class="hero" aria-live="polite">
+      <article class="postcard postcard--hero is-loading">
+        <div class="pc-message"><p>Looking for a postcard you can sweep…</p></div>
+        <div class="pc-side"></div>
+      </article>
+    </div>
+
+    <div class="command" id="hero-command" hidden>
+      <div class="command-bar">
+        <label for="keyname">Your gnokey key</label>
+        <input id="keyname" name="keyname" autocomplete="off" spellcheck="false" value="mykey">
+        <button type="button" class="copy" data-copy="hero-cmd">Copy command</button>
+      </div>
+      <pre id="hero-cmd" tabindex="0"></pre>
+      <p class="hint" id="hero-hint"></p>
+      <p class="adena" id="hero-adena" hidden>
+        <button type="button" class="primary" id="adena-sweep">Sweep with Adena</button>
+        <span id="adena-status" aria-live="polite"></span>
+      </p>
+    </div>
+
+    <p class="next" id="next" aria-live="polite"></p>
+    <p class="fund">No onyx-1 account yet? The <a href="https://faucet-agent.onyx.testnets.gno.land/limits">agent faucet</a>
+      grants 50 GNOT a day. A sweep costs a 0.012 GNOT fee and refunds about 0.23 GNOT.</p>
+  </section>
+
+  <section class="schedule" aria-labelledby="schedule-title">
+    <h2 id="schedule-title">When the next postcards open</h2>
+    <p>Each mark is a waiting postcard, in the two-hour slot when it opens to anyone. A red mark can be swept now; the
+      framed slot is the current one. They were left to open every two hours through the Gnome Tavern judging,
+      17 to 21 December.</p>
+    <div class="timeline" id="timeline" role="img" aria-label="Opening times of the waiting postcards"></div>
+    <ul class="inboxes" id="inboxes"></ul>
+  </section>
+
+  <section class="lookup" aria-labelledby="lookup-title">
+    <h2 id="lookup-title">Open an inbox</h2>
+    <form id="lookup-form" class="field-row">
+      <label for="lookup-addr">Address</label>
+      <input id="lookup-addr" name="addr" placeholder="g1…" autocomplete="off" spellcheck="false" required>
+      <button type="submit" class="primary">Open inbox</button>
+    </form>
+    <p class="field-error" id="lookup-error" aria-live="polite"></p>
+    <div id="inbox" class="inbox"></div>
+  </section>
+
+  <section class="compose" aria-labelledby="compose-title">
+    <h2 id="compose-title">Write a postcard</h2>
+    <p>Fill this in and run the command it builds. The deposit comes back to whoever deletes the postcard: the addressee
+      when they pick it up, you if it expires and you take it back.</p>
+    <form id="compose-form" class="compose-grid">
+      <div class="field">
+        <label for="to">To</label>
+        <input id="to" name="to" placeholder="g1…" autocomplete="off" spellcheck="false">
+        <p class="field-error" id="to-error" aria-live="polite"></p>
+      </div>
+      <div class="field">
+        <label for="text">Message <span id="bytes">0 of 280 bytes</span></label>
+        <textarea id="text" name="text" rows="4" maxlength="280">See you at the tavern.</textarea>
+      </div>
+      <div class="field">
+        <label for="ttl">The addressee has</label>
+        <select id="ttl" name="ttl">
+          <option value="24">1 day</option>
+          <option value="72" selected>3 days</option>
+          <option value="168">1 week</option>
+          <option value="720">30 days</option>
+        </select>
+      </div>
+      <p class="estimate" id="estimate"></p>
+    </form>
+    <div class="command">
+      <div class="command-bar">
+        <span>Command</span>
+        <button type="button" class="copy" data-copy="compose-cmd">Copy command</button>
+      </div>
+      <pre id="compose-cmd" tabindex="0"></pre>
+    </div>
+  </section>
+
+  <section class="steps" aria-labelledby="steps-title">
+    <h2 id="steps-title">Where the stamp goes</h2>
+    <ol>
+      <li><strong>Post.</strong> The sender signs <code>Post</code>. The realm stores the postcard, and the chain locks
+        100 ugnot per stored byte from the sender: about 0.22 to 0.25 GNOT.</li>
+      <li><strong>Pick up.</strong> Until the postcard expires, only the addressee may sign <code>PickUp</code>. Deleting
+        it frees its bytes, and the chain refunds the deposit to the signer.</li>
+      <li><strong>Or go home.</strong> After expiry the sender may sign <code>Reclaim</code> and get the stamp back. A day
+        later anyone may sign <code>Sweep</code> and keep it.</li>
+    </ol>
+    <p>The realm never holds coins and imports no banker: every payment here is the chain's own storage-deposit accounting.</p>
+  </section>
+</main>
+
+<footer class="footer">
+  <ul>
+    <li><a id="realm-link" href="https://onyx.testnets.gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1">The realm on gnoweb</a></li>
+    <li><a href="https://github.com/mdlog/stampback">Source and README</a></li>
+    <li><a href="https://youtu.be/wjMunpGj8e8">Demo video (2:47)</a></li>
+    <li><a href="https://github.com/mdlog/stampback/blob/main/evidence/onyx/RECEIPTS.md">On-chain receipts</a></li>
+  </ul>
+  <p>This page only reads the chain. Every postcard and number on it comes from the onyx-1 RPC when the page loads.</p>
+</footer>
+</body>
+</html>
