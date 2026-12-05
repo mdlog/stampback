@@ -1,6 +1,57 @@
+<div align="center">
+
+<img src=".github/assets/logo.svg" alt="Stampback logo" width="120" height="120">
+
 # Stampback
 
-Postcards on gno.land whose stamp the addressee collects.
+**Postcards on gno.land whose stamp the addressee collects.**
+
+One Gno realm, live on the onyx-1 testnet and rendered by gnoweb. The storage deposit a postcard locks from its sender
+is refunded to whoever deletes it, and until it expires only the addressee may.
+
+[![live on: onyx-1 testnet](https://img.shields.io/badge/live%20on-onyx--1%20testnet-2ea44f?style=flat-square)](https://onyx.testnets.gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1)
+[![gno: v1.8.0 | v1.8.1](https://img.shields.io/badge/gno-v1.8.0%20%7C%20v1.8.1-242938?style=flat-square)](#testing)
+[![tests: 14 unit · 131 golden](https://img.shields.io/badge/tests-14%20unit%20%C2%B7%20131%20golden-2ea44f?style=flat-square)](#testing)
+[![audit harness: 0 hits](https://img.shields.io/badge/audit%20harness-0%20hits-2ea44f?style=flat-square)](evidence/transcripts/audit-harness.md)
+[![receipts: on-chain](https://img.shields.io/badge/receipts-on--chain-D2452F?style=flat-square)](evidence/onyx/RECEIPTS.md)
+[![demo: video 2:47](https://img.shields.io/badge/demo-video%202%3A47-FF0000?style=flat-square&logo=youtube&logoColor=white)](https://youtu.be/wjMunpGj8e8)
+
+<table>
+  <tr>
+    <td align="center" width="84"><img src=".github/assets/stack/gno.svg" width="48" height="48" alt="Gno"><br><sub><b>Gno</b><br>realm</sub></td>
+    <td align="center" width="84"><img src=".github/assets/stack/gnoland.svg" width="48" height="48" alt="gno.land"><br><sub><b>gno.land</b><br>onyx-1</sub></td>
+    <td align="center" width="84"><img src=".github/assets/stack/gnoweb.svg" width="48" height="48" alt="gnoweb"><br><sub><b>gnoweb</b><br>Render UI</sub></td>
+    <td align="center" width="84"><img src=".github/assets/stack/gnokey.svg" width="48" height="48" alt="gnokey"><br><sub><b>gnokey</b><br>CLI</sub></td>
+    <td align="center" width="84"><img src=".github/assets/stack/gnodev.svg" width="48" height="48" alt="gnodev"><br><sub><b>gnodev</b><br>local node</sub></td>
+    <td align="center" width="84"><img src="https://skillicons.dev/icons?i=bash" width="48" height="48" alt="Bash"><br><sub><b>Bash</b><br>scripts</sub></td>
+    <td align="center" width="84"><img src="https://skillicons.dev/icons?i=py" width="48" height="48" alt="Python"><br><sub><b>Python</b><br>tables, TTS</sub></td>
+    <td align="center" width="84"><img src="https://skillicons.dev/icons?i=nodejs" width="48" height="48" alt="Node.js"><br><sub><b>Node.js</b><br>recorder</sub></td>
+    <td align="center" width="84"><img src=".github/assets/stack/ffmpeg.svg" width="48" height="48" alt="FFmpeg"><br><sub><b>FFmpeg</b><br>encoding</sub></td>
+  </tr>
+</table>
+
+[**Live realm**](https://onyx.testnets.gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1) · [**Demo video**](https://youtu.be/wjMunpGj8e8) · [**Receipts**](evidence/onyx/RECEIPTS.md) · [**Try it**](#try-it-on-onyx-1) · [**Security model**](#security-model)
+
+</div>
+
+## Contents
+
+- [Overview](#overview)
+- [Key numbers](#key-numbers)
+- [How it works](#how-it-works)
+- [Quick start](#quick-start)
+- [API reference](#api-reference)
+- [Security model](#security-model)
+- [Storage design](#storage-design)
+- [Testing](#testing)
+- [Deployment](#deployment)
+- [Limitations](#limitations)
+- [Notes on the sources](#notes-on-the-sources)
+- [Project structure](#project-structure)
+- [Roadmap](#roadmap)
+- [License](#license)
+
+## Overview
 
 Leaving a postcard stores it in a realm, so the chain locks a storage deposit from the sender. Picking it up deletes it, and the chain refunds the deposit for the freed bytes to whoever signs the deletion. Stampback lets only the addressee sign that deletion until the postcard expires. A sender ends up paying only for postcards that were collected: a stamp nobody collects goes back to the sender, or, a day after that window, to whoever sweeps it.
 
@@ -14,7 +65,7 @@ The realm never touches coins: it imports no banker. Every payment here is the c
 | Receipts | [`evidence/onyx/RECEIPTS.md`](evidence/onyx/RECEIPTS.md): deployment, calls, and refused attacks, each with its hash |
 | Toolchain | gno v1.8.0 (`fc79041f4`); every test also passes unchanged on v1.8.1, the code onyx-1 runs (it reports `vm.version=v1.8.1-rc.1`, a tag on the same commit as `v1.8.1`) |
 
-## The numbers
+## Key numbers
 
 All from golden filetests that `gno test` checks, or from onyx-1 receipts.
 
@@ -31,20 +82,44 @@ All from golden filetests that `gno test` checks, or from onyx-1 receipts.
 
 ## How it works
 
+```mermaid
+sequenceDiagram
+    autonumber
+    actor S as Sender
+    participant R as Stampback realm
+    participant C as gno.land storage deposit
+    actor A as Addressee
+    S->>R: Post(to, text, ttlHours)
+    R->>C: stores the postcard (about 2.2 to 2.5 KB)
+    C-->>S: locks ≈ 0.22 to 0.25 GNOT from the signer
+    A->>R: PickUp(id), signed directly by the addressee
+    R->>C: deletes the postcard
+    C-->>A: refunds the freed bytes to the signer
 ```
-sender     --Post(to, text, ttlHours)-->  realm stores the postcard;  chain locks ≈ 0.23 GNOT from the sender
-addressee  --PickUp(id)--------------->  realm deletes it;           chain refunds ≈ 0.23 GNOT to the addressee
-           if nobody picks it up:
-sender     --Reclaim(to, id)---------->  after expiry               chain refunds the sender
-anyone     --Sweep(to, id)------------>  24 h after expiry          chain refunds whoever sweeps
-a realm    --Notify(to, text, ttl)---->  like Post; the sender shown is the calling realm; nobody can Reclaim it
+
+A postcard leaves the realm in one of three ways, and whoever signs that transaction receives the refund:
+
+```mermaid
+stateDiagram-v2
+    direction LR
+    [*] --> Waiting: Post, or Notify from a realm
+    Waiting --> Expired: ttlHours pass
+    Expired --> Sweepable: 24 h later
+    Waiting --> [*]: PickUp by the addressee
+    Expired --> [*]: PickUp, or Reclaim by the sender
+    Sweepable --> [*]: PickUp, Reclaim, or Sweep by anyone
 ```
+
+A postcard left through `Notify` names the calling realm as its sender, so nobody can `Reclaim` it: it is picked up or
+swept.
 
 The chain decides who receives a refund: the signer of the transaction that frees the bytes (`processStorageDeposit` in `gno.land/pkg/sdk/vm/keeper.go`, refund = realm deposit × bytes freed ÷ realm storage). Stampback decides only who may free which postcard, and when.
 
 Open the [realm on onyx-1](https://onyx.testnets.gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1): the home page has a form to send a postcard and one to open any inbox. Each waiting postcard links to the transaction that picks it up, takes it back, or sweeps it, whichever is open at the time.
 
-## Try it
+## Quick start
+
+### Try it on onyx-1
 
 On onyx-1 with gnokey (any funded key; the [agent faucet](https://faucet-agent.onyx.testnets.gno.land/limits) grants 50 GNOT a day):
 
@@ -73,7 +148,7 @@ gnokey maketx call -pkgpath $R -func Sweep -args g19g2dk0egr8rnaf82ctljlnplx7qf5
 
 The [list of waiting postcards](https://onyx.testnets.gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1:all) shows which are open, each with a `Sweep` link. `scripts/seed.sh onyx` leaves more.
 
-Locally:
+### Run it locally
 
 ```sh
 scripts/bootstrap.sh            # builds gno, gnokey and gnodev v1.8.0 into .tools/bin (add "v1.8.1" for a second set)
@@ -87,7 +162,7 @@ scripts/gas-full-inbox.sh       # fills one inbox to 64 on a throwaway gnodev an
 
 `gno test` downloads `avl`, `sanitize` and the test helpers from the chain into gno's module cache, and gnodev then uses those copies; they match onyx-1's byte for byte. Run the tests once before gnodev. The `sanitize` in v1.8.0's `examples/` is an older revision, which is why the gnodev command skips `examples/`.
 
-## API
+## API reference
 
 | function | who may call it | when | what happens to the deposit |
 |---|---|---|---|
@@ -113,7 +188,9 @@ func Ship(cur realm, buyer address) {
 
 The postcard names your realm's package path as its sender. The chain charges new storage to the transaction's signer, so the account that called your realm pays the deposit; tell your users. [`example/shop`](example/shop/shop.gno) is a complete example, deployed on onyx-1.
 
-## Trust boundaries
+## Security model
+
+### Trust boundaries
 
 What each export trusts, and how each of the five threat classes in `docs/resources/gno-security.md` is closed.
 
@@ -154,7 +231,7 @@ From `docs/resources/gno-ai-contract-review.md` (v1.8.1), line by line:
 
 The official audit-pattern harness (`misc/audit-pattern-harness`) runs all ten of its rules against `realm/` with zero hits, and its `gno test` step passes ([report](evidence/transcripts/audit-harness.md); records in [`audit/`](audit)). Its rules match text, so a clean run is a smoke test, not a proof.
 
-## Storage layout
+## Storage design
 
 One `avl.Tree`, one node per postcard. The key is `<to>/<id, 10 digits>`, so one inbox is one key range. The value is one string: `<kind>|<from>|<posted>|<expires>|<text>`. There is no index by sender or by expiry.
 
@@ -202,7 +279,7 @@ Every loop or tree walk in non-test code ([`evidence/transcripts/loops.txt`](evi
 
 There are no maps, so no map iteration. `countInbox` is the walk a caller pays for per entry. On a node every postcard it visits is read from the store, so `Post` costs about 362 k more gas for each postcard already waiting in that inbox: 5.4 M into an empty inbox, 28.6 M for the 64th, and a 65th is refused after 25.4 M, paid by whoever tried ([curve](evidence/transcripts/gas-full-inbox.txt), `scripts/gas-full-inbox.sh`). On onyx-1 the eight posts into the stray inbox went from 6.8 M to 9.2 M, the same slope ([seed](evidence/onyx/08-seed.txt)). The sender test is one string comparison, not a parse, to keep each visit cheap.
 
-## Tests
+## Testing
 
 `gno test ./...` runs 14 unit tests and 131 golden filetests: 32 for the realm, 97 random-order refund steps, one for the shop and one for the attacker realm. The 1,081 layout-probe filetests in `evidence/probes/` are separate workspaces and run from their own folders. The same goldens pass on v1.8.0 and v1.8.1: [`verify-v1.8.0.txt`](evidence/transcripts/verify-v1.8.0.txt), [`verify-v1.8.1.txt`](evidence/transcripts/verify-v1.8.1.txt).
 
@@ -244,7 +321,7 @@ Places where the documentation and the code disagree, and what this repository d
 - Issue #6248 (a private package re-upload releases no deposit) does not touch Stampback: the realm is public and never re-uploaded.
 - GnoScan lists no onyx-1 network; the receipt links open it in custom-network mode against the onyx-1 RPC and indexer.
 
-## Layout
+## Project structure
 
 ```
 realm/                 the realm, gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1
@@ -262,4 +339,26 @@ evidence/
 audit/                 audit-pattern-harness records for this realm
 scripts/               bootstrap, verify, deploy, stage, seed, source match, gas curve, golden generation, tables
 video/                 the pipeline that films the demo video on onyx-1 (see video/README.md)
+.github/assets/        the logo and the tech-stack icons shown at the top of this README
 ```
+
+## Roadmap
+
+- [x] Realm `v1` and the example shop deployed on onyx-1, source matched byte for byte (2026-12-04)
+- [x] Refused attacks recorded on chain from a second address (receipts 4, 9, 10)
+- [x] Expiry ladder exercised on chain: the sender's take-back (receipt 17)
+- [ ] Record the first sweep on onyx-1 (postcards #6 to #13 are open from 2026-12-05 12:10 UTC)
+- [ ] Check and document how Adena shows the storage refund for `PickUp` and `Sweep`; until then every receipt here is
+      gnokey output
+- [ ] Deploy the same code to gnoland-1
+- [ ] Invite realm authors to integrate `Notify`; no other realm calls it yet
+
+## License
+
+This repository does not include a license yet.
+
+## Acknowledgements
+
+Built for the [Gnome Tavern hackathon](https://dorahacks.io/hackathon/gnome-tavern/detail). Stampback uses the `avl`
+and `sanitize` packages published on gno.land and was checked with the official audit-pattern harness. It is an
+independent project, not affiliated with or endorsed by Gno.land.
