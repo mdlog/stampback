@@ -1,0 +1,51 @@
+# Format, lint and test the realm, the example shop and the evidence packages
+# with both gno versions this repository supports: v1.8.0 (the pin) and v1.8.1
+# (the code onyx-1 runs). The same checks as scripts/verify.sh.
+name: test
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: gno ${{ matrix.gno }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        gno: [v1.8.0, v1.8.1]
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Fetch gno ${{ matrix.gno }}
+        run: git clone --quiet --depth 1 --branch "${{ matrix.gno }}" https://github.com/gnolang/gno.git "$RUNNER_TEMP/gno"
+
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: ${{ runner.temp }}/gno/go.mod
+          cache-dependency-path: ${{ runner.temp }}/gno/go.sum
+
+      - name: Build gno
+        run: |
+          GOBIN="$RUNNER_TEMP/bin" make -C "$RUNNER_TEMP/gno/gnovm" install
+          echo "$RUNNER_TEMP/bin" >> "$GITHUB_PATH"
+
+      - run: gno version
+
+      - name: Format
+        # gno fmt does not descend into filetests/, so those folders are named too.
+        run: >
+          gno fmt -diff ./realm ./realm/filetests ./example/shop ./example/shop/filetests
+          ./evidence/refund-error ./evidence/refund-error/filetests ./evidence/onyx/thief
+
+      - name: Lint
+        run: gno lint ./...
+
+      - name: Test
+        run: gno test ./...
