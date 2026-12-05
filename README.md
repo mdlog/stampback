@@ -11,6 +11,7 @@ is refunded to whoever deletes it, and until it expires only the addressee may.
 
 [![live on: onyx-1 testnet](https://img.shields.io/badge/live%20on-onyx--1%20testnet-2ea44f?style=flat-square)](https://onyx.testnets.gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1)
 [![gno: v1.8.0 | v1.8.1](https://img.shields.io/badge/gno-v1.8.0%20%7C%20v1.8.1-242938?style=flat-square)](#testing)
+[![CI](https://github.com/mdlog/stampback/actions/workflows/test.yml/badge.svg)](https://github.com/mdlog/stampback/actions/workflows/test.yml)
 [![tests: 14 unit · 131 golden](https://img.shields.io/badge/tests-14%20unit%20%C2%B7%20131%20golden-2ea44f?style=flat-square)](#testing)
 [![audit harness: 0 hits](https://img.shields.io/badge/audit%20harness-0%20hits-2ea44f?style=flat-square)](evidence/transcripts/audit-harness.md)
 [![receipts: on-chain](https://img.shields.io/badge/receipts-on--chain-D2452F?style=flat-square)](evidence/onyx/RECEIPTS.md)
@@ -310,7 +311,7 @@ There are no maps, so no map iteration. `countInbox` is the walk a caller pays f
 
 ## Testing
 
-`gno test ./...` runs 14 unit tests and 131 golden filetests: 32 for the realm, 97 random-order refund steps, one for the shop and one for the attacker realm. The 1,081 layout-probe filetests in `evidence/probes/` are separate workspaces and run from their own folders. The same goldens pass on v1.8.0 and v1.8.1: [`verify-v1.8.0.txt`](evidence/transcripts/verify-v1.8.0.txt), [`verify-v1.8.1.txt`](evidence/transcripts/verify-v1.8.1.txt).
+[CI](.github/workflows/test.yml) runs `gno fmt`, `gno lint` and `gno test` with v1.8.0 and v1.8.1 on every push. `gno test ./...` runs 14 unit tests and 131 golden filetests: 32 for the realm, 97 random-order refund steps, one for the shop and one for the attacker realm. The 1,081 layout-probe filetests in `evidence/probes/` are separate workspaces and run from their own folders. The same goldens pass on v1.8.0 and v1.8.1: [`verify-v1.8.0.txt`](evidence/transcripts/verify-v1.8.0.txt), [`verify-v1.8.1.txt`](evidence/transcripts/verify-v1.8.1.txt).
 
 - **Callers** (`TestCallsThroughRealmsAndScriptsAreRejected`, `z03`–`z05`, `z12`): a stranger, a wrapper realm, a `maketx run` script signed by the addressee or the sender, and an account calling `Notify` are all refused. Built with `testing.NewUserRealm`, `testing.NewCodeRealm` and `runtime.NewRealm(addr, "gno.land/e/<addr>/run")`.
 - **Origin caller and attached coins** (`TestOriginCallerAndAttachedCoinsGrantNothing`): with `testing.SetOriginCaller` set to the addressee, a relay realm still cannot pick up, and with it set to the sender, a relay cannot post in the sender's name. With `testing.SetOriginSend` attaching 1,000 GNOT, the ninth postcard from one sender is still refused.
