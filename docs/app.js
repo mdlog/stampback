@@ -349,9 +349,10 @@ async function loadHeader() {
 
 function actionsFor(card) {
   const acts = [];
-  if (!card.sweepable) acts.push({ label: 'Pick up', who: 'the addressee', cmd: command('PickUp', [card.id], '<addressee key>') });
-  if (card.expired && !card.sweepable && !card.fromRealm) acts.push({ label: 'Take back', who: 'the sender', cmd: command('Reclaim', [card.to, card.id], '<sender key>') });
-  if (card.sweepable) acts.push({ label: 'Sweep', who: 'anyone', cmd: command('Sweep', [card.to, card.id]) });
+  const act = (label, who, func, args, signer) => acts.push({ label, who, func, args, cmd: command(func, args, signer) });
+  if (!card.sweepable) act('Pick up', 'the addressee', 'PickUp', [card.id], '<addressee key>');
+  if (card.expired && !card.sweepable && !card.fromRealm) act('Take back', 'the sender', 'Reclaim', [card.to, card.id], '<sender key>');
+  if (card.sweepable) act('Sweep', 'anyone', 'Sweep', [card.to, card.id]);
   return acts;
 }
 
@@ -382,14 +383,19 @@ async function openInbox(addr) {
       const acts = actionsFor(card);
       const pre = h('pre', { tabindex: 0 });
       const copyBtn = h('button', { type: 'button', class: 'copy', hidden: true, onclick: () => copy(pre, copyBtn) }, 'Copy command');
+      const note = h('p', { class: 'hint', 'aria-live': 'polite' });
       return h('div', { class: 'inbox-item' }, postcardEl(card, { now }),
         h('div', { class: 'actions' },
           acts.map((a) => h('button', {
             type: 'button', class: 'ghost',
             onclick: () => { pre.textContent = a.cmd; copyBtn.hidden = false; },
           }, `${a.label} (${a.who})`)),
+          ADENA ? acts.map((a) => h('button', {
+            type: 'button', class: 'primary',
+            onclick: () => adenaAct(a.func, a.args, card, (m) => { note.textContent = m; }),
+          }, `${a.label} with Adena`)) : null,
           copyBtn),
-        pre);
+        pre, note);
     }));
 }
 
@@ -413,32 +419,53 @@ function renderCompose() {
 
 // ---- Adena (shown only with ?adena until checked with the wallet) --------------
 
-async function adenaSweep() {
-  const status = $('adena-status');
+const ADENA = new URLSearchParams(location.search).has('adena');
+
+// Asks Adena to sign one call. Returns the transaction hash.
+async function adenaCall(func, args, say) {
   const a = window.adena;
-  if (!a) { status.textContent = 'Adena is not installed in this browser. Use the command above.'; return; }
-  if (!heroCard || !heroCard.sweepable) { status.textContent = 'This postcard is not open yet.'; return; }
-  try {
-    status.textContent = 'Waiting for Adena…';
-    await a.AddEstablish('Stampback post office');
-    let sw = await a.SwitchNetwork(CHAIN);
-    if (sw && sw.type === 'UNADDED_NETWORK') {
-      await a.AddNetwork({ chainId: CHAIN, chainName: 'Gno.land onyx-1', rpcUrl: RPC });
-      sw = await a.SwitchNetwork(CHAIN);
-    }
-    const acc = await a.GetAccount();
-    const caller = acc && acc.data && acc.data.address;
-    if (!caller) throw new Error('Adena did not share an account.');
-    const res = await a.DoContract({
-      messages: [{ type: '/vm.m_call', value: { caller, send: '', pkg_path: SB, func: 'Sweep', args: [heroCard.to, String(heroCard.id)] } }],
-      gasFee: GAS.Sweep / 1000 + 1, gasWanted: GAS.Sweep, memo: '',
-    });
-    if (!res || res.status !== 'success') throw new Error((res && (res.message || res.type)) || 'Adena did not send the transaction.');
-    status.textContent = `Swept: transaction ${res.data && res.data.hash ? res.data.hash : 'sent'}. Reloading…`;
-    setTimeout(refresh, 4000);
-  } catch (e) {
-    status.textContent = `Adena: ${e.message || e}. The command above does the same thing.`;
+  if (!a) throw new Error('Adena is not installed in this browser');
+  say('Waiting for Adena…');
+  await a.AddEstablish('Stampback post office');
+  let sw = await a.SwitchNetwork(CHAIN);
+  if (sw && sw.type === 'UNADDED_NETWORK') {
+    await a.AddNetwork({ chainId: CHAIN, chainName: 'Gno.land onyx-1', rpcUrl: RPC });
+    sw = await a.SwitchNetwork(CHAIN);
   }
+  const acc = await a.GetAccount();
+  const caller = acc && acc.data && acc.data.address;
+  if (!caller) throw new Error('Adena did not share an account');
+  return { caller, send: async () => {
+    say('Confirm the transaction in Adena…');
+    const res = await a.DoContract({
+      messages: [{ type: '/vm.m_call', value: { caller, send: '', pkg_path: SB, func, args: args.map(String) } }],
+      gasFee: GAS[func] / 1000 + 1, gasWanted: GAS[func], memo: '',
+    });
+    console.log('[stampback] Adena DoContract', func, args, res);
+    if (!res || res.status !== 'success') throw new Error((res && (res.message || res.type)) || 'Adena did not send the transaction');
+    return (res.data && res.data.hash) || 'sent';
+  } };
+}
+
+async function adenaAct(func, args, card, say) {
+  try {
+    const { caller, send } = await adenaCall(func, args, say);
+    if (func === 'PickUp' && caller !== card.to) {
+      say(`Adena's account is ${short(caller)}; only ${short(card.to)} can pick this postcard up.`);
+      return;
+    }
+    const hash = await send();
+    say(`Done: transaction ${hash}. Adena's activity list shows the fee; your balance rises by the refunded deposit, about ${(card.bytes / 10000).toFixed(3)} GNOT.`);
+    setTimeout(() => { refresh(); openInbox(card.to); }, 6000);
+  } catch (e) {
+    say(`Adena: ${e.message || e}. The command does the same thing.`);
+  }
+}
+
+async function adenaSweep() {
+  const say = (m) => { $('adena-status').textContent = m; };
+  if (!heroCard || !heroCard.sweepable) { say('This postcard is not open yet.'); return; }
+  await adenaAct('Sweep', [heroCard.to, heroCard.id], heroCard, say);
 }
 
 // ---- wiring ------------------------------------------------------------------
@@ -473,7 +500,7 @@ document.addEventListener('DOMContentLoaded', () => {
   $('lookup-form').addEventListener('submit', (e) => { e.preventDefault(); openInbox($('lookup-addr').value.trim()); });
   ['to', 'text', 'ttl'].forEach((id) => $(id).addEventListener('input', renderCompose));
   renderCompose();
-  if (new URLSearchParams(location.search).has('adena')) {
+  if (ADENA) {
     $('hero-adena').hidden = false;
     $('adena-sweep').addEventListener('click', adenaSweep);
   }
