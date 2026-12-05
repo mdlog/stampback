@@ -18,15 +18,15 @@ is refunded to whoever deletes it, and until it expires only the addressee may.
 
 <table>
   <tr>
-    <td align="center" width="84"><img src=".github/assets/stack/gno.svg" width="48" height="48" alt="Gno"><br><sub><b>Gno</b><br>realm</sub></td>
-    <td align="center" width="84"><img src=".github/assets/stack/gnoland.svg" width="48" height="48" alt="gno.land"><br><sub><b>gno.land</b><br>onyx-1</sub></td>
-    <td align="center" width="84"><img src=".github/assets/stack/gnoweb.svg" width="48" height="48" alt="gnoweb"><br><sub><b>gnoweb</b><br>Render UI</sub></td>
-    <td align="center" width="84"><img src=".github/assets/stack/gnokey.svg" width="48" height="48" alt="gnokey"><br><sub><b>gnokey</b><br>CLI</sub></td>
-    <td align="center" width="84"><img src=".github/assets/stack/gnodev.svg" width="48" height="48" alt="gnodev"><br><sub><b>gnodev</b><br>local node</sub></td>
-    <td align="center" width="84"><img src="https://skillicons.dev/icons?i=bash" width="48" height="48" alt="Bash"><br><sub><b>Bash</b><br>scripts</sub></td>
-    <td align="center" width="84"><img src="https://skillicons.dev/icons?i=py" width="48" height="48" alt="Python"><br><sub><b>Python</b><br>tables, TTS</sub></td>
-    <td align="center" width="84"><img src="https://skillicons.dev/icons?i=nodejs" width="48" height="48" alt="Node.js"><br><sub><b>Node.js</b><br>recorder</sub></td>
-    <td align="center" width="84"><img src=".github/assets/stack/ffmpeg.svg" width="48" height="48" alt="FFmpeg"><br><sub><b>FFmpeg</b><br>encoding</sub></td>
+    <td align="center" valign="top" width="80"><img src=".github/assets/stack/gno.svg" width="48" height="48" alt="Gno"><br><sub><b>Gno</b><br>realm</sub></td>
+    <td align="center" valign="top" width="80"><img src=".github/assets/stack/gnoland.svg" width="48" height="48" alt="gno.land"><br><sub><b>gno.land</b><br>onyx-1</sub></td>
+    <td align="center" valign="top" width="80"><img src=".github/assets/stack/gnoweb.svg" width="48" height="48" alt="gnoweb"><br><sub><b>gnoweb</b><br>UI</sub></td>
+    <td align="center" valign="top" width="80"><img src=".github/assets/stack/gnokey.svg" width="48" height="48" alt="gnokey"><br><sub><b>gnokey</b><br>CLI</sub></td>
+    <td align="center" valign="top" width="80"><img src=".github/assets/stack/gnodev.svg" width="48" height="48" alt="gnodev"><br><sub><b>gnodev</b><br>dev&nbsp;node</sub></td>
+    <td align="center" valign="top" width="80"><img src="https://skillicons.dev/icons?i=bash" width="48" height="48" alt="Bash"><br><sub><b>Bash</b><br>scripts</sub></td>
+    <td align="center" valign="top" width="80"><img src="https://skillicons.dev/icons?i=py" width="48" height="48" alt="Python"><br><sub><b>Python</b><br>tooling</sub></td>
+    <td align="center" valign="top" width="80"><img src="https://skillicons.dev/icons?i=nodejs" width="48" height="48" alt="Node.js"><br><sub><b>Node.js</b><br>recorder</sub></td>
+    <td align="center" valign="top" width="80"><img src=".github/assets/stack/ffmpeg.svg" width="48" height="48" alt="FFmpeg"><br><sub><b>FFmpeg</b><br>video</sub></td>
   </tr>
 </table>
 
@@ -101,7 +101,6 @@ A postcard leaves the realm in one of three ways, and whoever signs that transac
 
 ```mermaid
 stateDiagram-v2
-    direction LR
     [*] --> Waiting: Post, or Notify from a realm
     Waiting --> Expired: ttlHours pass
     Expired --> Sweepable: 24 h later
