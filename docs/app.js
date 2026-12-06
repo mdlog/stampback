@@ -379,6 +379,8 @@ async function openInbox(addr) {
     h('p', { class: 'inbox-head' },
       cards.length ? `${cards.length} ${cards.length === 1 ? 'postcard is' : 'postcards are'} waiting for ` : 'No postcards are waiting for ',
       h('code', {}, addr), '. ', h('a', { href: `${WEB}:to/${addr}` }, 'Same inbox on gnoweb'), '.'),
+    // the postcard an Adena action just deleted is gone from the list: keep its receipt here
+    ...(receipt && receipt.to === addr ? [h('p', { class: 'receipt', 'aria-live': 'polite' }, receipt.text)] : []),
     ...cards.map((card) => {
       const acts = actionsFor(card);
       const pre = h('pre', { tabindex: 0 });
@@ -392,7 +394,7 @@ async function openInbox(addr) {
           }, `${a.label} (${a.who})`)),
           ADENA ? acts.map((a) => h('button', {
             type: 'button', class: 'primary',
-            onclick: () => adenaAct(a.func, a.args, card, (m) => { note.textContent = m; }),
+            onclick: (e) => adenaAct(a.func, a.args, card, (m) => { note.textContent = m; }, e.currentTarget),
           }, `${a.label} with Adena`)) : null,
           copyBtn),
         pre, note);
@@ -447,7 +449,12 @@ async function adenaCall(func, args, say) {
   } };
 }
 
-async function adenaAct(func, args, card, say) {
+const DONE = { Sweep: 'Swept', PickUp: 'Picked up', Reclaim: 'Took back' };
+let receipt = null; // the last Adena action, shown above its inbox after the list reloads
+
+// The button stays disabled until Adena answers, so a second click cannot send a second transaction.
+async function adenaAct(func, args, card, say, btn) {
+  if (btn) btn.disabled = true;
   try {
     const { caller, send } = await adenaCall(func, args, say);
     if (func === 'PickUp' && caller !== card.to) {
@@ -455,17 +462,24 @@ async function adenaAct(func, args, card, say) {
       return;
     }
     const hash = await send();
-    say(`Done: transaction ${hash}. Adena's activity list shows the fee; your balance rises by the refunded deposit, about ${(card.bytes / 10000).toFixed(3)} GNOT.`);
+    receipt = {
+      to: card.to,
+      text: `${DONE[func]} postcard #${card.id}: transaction ${hash}. Adena's activity list shows the fee; ` +
+        `your balance rises by the refunded deposit, about ${(card.bytes / 10000).toFixed(3)} GNOT.`,
+    };
+    say(receipt.text);
     setTimeout(() => { refresh(); openInbox(card.to); }, 6000);
   } catch (e) {
     say(`Adena: ${e.message || e}. The command does the same thing.`);
+  } finally {
+    if (btn) btn.disabled = false;
   }
 }
 
-async function adenaSweep() {
+async function adenaSweep(e) {
   const say = (m) => { $('adena-status').textContent = m; };
   if (!heroCard || !heroCard.sweepable) { say('This postcard is not open yet.'); return; }
-  await adenaAct('Sweep', [heroCard.to, heroCard.id], heroCard, say);
+  await adenaAct('Sweep', [heroCard.to, heroCard.id], heroCard, say, e.currentTarget);
 }
 
 // ---- wiring ------------------------------------------------------------------
