@@ -428,6 +428,11 @@ async function adenaCall(func, args, say) {
   const a = window.adena;
   if (!a) throw new Error('Adena is not installed in this browser');
   say('Waiting for Adena…');
+  // A locked Adena holds every request until its password is typed, with no word to the page.
+  const pre = await a.GetAccount().catch(() => null);
+  if (pre && pre.type === 'WALLET_LOCKED') {
+    say('Adena is locked: unlock it with your password (open Adena from the browser toolbar if no window came up). This goes on by itself once it is unlocked.');
+  }
   await a.AddEstablish('Stampback post office');
   let sw = await a.SwitchNetwork(CHAIN);
   if (sw && sw.type === 'UNADDED_NETWORK') {

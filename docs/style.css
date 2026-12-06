@@ -167,6 +167,7 @@ button {
 .copy:hover, .ghost:hover { border-color: var(--paper); }
 button:disabled { opacity: .55; cursor: progress; }
 .adena { display: flex; align-items: center; gap: 14px; margin-top: 14px; color: var(--muted); }
+.adena button { flex: none; }
 .adena span, .hint, .receipt { overflow-wrap: anywhere; }
 .receipt { padding: 12px 16px; background: #121826; border-left: 3px solid var(--red); font-size: 15px; }
 
