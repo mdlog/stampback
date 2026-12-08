@@ -9,8 +9,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=4">
-<script src="app.js?v=4" defer></script>
+<link rel="stylesheet" href="style.css?v=5">
+<script src="app.js?v=5" defer></script>
 </head>
 <body>
 <header class="masthead">
@@ -45,6 +45,10 @@
     </div>
 
     <div class="command" id="hero-command" hidden>
+      <p class="adena" id="hero-adena" hidden>
+        <button type="button" class="primary" id="adena-sweep">Sweep with Adena</button>
+        <span id="adena-status" aria-live="polite"></span>
+      </p>
       <div class="command-bar">
         <label for="keyname">Your gnokey key</label>
         <input id="keyname" name="keyname" autocomplete="off" spellcheck="false" value="mykey">
@@ -52,10 +56,6 @@
       </div>
       <pre id="hero-cmd" tabindex="0"></pre>
       <p class="hint" id="hero-hint"></p>
-      <p class="adena" id="hero-adena" hidden>
-        <button type="button" class="primary" id="adena-sweep">Sweep with Adena</button>
-        <span id="adena-status" aria-live="polite"></span>
-      </p>
     </div>
 
     <p class="next" id="next" aria-live="polite"></p>
@@ -138,7 +138,7 @@
     <li><a href="https://youtu.be/wjMunpGj8e8">Demo video (2:47)</a></li>
     <li><a href="https://github.com/mdlog/stampback/blob/main/evidence/onyx/RECEIPTS.md">On-chain receipts</a></li>
   </ul>
-  <p>This page only reads the chain. Every postcard and number on it comes from the onyx-1 RPC when the page loads.</p>
+  <p>This page reads the chain and never holds a key. Every postcard and number on it comes from the onyx-1 RPC when the page loads; a transaction is signed by your Adena wallet or by your own gnokey.</p>
 </footer>
 </body>
 </html>

@@ -419,9 +419,9 @@ function renderCompose() {
   $('compose-cmd').textContent = command('Post', [toOk ? to : '<addressee>', text || '<message>', ttl]);
 }
 
-// ---- Adena (shown only with ?adena until checked with the wallet) --------------
+// ---- Adena (on by default since an Adena-signed Sweep settled on onyx-1: receipt 21; ?noadena hides it) ----
 
-const ADENA = new URLSearchParams(location.search).has('adena');
+const ADENA = !new URLSearchParams(location.search).has('noadena');
 
 // Asks Adena to sign one call. Returns the transaction hash.
 async function adenaCall(func, args, say) {
