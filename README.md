@@ -13,23 +13,7 @@ is refunded to whoever deletes it, and until it expires only the addressee may.
 [![gno: v1.8.0 | v1.8.1](https://img.shields.io/badge/gno-v1.8.0%20%7C%20v1.8.1-242938?style=flat-square)](#testing)
 [![CI](https://github.com/mdlog/stampback/actions/workflows/test.yml/badge.svg)](https://github.com/mdlog/stampback/actions/workflows/test.yml)
 [![tests: 14 unit · 131 golden](https://img.shields.io/badge/tests-14%20unit%20%C2%B7%20131%20golden-2ea44f?style=flat-square)](#testing)
-[![audit harness: 0 hits](https://img.shields.io/badge/audit%20harness-0%20hits-2ea44f?style=flat-square)](evidence/transcripts/audit-harness.md)
-[![receipts: on-chain](https://img.shields.io/badge/receipts-on--chain-D2452F?style=flat-square)](evidence/onyx/RECEIPTS.md)
 [![demo: video 2:47](https://img.shields.io/badge/demo-video%202%3A47-FF0000?style=flat-square&logo=youtube&logoColor=white)](https://youtu.be/wjMunpGj8e8)
-
-<table>
-  <tr>
-    <td align="center" valign="top" width="80"><img src=".github/assets/stack/gno.svg" width="48" height="48" alt="Gno"><br><sub><b>Gno</b><br>realm</sub></td>
-    <td align="center" valign="top" width="80"><img src=".github/assets/stack/gnoland.svg" width="48" height="48" alt="gno.land"><br><sub><b>gno.land</b><br>onyx-1</sub></td>
-    <td align="center" valign="top" width="80"><img src=".github/assets/stack/gnoweb.svg" width="48" height="48" alt="gnoweb"><br><sub><b>gnoweb</b><br>UI</sub></td>
-    <td align="center" valign="top" width="80"><img src=".github/assets/stack/gnokey.svg" width="48" height="48" alt="gnokey"><br><sub><b>gnokey</b><br>CLI</sub></td>
-    <td align="center" valign="top" width="80"><img src=".github/assets/stack/gnodev.svg" width="48" height="48" alt="gnodev"><br><sub><b>gnodev</b><br>dev&nbsp;node</sub></td>
-    <td align="center" valign="top" width="80"><img src="https://skillicons.dev/icons?i=bash" width="48" height="48" alt="Bash"><br><sub><b>Bash</b><br>scripts</sub></td>
-    <td align="center" valign="top" width="80"><img src="https://skillicons.dev/icons?i=py" width="48" height="48" alt="Python"><br><sub><b>Python</b><br>tooling</sub></td>
-    <td align="center" valign="top" width="80"><img src="https://skillicons.dev/icons?i=nodejs" width="48" height="48" alt="Node.js"><br><sub><b>Node.js</b><br>recorder</sub></td>
-    <td align="center" valign="top" width="80"><img src=".github/assets/stack/ffmpeg.svg" width="48" height="48" alt="FFmpeg"><br><sub><b>FFmpeg</b><br>video</sub></td>
-  </tr>
-</table>
 
 [**Post office**](https://mdlog.github.io/stampback/) · [**Live realm**](https://onyx.testnets.gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1) · [**Demo video**](https://youtu.be/wjMunpGj8e8) · [**Receipts**](evidence/onyx/RECEIPTS.md) · [**Try it**](#collect-a-stamp-in-two-minutes) · [**Security model**](#security-model)
 
@@ -55,8 +39,10 @@ is refunded to whoever deletes it, and until it expires only the addressee may.
 
 ## Collect a stamp in two minutes
 
-The [post office page](https://mdlog.github.io/stampback/) reads the realm live from onyx-1 and shows a postcard you can sweep now, with its command
-ready to copy. It only reads the chain; you sign with your own gnokey. The same steps by hand:
+Open the [post office page](https://mdlog.github.io/stampback/). It reads the realm live from onyx-1 and shows a postcard
+you can sweep now. With [Adena](https://adena.app) on onyx-1, press **Sweep with Adena**; without it, copy the gnokey
+command shown under the postcard. Three sweeps have settled on onyx-1 so far (receipts 19 to 21, the last one signed in
+Adena from that page): each refunded about 225,000 ugnot against a fee of about 9,700 ugnot. The same steps by hand:
 
 1. Get an onyx-1 account: the [agent faucet](https://faucet-agent.onyx.testnets.gno.land/limits) grants 50 GNOT a day.
 2. Pick a postcard that is open. 48 postcards (#17 to #64) were left for two inboxes nobody holds a key for, and one of
@@ -241,7 +227,7 @@ What each export trusts, and how each of the five threat classes in `docs/resour
 
 ### Contract review checklist
 
-From `docs/resources/gno-ai-contract-review.md` (v1.8.1), line by line:
+From the official checklist [`docs/resources/gno-ai-contract-review.md`](https://github.com/gnolang/gno/blob/v1.8.1/docs/resources/gno-ai-contract-review.md) (gnolang/gno v1.8.1), line by line:
 
 | item | here |
 |---|---|
@@ -346,7 +332,7 @@ Places where the documentation and the code disagree, and what this repository d
 
 - `docs/resources/gno-testing.md` suggests `gno test -run "_filetest.gno" .`. At v1.8.0 the `-run` filter is split on `/` and matched per element against `./<file>`, so that pattern selects nothing and prints `ok`. Use `-run '^\./z_'` (or no `-run`).
 - `gno fmt` has no `-l` and does not descend into `filetests/`: `gno fmt -diff ./realm` passed while seven filetests were unformatted. `scripts/verify.sh` names every `filetests/` folder.
-- `AGENTS.md` says a `cur.IsCurrent()` check is always true in a crossing function, while the review checklist and the harness ask for one. Stampback does the check in helpers that receive the realm value as an ordinary argument, where it is meaningful.
+- The gno repository's [`AGENTS.md`](https://github.com/gnolang/gno/blob/v1.8.1/AGENTS.md) says a `cur.IsCurrent()` check is always true in a crossing function, while the review checklist and the harness ask for one. Stampback does the check in helpers that receive the realm value as an ordinary argument, where it is meaningful.
 - `OriginSend` lives in `chain/runtime/unsafe` at v1.8.x, which `AGENTS.md` says not to import beside `cur`. So Stampback does not check attached coins (see Limitations).
 - Issue #6248 (a private package re-upload releases no deposit) does not touch Stampback: the realm is public and never re-uploaded.
 - GnoScan lists no onyx-1 network; the receipt links open it in custom-network mode against the onyx-1 RPC and indexer.
@@ -354,14 +340,14 @@ Places where the documentation and the code disagree, and what this repository d
 ## Project structure
 
 ```
-realm/                 the realm, gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1
+realm/                 the realm, gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1 (643 lines of Gno)
   stampback.gno        state and the exported functions
   card.gno             the record format
   render.gno           the pages
   *_test.gno           unit tests
   filetests/           golden filetests: callers, ladder, Notify, caps, scale
 example/shop/          a realm that leaves postcards through Notify (deployed)
-evidence/
+evidence/              measurements, not part of the realm: about 1,200 generated filetests and the onyx-1 receipts
   onyx/                receipts, gnokey output, live page checks, the attacker realm (deployed)
   refund-error/        48 random-order posts and pickups, one filetest per prefix
   probes/              the throwaway realms that chose the layout (own workspaces)
@@ -370,7 +356,7 @@ audit/                 audit-pattern-harness records for this realm
 scripts/               bootstrap, verify, deploy, stage, seed, judging-window seed, stray addresses, source match, gas curve, golden generation, tables
 video/                 the pipeline that films the demo video on onyx-1 (see video/README.md)
 docs/                  the post office page, served by GitHub Pages: reads the realm through the onyx-1 RPC
-.github/assets/        the logo and the tech-stack icons shown at the top of this README
+.github/assets/        the logo
 ```
 
 ## Roadmap
@@ -380,9 +366,9 @@ docs/                  the post office page, served by GitHub Pages: reads the r
 - [x] Expiry ladder exercised on chain: the sender's take-back (receipt 17)
 - [x] Judging window: 48 postcards that open to `Sweep` one every two hours, 2026-12-17 to 2026-12-20 (receipt 18)
 - [x] A post office page that shows live postcards and builds each command with a sized fee
-- [ ] Record the first sweep on onyx-1 (postcards #6 to #13 are open from 2026-12-05 12:10 UTC)
-- [ ] Check and document how Adena shows the storage refund for `PickUp` and `Sweep`; until then every receipt here is
-      gnokey output
+- [x] First sweeps on onyx-1: postcards #12, #6 and #8, each refunding about 225,000 ugnot to the sweeper (receipts 19 to 21, 2026-12-06)
+- [x] Adena signs from the post office page: receipt 21, with a fee of 9,793 ugnot proposed by Adena
+- [ ] Show how Adena's activity list displays the storage refund (a screenshot)
 - [ ] Deploy the same code to gnoland-1
 - [ ] Invite realm authors to integrate `Notify`; no other realm calls it yet
 

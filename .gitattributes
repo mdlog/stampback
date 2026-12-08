@@ -1,0 +1,5 @@
+# Generated measurement filetests: keep them out of GitHub's language statistics and collapse them in diffs.
+evidence/probes/** linguist-generated=true
+evidence/refund-error/filetests/** linguist-generated=true
+# The demo-video pipeline is tooling, not the product.
+video/** linguist-vendored=true
