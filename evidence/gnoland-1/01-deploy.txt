@@ -1,0 +1,36 @@
+# Deploying Stampback on mainnet (gnoland-1) as deployer (g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx), 2026-12-11 23:29 UTC
+
+### addpkg gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1 (37 .gno files)
+$ gnokey maketx addpkg -pkgpath gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1 -pkgdir <copy of v1> -gas-wanted 123631755 -gas-fee 123632ugnot -broadcast -chainid gnoland-1  # signer: deployer g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx
+
+OK!
+GAS WANTED: 123631755
+GAS USED:   103026453
+HEIGHT:     2217012
+TX HASH:    saimvoINkCht2ZzvEKI5ouyZ2dDqi/fPQPc2DHdTW/c=
+PKGPATH:    gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1
+
+### addpkg gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/shop (2 .gno files)
+$ gnokey maketx addpkg -pkgpath gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/shop -pkgdir <copy of shop> -gas-wanted 7707242 -gas-fee 7708ugnot -broadcast -chainid gnoland-1  # signer: deployer g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx
+
+OK!
+GAS WANTED: 7707242
+GAS USED:   6422672
+HEIGHT:     2217014
+TX HASH:    RetAQ30YfXV3182JS5ZVWEWqq7n05s2l+YvMB7flMsc=
+PKGPATH:    gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/shop
+
+### Earlier attempt (same key, same source), read back from block 2216978
+A first run of this script, at 23:27 UTC, was stopped after its first broadcast, so it left no transcript. The chain
+recorded that transaction: block 2216978 (2026-12-11 23:27:57 UTC), addpkg of stampback/v1, gas wanted 121730410,
+gas used 101441999, success, fee 121731 ugnot. The run above sent stampback/v1 again (block 2217012). The package was
+still pending, so the chain accepted the second copy, and vm/qpkgmeta_json then reported height 2217012 for it.
+
+Account g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx on gnoland-1: 50000000 ugnot received from the organizer (sequence 0),
+49746929 ugnot after the three transactions (sequence 3) = 253071 ugnot in fees. No storage deposit was taken yet:
+both packages are "inert, pending: waiting for a package approver to enable it" (vm/qpkgmeta_json, max_deposit
+100000000ugnot).
+
+GPAS mainnet (https://gpas.gno.land/, mode automatic) at 2026-12-11 23:31 UTC:
+  stampback/v1    passed 2026-12-11T23:30:02Z, enabling at 2026-12-12T00:30:02Z
+  stampback/shop  in review queue

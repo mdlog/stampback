@@ -16,6 +16,7 @@ SHOP="gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/shop"
 case "${NET:?}" in
 local) REMOTE="${REMOTE:-127.0.0.1:26657}"; CHAINID="dev" ;;
 onyx) REMOTE="https://rpc.onyx.testnets.gno.land:443"; CHAINID="onyx-1" ;;
+mainnet) REMOTE="https://rpc.gno.land:443"; CHAINID="gnoland-1" ;;
 *) echo "unknown network $NET" >&2; exit 2 ;;
 esac
 KEYHOME="${KEYHOME:?set KEYHOME}"
