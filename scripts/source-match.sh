@@ -1,9 +1,10 @@
 #!/usr/bin/env bash
-# Read every deployed .gno file back from onyx-1 and compare it, byte for
+# Read every deployed .gno file back from the chain and compare it, byte for
 # byte, with this repository at a given commit (default: the tag
 # deployed-onyx-1, the commit that was deployed) and with the working tree.
 #
 #   scripts/source-match.sh [commit]
+#   REMOTE=https://rpc.gno.land:443 scripts/source-match.sh deployed-gnoland-1   # mainnet (no thief fixture there)
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
@@ -23,10 +24,12 @@ qfile() {
 
 echo "# Deployed source against this repository, $(date -u '+%Y-%m-%d %H:%M UTC')"
 echo "# chain: $REMOTE    commit: $REF = $(git rev-parse --short "$REF^{commit}")    working tree: $(git rev-parse --short HEAD)$(git diff --quiet || echo '+changes')"
-for pair in \
-	"gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1:realm" \
-	"gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/shop:example/shop" \
-	"gno.land/r/g12mw6eqp268ez744vvj4cx4dp7pevflsnnvlgyk/thief:evidence/onyx/thief"; do
+PAIRS=(
+	"gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1:realm"
+	"gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/shop:example/shop"
+)
+case "$REMOTE" in *onyx*) PAIRS+=("gno.land/r/g12mw6eqp268ez744vvj4cx4dp7pevflsnnvlgyk/thief:evidence/onyx/thief") ;; esac
+for pair in "${PAIRS[@]}"; do
 	pkg="${pair%%:*}"; dir="${pair#*:}"
 	echo; echo "## $pkg ($dir/)"
 	echo "| file | = $REF | = working tree |"

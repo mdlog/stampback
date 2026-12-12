@@ -6,16 +6,17 @@
 
 **Postcards on gno.land whose stamp the addressee collects.**
 
-One Gno realm, live on the onyx-1 testnet and rendered by gnoweb. The storage deposit a postcard locks from its sender
+One Gno realm, live on Gno.land mainnet (gnoland-1) and the onyx-1 testnet, rendered by gnoweb. The storage deposit a postcard locks from its sender
 is refunded to whoever deletes it, and until it expires only the addressee may.
 
+[![live on: gnoland-1 mainnet](https://img.shields.io/badge/live%20on-gnoland--1%20mainnet-2ea44f?style=flat-square)](https://gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1)
 [![live on: onyx-1 testnet](https://img.shields.io/badge/live%20on-onyx--1%20testnet-2ea44f?style=flat-square)](https://onyx.testnets.gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1)
 [![gno: v1.8.0 | v1.8.1](https://img.shields.io/badge/gno-v1.8.0%20%7C%20v1.8.1-242938?style=flat-square)](#testing)
 [![CI](https://github.com/mdlog/stampback/actions/workflows/test.yml/badge.svg)](https://github.com/mdlog/stampback/actions/workflows/test.yml)
 [![tests: 14 unit · 131 golden](https://img.shields.io/badge/tests-14%20unit%20%C2%B7%20131%20golden-2ea44f?style=flat-square)](#testing)
 [![demo: video 2:47](https://img.shields.io/badge/demo-video%202%3A47-FF0000?style=flat-square&logo=youtube&logoColor=white)](https://youtu.be/wjMunpGj8e8)
 
-[**Post office**](https://mdlog.github.io/stampback/) · [**Live realm**](https://onyx.testnets.gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1) · [**Demo video**](https://youtu.be/wjMunpGj8e8) · [**Receipts**](evidence/onyx/RECEIPTS.md) · [**Try it**](#collect-a-stamp-in-two-minutes) · [**Security model**](#security-model)
+[**Post office**](https://mdlog.github.io/stampback/) · [**Mainnet realm**](https://gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1) · [**Testnet realm**](https://onyx.testnets.gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1) · [**Demo video**](https://youtu.be/wjMunpGj8e8) · [**Receipts**](evidence/onyx/RECEIPTS.md) · [**Try it**](#collect-a-stamp-in-two-minutes) · [**Security model**](#security-model)
 
 </div>
 
@@ -73,8 +74,8 @@ The realm never touches coins: it imports no banker. Every payment here is the c
 
 | | |
 |---|---|
-| Realm | [`gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1`](https://onyx.testnets.gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1) on onyx-1 |
-| Example integration | [`…/stampback/shop`](https://onyx.testnets.gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/shop), a realm that leaves each buyer a postcard through `Notify` |
+| Realm | `gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1`, the same path on [gnoland-1 mainnet](https://gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1) and on [onyx-1](https://onyx.testnets.gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1) |
+| Example integration | [`…/stampback/shop`](https://onyx.testnets.gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/shop), a realm that leaves each buyer a postcard through `Notify` (on onyx-1; on gnoland-1 it is deployed and waiting in the package review queue) |
 | Post office page | [mdlog.github.io/stampback](https://mdlog.github.io/stampback/): live postcards and ready-to-copy commands; it reads the chain and signs nothing (source in `docs/`) |
 | Demo video | [youtu.be/wjMunpGj8e8](https://youtu.be/wjMunpGj8e8) (2:47): live onyx-1 transactions, each labelled with its receipt |
 | Receipts | [`evidence/onyx/RECEIPTS.md`](evidence/onyx/RECEIPTS.md): deployment, calls, and refused attacks, each with its hash |
@@ -312,6 +313,8 @@ There are no sealed interfaces, so there is no interface embedding to attack (th
 ## Deployment
 
 Both realms went live on onyx-1 on 2026-12-04, each enabled by the package approvals oracle about 30 s after `addpkg`; gpas lists both as `passed` ([`07-gpas.txt`](evidence/onyx/07-gpas.txt)). `scripts/source-match.sh` reads every deployed `.gno` file back with `vm/qfile` and compares it byte for byte with the tag `deployed-onyx-1`: all 41 match ([`09-source-match.txt`](evidence/onyx/09-source-match.txt)). Since that tag only tests changed: a `gno fmt` pass over seven filetests and one new unit test. Every call was run with `-simulate only` first; the real transaction used gas used + 20 % and a fee of gas wanted ÷ 1000 + 1 ugnot (the +1 covers integer rounding at 1 ugnot per 1000 gas). Refused calls were then sent with `-simulate skip` so the chain records them. `scripts/stage.sh onyx` repeats the whole flow on fresh keys.
+
+**Mainnet.** The same two packages were added to gnoland-1 on 2026-12-11 by the same key, so the paths are unchanged (`scripts/deploy.sh mainnet deployer`; [`01-deploy.txt`](evidence/gnoland-1/01-deploy.txt)). On mainnet a new package stays inert until the package approval service enables it: [gpas.gno.land](https://gpas.gno.land/) passed `v1` at 23:30 UTC and enabled it at 00:30 UTC on 2026-12-12, when the chain took its 39,321-byte storage deposit ([`03-live.txt`](evidence/gnoland-1/03-live.txt)). All 37 `.gno` files read back from gnoland-1 match the tag `deployed-gnoland-1` byte for byte ([`02-source-match.txt`](evidence/gnoland-1/02-source-match.txt)). `shop` is still in the review queue. The receipts and the judge-window postcards are on onyx-1; the mainnet realm starts empty.
 
 ## Limitations
 

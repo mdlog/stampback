@@ -1,0 +1,16 @@
+# Stampback on gnoland-1: enabled by GPAS, read 2026-12-12 00:30 UTC
+
+$ gnokey query vm/qpkgmeta_json -data gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1 -remote https://rpc.gno.land:443
+{"path":"gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1","status":"live","creator":"g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx","height":2217012,"max_deposit":"100000000ugnot"}
+  first seen live 2026-12-12 00:30:21 UTC (polled once a minute); GPAS had it "passed 2026-12-11T23:30:02Z, enabling at 2026-12-12T00:30:02Z"
+
+$ gnokey query vm/qpkgmeta_json -data gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/shop -remote https://rpc.gno.land:443
+{"path":"gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/shop","status":"inert","creator":"g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx","height":2217014,"max_deposit":"100000000ugnot","reason":"waiting for a package approver to enable it","pending":true}
+  GPAS (https://gpas.gno.land/): "in review queue"
+
+Storage deposit taken when v1 was enabled: 49746929 - 45814829 = 3932100 ugnot = 39321 bytes at 100 ugnot per byte.
+
+$ curl -s -o /dev/null -w '%{http_code}' https://gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/v1
+200
+Rendered home page (text): "Stampback Postcards whose stamp is collected by the person they are addressed to. Leaving a postcard stores about
+2228 bytes in this realm, ... waiting picked up taken back swept posted in total 0 0 0 0 0 ... Send a postcard ..."
